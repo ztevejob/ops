@@ -11,26 +11,32 @@
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   <style>
     :root {
-      --bg-base: #0c120b;
-      --bg-surface: rgba(20, 29, 17, 0.88);
-      --bg-card: rgba(25, 36, 21, 0.92);
-      --bg-input: rgba(14, 21, 12, 0.94);
-      --border-subtle: rgba(145, 176, 114, 0.24);
-      --text-primary: #f4f8ef;
-      --text-secondary: #b2c49e;
-      --text-muted: #7c8f69;
-      --grad-army: linear-gradient(135deg, #4b6b2d 0%, #769c47 52%, #9bc263 100%);
-      --grad-army-soft: linear-gradient(135deg, rgba(75, 107, 45, 0.28) 0%, rgba(155, 194, 99, 0.16) 100%);
+      --bg-base: #0b110a;
+      --bg-surface: rgba(19, 28, 16, 0.90);
+      --bg-card: rgba(24, 35, 20, 0.94);
+      --bg-input: rgba(13, 20, 11, 0.95);
+      --border-subtle: rgba(145, 176, 114, 0.26);
+      --border-mix: rgba(249, 115, 22, 0.34);
+      --text-primary: #f5f9f0;
+      --text-secondary: #b7c9a3;
+      --text-muted: #7f926c;
+
+      /* Dominasi Palet Army & Orange */
+      --grad-army: linear-gradient(135deg, #436227 0%, #6f9442 52%, #97be5e 100%);
+      --grad-army-orange: linear-gradient(135deg, #4b6b2d 0%, #7d9b42 46%, #f97316 100%);
+      --grad-army-soft: linear-gradient(135deg, rgba(75, 107, 45, 0.30) 0%, rgba(249, 115, 22, 0.14) 100%);
       --accent-army: #89b354;
-      --accent-lime: #b5dc79;
+      --accent-lime: #b8df7c;
       --accent-amber: #fbbf24;
       --accent-rose: #fb7185;
-      /* Aksen Oranye Terang Form Input */
+
+      /* Palet Orange */
       --orange-bright: #f97316;
       --orange-glow: #fb923c;
-      --orange-border: rgba(251, 146, 60, 0.72);
+      --orange-soft: rgba(249, 115, 22, 0.18);
+      --orange-border: rgba(251, 146, 60, 0.68);
       --grad-orange: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fb923c 100%);
-      --shadow-card: 0 18px 38px -16px rgba(0, 0, 0, 0.72);
+      --shadow-card: 0 18px 38px -16px rgba(0, 0, 0, 0.76);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,25 +45,25 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-base);
       background-image:
-        radial-gradient(circle at 12% 8%, rgba(118, 156, 71, 0.24), transparent 40%),
-        radial-gradient(circle at 88% 14%, rgba(155, 194, 99, 0.16), transparent 42%),
-        radial-gradient(circle at 50% 96%, rgba(75, 107, 45, 0.20), transparent 48%);
+        radial-gradient(circle at 10% 6%, rgba(118, 156, 71, 0.26), transparent 42%),
+        radial-gradient(circle at 90% 10%, rgba(249, 115, 22, 0.20), transparent 40%),
+        radial-gradient(circle at 50% 96%, rgba(75, 107, 45, 0.22), transparent 48%);
       color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.5;
       padding-bottom: 56px;
     }
 
-    /* STICKY HEADER AGAR TETAP MENEMPEL DI ATAS SAAT DISCROLL */
+    /* STICKY HEADER */
     .sticky-header-shell {
       position: sticky;
       top: 0;
       z-index: 95;
-      background: rgba(12, 18, 11, 0.90);
+      background: rgba(11, 17, 10, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(155, 194, 99, 0.22);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      border-bottom: 1px solid rgba(249, 115, 22, 0.32);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58);
     }
 
     .sticky-header-inner {
@@ -76,8 +82,8 @@
     .brand-group { display: flex; align-items: center; gap: 12px; }
 
     .brand-badge {
-      width: 42px; height: 42px; border-radius: 13px; background: var(--grad-army);
-      display: grid; place-items: center; box-shadow: 0 8px 22px rgba(118, 156, 71, 0.38);
+      width: 42px; height: 42px; border-radius: 13px; background: var(--grad-army-orange);
+      display: grid; place-items: center; box-shadow: 0 8px 22px rgba(249, 115, 22, 0.34);
       flex-shrink: 0;
     }
 
@@ -85,7 +91,7 @@
 
     .brand-title {
       font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #ffffff 0%, #cbe3a8 100%);
+      background: linear-gradient(90deg, #ffffff 0%, #d3eaaf 55%, #fdba74 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
@@ -93,58 +99,69 @@
 
     .desktop-nav-pill {
       display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 5px;
-      border-radius: 999px; background: rgba(20, 29, 17, 0.94);
-      border: 1px solid rgba(137, 179, 84, 0.35);
+      border-radius: 999px; background: rgba(19, 28, 16, 0.96);
+      border: 1px solid rgba(249, 115, 22, 0.34);
     }
 
     .nav-tab {
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px;
-      border-radius: 999px; border: none; background: transparent; color: #cfe0bc;
+      border-radius: 999px; border: none; background: transparent; color: #d5e5c3;
       font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
       transition: all 0.2s ease; white-space: nowrap;
     }
 
     .nav-tab svg { width: 15px; height: 15px; opacity: 0.85; flex-shrink: 0; }
-    .nav-tab:hover:not(.active) { color: #fff; background: rgba(137, 179, 84, 0.14); }
-    .nav-tab.active { background: var(--grad-army); color: #ffffff; box-shadow: 0 5px 16px rgba(118, 156, 71, 0.42); }
+    .nav-tab:hover:not(.active) { color: #fff7ed; background: rgba(249, 115, 22, 0.16); }
+    .nav-tab.active {
+      background: var(--grad-army-orange);
+      color: #ffffff;
+      box-shadow: 0 5px 16px rgba(249, 115, 22, 0.36);
+    }
     .nav-tab.active svg { opacity: 1; }
 
     .action-pills { display: inline-flex; align-items: center; gap: 8px; }
 
     .btn-refresh-pill {
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px;
-      border-radius: 999px; border: 1px solid rgba(155, 194, 99, 0.45);
-      background: rgba(22, 32, 18, 0.9); color: #e9f5d8; font-family: inherit;
+      border-radius: 999px; border: 1px solid rgba(251, 146, 60, 0.48);
+      background: linear-gradient(145deg, rgba(44, 30, 14, 0.9), rgba(22, 32, 18, 0.92));
+      color: #ffedd5; font-family: inherit;
       font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
     }
 
-    .btn-refresh-pill:hover { border-color: var(--accent-lime); background: rgba(118, 156, 71, 0.22); color: #fff; }
+    .btn-refresh-pill:hover {
+      border-color: var(--orange-bright);
+      background: var(--grad-orange);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    }
     .btn-refresh-pill.spinning svg { animation: spin 0.9s linear infinite; }
 
     .status-gauge-pill {
       display: inline-flex; align-items: center; gap: 9px; padding: 5px 14px 5px 7px;
       border-radius: 999px; border: 1px solid rgba(155, 194, 99, 0.48);
-      background: rgba(18, 28, 15, 0.94);
+      background: rgba(18, 28, 15, 0.95);
     }
 
     .gauge-ring-wrap { position: relative; width: 30px; height: 30px; display: grid; place-items: center; }
     .gauge-ring-wrap svg { width: 30px; height: 30px; transform: rotate(-90deg); }
-    .gauge-track { fill: none; stroke: rgba(155, 194, 99, 0.2); stroke-width: 3.2; }
+    .gauge-track { fill: none; stroke: rgba(249, 115, 22, 0.22); stroke-width: 3.2; }
     .gauge-progress {
       fill: none; stroke: url(#gaugeGrad); stroke-width: 3.2; stroke-linecap: round;
       stroke-dasharray: 75.4; stroke-dashoffset: 0; transition: stroke-dashoffset 0.35s ease;
     }
-    .gauge-pct { position: absolute; font-size: 0.54rem; font-weight: 800; color: var(--accent-lime); letter-spacing: -0.03em; }
+    .gauge-pct { position: absolute; font-size: 0.54rem; font-weight: 800; color: #fdba74; letter-spacing: -0.03em; }
     .status-text-block { display: flex; flex-direction: column; line-height: 1.15; }
     .status-main { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 700; color: var(--accent-lime); }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-lime); box-shadow: 0 0 8px var(--accent-lime); }
-    .status-dot.loading { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; animation: pulse 1s infinite; }
+    .status-dot.loading { background: var(--orange-bright); box-shadow: 0 0 8px var(--orange-bright); animation: pulse 1s infinite; }
     .status-dot.error { background: #fb7185; box-shadow: 0 0 8px #fb7185; }
     .status-sub { font-size: 0.64rem; color: var(--text-secondary); }
 
-    /* FILTER GLOBAL (DISEMBUNYIKAN SAAT DI MENU INPUT) */
+    /* FILTER GLOBAL */
     .filter-panel {
-      background: var(--bg-surface); border: 1px solid var(--border-subtle);
+      background: linear-gradient(145deg, rgba(24, 35, 20, 0.94), rgba(34, 24, 13, 0.90));
+      border: 1px solid rgba(249, 115, 22, 0.30);
       border-radius: 20px; padding: 14px 16px; margin-bottom: 18px;
       backdrop-filter: blur(16px); box-shadow: var(--shadow-card);
     }
@@ -155,54 +172,57 @@
     .filter-item label {
       display: flex; align-items: center; gap: 6px; font-size: 0.7rem;
       font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--text-secondary); margin-bottom: 5px;
+      color: #fed7aa; margin-bottom: 5px;
     }
 
     .filter-select, .filter-input {
-      width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border-subtle);
+      width: 100%; padding: 9px 12px; border-radius: 12px;
+      border: 1px solid rgba(155, 194, 99, 0.34);
       background: var(--bg-input); color: var(--text-primary); font-family: inherit;
       font-size: 0.83rem; font-weight: 600; outline: none;
     }
 
     .filter-select:focus, .filter-input:focus {
-      border-color: var(--accent-lime); box-shadow: 0 0 0 3px rgba(137, 179, 84, 0.18);
+      border-color: var(--orange-bright); box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
     }
 
     .btn-reset-filter {
       width: 100%; padding: 9px 14px; border-radius: 12px;
-      border: 1px solid rgba(155, 194, 99, 0.35); background: rgba(42, 59, 34, 0.72);
-      color: #e4f2d0; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(251, 146, 60, 0.45); background: rgba(249, 115, 22, 0.18);
+      color: #ffedd5; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
 
-    .btn-reset-filter:hover { background: var(--grad-army); border-color: transparent; color: #fff; }
+    .btn-reset-filter:hover { background: var(--grad-orange); border-color: transparent; color: #fff; }
 
-    /* ISOLASI KETAT MASING-MASING MENU DOCK / TAB */
+    /* ISOLASI TAB */
     .tab-view { display: none !important; }
     .tab-view.active { display: block !important; animation: fadeIn 0.22s ease; }
 
     .card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      border: 1px solid rgba(145, 176, 114, 0.28);
       border-radius: 22px; padding: 20px; backdrop-filter: blur(16px); box-shadow: var(--shadow-card);
     }
 
     .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
     .card-title { font-size: 1rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
     .card-badge {
-      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: rgba(137, 179, 84, 0.18); color: var(--accent-lime); border: 1px solid rgba(155, 194, 99, 0.36);
+      font-size: 0.72rem; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(137, 179, 84, 0.22), rgba(249, 115, 22, 0.22));
+      color: #fde68a; border: 1px solid rgba(251, 146, 60, 0.42);
     }
 
-    /* BANNER TNC OPEN STUDIO */
+    /* BANNER & KONFIRMASI TNC OPEN STUDIO */
     .tnc-box {
-      background: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(75, 107, 45, 0.24));
-      border: 1px solid rgba(251, 146, 60, 0.45);
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.20), rgba(75, 107, 45, 0.28));
+      border: 1.5px solid rgba(251, 146, 60, 0.55);
       border-radius: 18px;
-      padding: 14px 16px;
+      padding: 15px 17px;
       margin-bottom: 16px;
     }
 
     .tnc-title {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: #fdba74;
       margin-bottom: 6px;
@@ -214,28 +234,85 @@
     }
 
     .tnc-note {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: #e6f2d8;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .tnc-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 14px;
+      gap: 7px 14px;
       font-size: 0.76rem;
       color: #fff7ed;
       list-style: none;
+      margin-bottom: 12px;
     }
 
     .tnc-list li {
-      padding: 5px 9px;
-      border-radius: 9px;
-      background: rgba(14, 21, 12, 0.58);
-      border: 1px solid rgba(251, 146, 60, 0.24);
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(14, 21, 12, 0.68);
+      border: 1px solid rgba(251, 146, 60, 0.30);
     }
 
     .tnc-list li strong { color: #fb923c; }
+
+    .tnc-consent-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(23, 14, 6, 0.85);
+      border: 1.5px solid rgba(251, 146, 60, 0.65);
+      transition: all 0.2s ease;
+    }
+
+    .tnc-consent-bar.accepted {
+      background: rgba(34, 52, 23, 0.88);
+      border-color: rgba(184, 223, 124, 0.72);
+    }
+
+    .tnc-checkbox-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffedd5;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .tnc-checkbox-label input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+      accent-color: #f97316;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .tnc-status-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.25);
+      color: #fdba74;
+      border: 1px solid rgba(251, 146, 60, 0.5);
+      white-space: nowrap;
+    }
+
+    .tnc-consent-bar.accepted .tnc-status-pill {
+      background: var(--grad-army);
+      color: #fff;
+      border-color: transparent;
+    }
 
     /* INPUT LAYOUT & KOLOM ORANYE TERANG */
     .input-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
@@ -354,18 +431,18 @@
 
     .validation-hint {
       font-size: 0.75rem; font-weight: 700; color: #fdba74;
-      background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(251, 146, 60, 0.35);
-      padding: 8px 12px; border-radius: 11px; margin-top: 4px;
+      background: rgba(249, 115, 22, 0.14); border: 1px solid rgba(251, 146, 60, 0.40);
+      padding: 9px 12px; border-radius: 11px; margin-top: 4px;
     }
     .validation-hint.ready {
-      color: var(--accent-lime); background: rgba(137, 179, 84, 0.14); border-color: rgba(181, 220, 121, 0.42);
+      color: var(--accent-lime); background: rgba(137, 179, 84, 0.16); border-color: rgba(181, 220, 121, 0.48);
     }
 
     .btn-submit {
       width: 100%; padding: 14px 20px; border-radius: 14px; border: none;
-      background: var(--grad-orange); color: #fff; font-family: inherit;
+      background: var(--grad-army-orange); color: #fff; font-family: inherit;
       font-size: 0.95rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.42); margin-top: 4px;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.42); margin-top: 6px;
       transition: all 0.2s ease;
     }
 
@@ -375,18 +452,18 @@
 
     /* KALENDER BULANAN BUKTI SUBMIT */
     .proof-cal-card {
-      background: linear-gradient(165deg, rgba(75, 107, 45, 0.24) 0%, rgba(20, 29, 17, 0.95) 62%);
-      border: 1px solid rgba(155, 194, 99, 0.36); border-radius: 22px; padding: 20px;
+      background: linear-gradient(165deg, rgba(75, 107, 45, 0.26) 0%, rgba(36, 22, 11, 0.92) 100%);
+      border: 1px solid rgba(251, 146, 60, 0.36); border-radius: 22px; padding: 20px;
       box-shadow: var(--shadow-card);
     }
 
     .cal-filter-row {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+      display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 12px;
     }
 
     .cal-weekdays {
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
-      text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--text-secondary);
+      text-align: center; font-size: 0.7rem; font-weight: 700; color: #fdba74;
       margin-bottom: 8px;
     }
 
@@ -394,37 +471,37 @@
 
     .cal-day-cell {
       min-height: 54px; border-radius: 12px; padding: 6px 5px;
-      background: rgba(13, 20, 11, 0.75); border: 1px solid rgba(145, 176, 114, 0.14);
+      background: rgba(13, 20, 11, 0.78); border: 1px solid rgba(145, 176, 114, 0.16);
       display: flex; flex-direction: column; justify-content: space-between; align-items: center;
       font-size: 0.76rem; transition: all 0.18s;
     }
 
     .cal-day-cell.empty { background: transparent; border-color: transparent; }
     .cal-day-cell.has-submit {
-      background: linear-gradient(145deg, rgba(92, 134, 52, 0.38), rgba(155, 194, 99, 0.20));
-      border-color: rgba(181, 220, 121, 0.55);
+      background: linear-gradient(145deg, rgba(92, 134, 52, 0.42), rgba(249, 115, 22, 0.20));
+      border-color: rgba(181, 220, 121, 0.62);
     }
 
     .cal-day-num { font-weight: 700; color: #e7f4d7; line-height: 1; }
     .cal-badge-count {
       font-size: 0.62rem; font-weight: 800; padding: 2px 5px; border-radius: 999px;
-      background: var(--grad-army); color: #fff; line-height: 1.1;
+      background: var(--grad-orange); color: #fff; line-height: 1.1;
     }
 
     .btn-lihat-proof {
-      margin-top: 3px; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(181, 220, 121, 0.5);
-      background: rgba(181, 220, 121, 0.16); color: var(--accent-lime);
+      margin-top: 3px; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(251, 146, 60, 0.55);
+      background: rgba(249, 115, 22, 0.20); color: #ffedd5;
       font-family: inherit; font-size: 0.62rem; font-weight: 800; cursor: pointer;
     }
 
-    .btn-lihat-proof:hover { background: var(--grad-army); color: #fff; border-color: transparent; }
+    .btn-lihat-proof:hover { background: var(--grad-orange); color: #fff; border-color: transparent; }
 
     .proof-detail-box {
       margin-top: 14px; padding: 14px; border-radius: 16px;
-      background: rgba(12, 18, 10, 0.85); border: 1px solid rgba(155, 194, 99, 0.28);
+      background: rgba(12, 18, 10, 0.86); border: 1px solid rgba(155, 194, 99, 0.32);
     }
 
-    /* KEDISIPLINAN */
+    /* KEDISIPLINAN (DOMINASI ARMY & ORANGE) */
     .disc-top-banner {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       margin-bottom: 14px;
@@ -432,19 +509,19 @@
 
     .disc-pill-info {
       display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      padding: 6px 12px; border-radius: 999px;
-      background: var(--grad-army-soft); border: 1px solid var(--border-subtle);
-      font-size: 0.78rem; font-weight: 700; color: var(--accent-lime);
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--grad-army-soft); border: 1px solid rgba(251, 146, 60, 0.38);
+      font-size: 0.78rem; font-weight: 700; color: #ffedd5;
     }
 
     .btn-copy-wa {
       display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px;
-      border-radius: 12px; border: 1px solid rgba(251, 113, 133, 0.45);
-      background: rgba(251, 113, 133, 0.14); color: #fecdd3;
+      border-radius: 12px; border: 1px solid rgba(251, 146, 60, 0.55);
+      background: rgba(249, 115, 22, 0.20); color: #ffedd5;
       font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
 
-    .btn-copy-wa:hover { background: rgba(251, 113, 133, 0.26); color: #fff; }
+    .btn-copy-wa:hover { background: var(--grad-orange); color: #fff; border-color: transparent; }
 
     .disc-filter-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
@@ -454,11 +531,36 @@
 
     .disc-stat-card {
       border-radius: 18px; padding: 16px 18px;
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      background: linear-gradient(145deg, rgba(28, 41, 22, 0.94), rgba(18, 26, 15, 0.96));
+      border: 1px solid rgba(155, 194, 99, 0.34);
+      position: relative; overflow: hidden;
+    }
+    .disc-stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--grad-army-orange);
     }
 
-    .disc-stat-card.done { border-color: rgba(155, 194, 99, 0.5); background: linear-gradient(145deg, rgba(75, 107, 45, 0.24), rgba(20, 29, 17, 0.92)); }
-    .disc-stat-card.pending { border-color: rgba(251, 113, 133, 0.4); background: linear-gradient(145deg, rgba(190, 24, 93, 0.14), rgba(20, 29, 17, 0.92)); }
+    .disc-stat-card.done {
+      border-color: rgba(155, 194, 99, 0.55);
+      background: linear-gradient(145deg, rgba(75, 107, 45, 0.30), rgba(20, 29, 17, 0.94));
+    }
+    .disc-stat-card.pending {
+      border-color: rgba(251, 146, 60, 0.52);
+      background: linear-gradient(145deg, rgba(234, 88, 12, 0.22), rgba(24, 18, 12, 0.95));
+    }
+
+    .tnc-strip-disc {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 14px; margin-bottom: 12px;
+      background: linear-gradient(90deg, rgba(75, 107, 45, 0.25), rgba(249, 115, 22, 0.18));
+      border: 1px solid rgba(251, 146, 60, 0.34);
+      font-size: 0.75rem; color: #f5f9f0;
+    }
+
+    .tnc-chip-mini {
+      padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 0.71rem;
+      background: rgba(14, 21, 12, 0.75); border: 1px solid rgba(251, 146, 60, 0.42); color: #fdba74;
+    }
 
     .legend-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -473,20 +575,21 @@
       padding: 0 5px; border-radius: 7px; font-size: 0.73rem; font-weight: 800;
     }
 
-    .day-cell-ok { background: rgba(137, 179, 84, 0.28); color: var(--accent-lime); border: 1px solid rgba(181, 220, 121, 0.5); }
-    .day-cell-warn { background: rgba(251, 191, 36, 0.22); color: #fde047; border: 1px solid rgba(251, 191, 36, 0.45); }
-    .day-cell-miss { background: rgba(251, 113, 133, 0.20); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.42); }
+    .day-cell-ok { background: rgba(137, 179, 84, 0.30); color: var(--accent-lime); border: 1px solid rgba(181, 220, 121, 0.55); }
+    .day-cell-warn { background: rgba(249, 115, 22, 0.26); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.55); }
+    .day-cell-miss { background: rgba(234, 88, 12, 0.18); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.40); }
 
     /* DASHBOARD OPS (OPEN STUDIO) */
     .dash-6kpi { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
     .kpi-card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      background: linear-gradient(155deg, rgba(26, 38, 21, 0.94), rgba(33, 22, 12, 0.88));
+      border: 1px solid rgba(155, 194, 99, 0.28);
       border-radius: 18px; padding: 15px; position: relative; overflow: hidden;
     }
-    .kpi-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-army); }
+    .kpi-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--grad-army-orange); }
     .kpi-label { font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 5px; }
     .kpi-value { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-    .kpi-sub { font-size: 0.7rem; color: var(--accent-lime); margin-top: 3px; font-weight: 600; }
+    .kpi-sub { font-size: 0.7rem; color: #fdba74; margin-top: 3px; font-weight: 600; }
 
     .dash-filter-bar {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
@@ -498,43 +601,45 @@
     /* MATRIKS & LOG */
     .subtab-pills { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .subtab-btn {
-      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border-subtle);
-      background: rgba(17, 25, 14, 0.8); color: #d6e6c3; font-family: inherit;
+      padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(251, 146, 60, 0.36);
+      background: rgba(17, 25, 14, 0.85); color: #ffedd5; font-family: inherit;
       font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
-    .subtab-btn.active { background: var(--grad-army); color: #fff; border-color: transparent; }
+    .subtab-btn.active { background: var(--grad-army-orange); color: #fff; border-color: transparent; }
 
-    .progress-mini-wrap { width: 120px; height: 7px; border-radius: 999px; background: rgba(155, 194, 99, 0.16); overflow: hidden; margin-top: 4px; }
-    .progress-mini-bar { height: 100%; background: var(--grad-army); border-radius: 999px; }
+    .progress-mini-wrap { width: 120px; height: 7px; border-radius: 999px; background: rgba(249, 115, 22, 0.18); overflow: hidden; margin-top: 4px; }
+    .progress-mini-bar { height: 100%; background: var(--grad-army-orange); border-radius: 999px; }
 
     .table-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .search-input {
-      padding: 9px 14px; border-radius: 12px; border: 1px solid var(--border-subtle);
+      padding: 9px 14px; border-radius: 12px; border: 1px solid rgba(251, 146, 60, 0.38);
       background: var(--bg-input); color: #fff; font-family: inherit; font-size: 0.84rem; min-width: 260px; outline: none;
     }
 
-    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-subtle); }
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid rgba(251, 146, 60, 0.30); }
     table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
     th {
-      background: rgba(17, 26, 14, 0.96); color: var(--text-secondary); font-weight: 700;
+      background: linear-gradient(180deg, rgba(38, 49, 24, 0.96), rgba(24, 22, 13, 0.98));
+      color: #fed7aa; font-weight: 700;
       text-transform: uppercase; font-size: 0.69rem; letter-spacing: 0.04em;
-      padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); white-space: nowrap;
+      padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(251, 146, 60, 0.34); white-space: nowrap;
     }
-    td { padding: 10px 12px; border-bottom: 1px solid rgba(155, 194, 99, 0.09); color: #eaf4df; vertical-align: middle; white-space: nowrap; }
-    tr:hover td { background: rgba(118, 156, 71, 0.09); }
+    td { padding: 10px 12px; border-bottom: 1px solid rgba(155, 194, 99, 0.10); color: #eaf4df; vertical-align: middle; white-space: nowrap; }
+    tr:hover td { background: rgba(249, 115, 22, 0.08); }
 
     .pill-status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.71rem; font-weight: 700; }
-    .pill-ok { background: rgba(137, 179, 84, 0.22); color: var(--accent-lime); border: 1px solid rgba(181, 220, 121, 0.42); }
-    .pill-warn { background: rgba(251, 191, 36, 0.16); color: #fde047; border: 1px solid rgba(251, 191, 36, 0.35); }
-    .pill-miss { background: rgba(251, 113, 133, 0.16); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); }
+    .pill-ok { background: rgba(137, 179, 84, 0.24); color: var(--accent-lime); border: 1px solid rgba(181, 220, 121, 0.45); }
+    .pill-warn { background: rgba(249, 115, 22, 0.24); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.48); }
+    .pill-miss { background: rgba(234, 88, 12, 0.18); color: #fb923c; border: 1px solid rgba(249, 115, 22, 0.42); }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .gallery-card { background: rgba(17, 26, 14, 0.88); border: 1px solid var(--border-subtle); border-radius: 18px; overflow: hidden; }
+    .gallery-card { background: rgba(17, 26, 14, 0.90); border: 1px solid rgba(251, 146, 60, 0.30); border-radius: 18px; overflow: hidden; }
     .gallery-thumb { width: 100%; height: 185px; background: #0d140b; object-fit: cover; display: block; }
     .gallery-body { padding: 13px 15px; }
     .gallery-store { font-size: 0.86rem; font-weight: 700; color: #fff; margin-bottom: 3px; }
     .gallery-meta { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 8px; }
-    .gallery-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 700; color: var(--accent-lime); text-decoration: none; }
+    .gallery-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 700; color: #fdba74; text-decoration: none; }
+    .gallery-link:hover { color: #fff; }
 
     /* IPHONE / MOBILE FLOATING BOTTOM DOCK */
     .iphone-bottom-dock { display: none; }
@@ -583,7 +688,7 @@
         padding: 7px 6px;
         border-radius: 22px;
         background: rgba(18, 27, 15, 0.96);
-        border: 1.5px solid rgba(181, 220, 121, 0.45);
+        border: 1.5px solid rgba(251, 146, 60, 0.50);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
         box-shadow: 0 14px 34px rgba(0, 0, 0, 0.82);
@@ -593,14 +698,14 @@
       .dock-btn {
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 3px; padding: 7px 4px; border-radius: 15px; border: none;
-        background: transparent; color: #cfe0bc; font-family: inherit;
+        background: transparent; color: #ffedd5; font-family: inherit;
         font-size: 0.63rem; font-weight: 800; cursor: pointer; line-height: 1.1;
       }
 
       .dock-btn svg { width: 17px; height: 17px; }
       .dock-btn.active {
-        background: var(--grad-army); color: #fff;
-        box-shadow: 0 4px 14px rgba(118, 156, 71, 0.42);
+        background: var(--grad-army-orange); color: #fff;
+        box-shadow: 0 4px 14px rgba(249, 115, 22, 0.42);
       }
 
       .toast { bottom: calc(84px + env(safe-area-inset-bottom)); left: 14px; right: 14px; text-align: center; }
@@ -647,7 +752,7 @@
             <line x1="3" y1="10" x2="21" y2="10"></line>
             <path d="m9 16 2 2 4-4"></path>
           </svg>
-          <span>Kedisiplinan</span>
+          <span>Kedisiplinan OPS</span>
         </button>
 
         <button type="button" class="nav-tab" data-tab="dashboard" onclick="switchTab('dashboard')">
@@ -655,7 +760,7 @@
             <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
             <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
           </svg>
-          <span>Dashboard</span>
+          <span>Dashboard OPS</span>
         </button>
 
         <button type="button" class="nav-tab" data-tab="matriks" onclick="switchTab('matriks')">
@@ -665,7 +770,7 @@
             <line x1="3" y1="15" x2="21" y2="15"></line>
             <line x1="9" y1="9" x2="9" y2="21"></line>
           </svg>
-          <span>Matriks &amp; Log</span>
+          <span>Matriks &amp; Riwayat</span>
         </button>
 
         <button type="button" class="nav-tab" data-tab="galeri" onclick="switchTab('galeri')">
@@ -674,7 +779,7 @@
             <circle cx="8.5" cy="8.5" r="1.5"></circle>
             <polyline points="21 15 16 10 5 21"></polyline>
           </svg>
-          <span>Galeri</span>
+          <span>Galeri Bukti</span>
         </button>
       </nav>
 
@@ -693,8 +798,8 @@
             <svg viewBox="0 0 32 32">
               <defs>
                 <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#5a8235" />
-                  <stop offset="100%" stop-color="#b5dc79" />
+                  <stop offset="0%" stop-color="#6f9442" />
+                  <stop offset="100%" stop-color="#f97316" />
                 </linearGradient>
               </defs>
               <circle class="gauge-track" cx="16" cy="16" r="12"></circle>
@@ -763,11 +868,11 @@
     <main id="view-input" class="tab-view active">
       <div class="tnc-box">
         <div class="tnc-title">
-          <span>TnC Pelaksanaan OPS (Open Studio) di Toko</span>
+          <span>TnC Pelaksanaan OPS (Open Studio) di Toko — Wajib Disetujui Sebelum Submit</span>
           <span class="auto-tag">Semua Staf Wajib Bisa • LOB Champion Wajib Fasih</span>
         </div>
         <p class="tnc-note">
-          Seluruh staf wajib mampu menjalankan OPS, sedangkan masing-masing LOB Champion wajib fasih dan menguasai penuh materi LOB-nya.
+          Seluruh staf wajib mampu menjalankan OPS, sedangkan masing-masing LOB Champion wajib fasih dan menguasai penuh materi LOB-nya sesuai jadwal berikut:
         </p>
         <ul class="tnc-list">
           <li><strong>Jam 1:</strong> iPhone — <em>iPhone Photography</em></li>
@@ -775,20 +880,29 @@
           <li><strong>Jam 6:</strong> Mac — <em>Multitaksing with Mac</em></li>
           <li><strong>Jam 1 &amp; 3 (Selang-seling Weekdays):</strong> Apple Watch — <em>Activity Ring</em></li>
         </ul>
+
+        <!-- KONFIRMASI PERSETUJUAN TNC WAJIB -->
+        <div id="tncConsentBar" class="tnc-consent-bar">
+          <label class="tnc-checkbox-label" for="tncAgreeCheckbox">
+            <input type="checkbox" id="tncAgreeCheckbox" onchange="onTncConsentToggle()" />
+            <span>Saya menyatakan sesi OPS ini telah dilaksanakan sesuai <strong>TnC Open Studio</strong> (jadwal jam sesi, materi LOB, serta standar kompetensi staf/LOB Champion).</span>
+          </label>
+          <span id="tncStatusPill" class="tnc-status-pill">Wajib Disetujui</span>
+        </div>
       </div>
 
       <div class="input-layout">
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Form Laporan OPS (Open Studio)</h2>
-            <span class="card-badge" style="background:rgba(249,115,22,0.18);color:#fdba74;border-color:rgba(251,146,60,0.45);">Kolom Wajib Oranye Terang</span>
+            <h2 class="card-title">Formulir Laporan OPS (Open Studio)</h2>
+            <span class="card-badge">Kolom Wajib Oranye Terang</span>
           </div>
 
           <form id="reportForm" onsubmit="submitReport(event)">
             <div class="form-grid">
               <div class="form-group full">
                 <label class="form-label" for="presenterInput">
-                  <span>Presenter Name *</span>
+                  <span>Nama Presenter *</span>
                   <span class="auto-tag" id="masterCountBadge">0 Karyawan dimuat</span>
                 </label>
                 <input
@@ -829,7 +943,7 @@
 
               <div class="form-group">
                 <label class="form-label" for="dateInput">
-                  <span>Session Date *</span>
+                  <span>Tanggal Sesi *</span>
                 </label>
                 <input
                   type="date"
@@ -842,7 +956,7 @@
 
               <div class="form-group">
                 <label class="form-label" for="sessionSelect">
-                  <span>Session (Sesuai TnC) *</span>
+                  <span>Sesi (Sesuai Ketentuan TnC) *</span>
                 </label>
                 <select id="sessionSelect" class="orange-input" required onchange="onSessionChangeTnC(); validateFormCompleteness();">
                   <option value="">Pilih Sesi TnC...</option>
@@ -855,7 +969,7 @@
 
               <div class="form-group full">
                 <label class="form-label" for="topicSelect">
-                  <span>Topic / Materi Open Studio (Sesuai TnC) *</span>
+                  <span>Topik Open Studio (Sesuai Ketentuan TnC) *</span>
                 </label>
                 <select id="topicSelect" class="orange-input" required onchange="validateFormCompleteness()">
                   <option value="">Pilih Topic Open Studio...</option>
@@ -867,7 +981,7 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label">Total Participants *</label>
+                <label class="form-label">Total Peserta *</label>
                 <div class="orange-stepper">
                   <button type="button" class="orange-stepper-btn" onclick="stepNumber('participantsInput', -1)">−</button>
                   <input type="number" id="participantsInput" class="orange-stepper-input" value="0" min="0" required oninput="validateFormCompleteness()" />
@@ -876,7 +990,7 @@
               </div>
 
               <div class="form-group">
-                <label class="form-label">Units Sold (Setelah Sesi) *</label>
+                <label class="form-label">Unit Terjual (Setelah Sesi) *</label>
                 <div class="orange-stepper">
                   <button type="button" class="orange-stepper-btn" onclick="stepNumber('unitsSoldInput', -1)">−</button>
                   <input type="number" id="unitsSoldInput" class="orange-stepper-input" value="0" min="0" required oninput="validateFormCompleteness()" />
@@ -886,7 +1000,7 @@
 
               <div class="form-group full">
                 <label class="form-label">
-                  <span>Interested Products *</span>
+                  <span>Produk yang Diminati *</span>
                   <span class="auto-tag">Pilih minimal 1</span>
                 </label>
                 <div class="chips-wrap" id="productChips">
@@ -901,7 +1015,7 @@
 
               <div class="form-group full">
                 <label class="form-label">
-                  <span>Report Photo (Wajib • Auto-Compress ke Drive) *</span>
+                  <span>Foto Laporan (Wajib • Otomatis Dikompres ke Drive) *</span>
                   <span class="auto-tag">Kamera / File HP</span>
                 </label>
                 <div class="orange-photo-box">
@@ -926,9 +1040,9 @@
 
               <div class="form-group full">
                 <div id="validationStatusBox" class="validation-hint">
-                  Lengkapi seluruh isian wajib (Presenter, Email, Store, Session Date, Session, Topic, minimal 1 Interested Product, dan Report Photo) untuk membuka tombol Kirim.
+                  Setujui TnC Open Studio terlebih dahulu dan lengkapi seluruh isian wajib untuk membuka tombol Kirim.
                 </div>
-                <button type="submit" id="btnSubmit" class="btn-submit" disabled>Kirim Laporan Open Studio</button>
+                <button type="submit" id="btnSubmit" class="btn-submit" disabled>Setujui TnC &amp; Lengkapi Data untuk Kirim</button>
               </div>
             </div>
           </form>
@@ -943,14 +1057,8 @@
 
           <div class="cal-filter-row">
             <div>
-              <label style="font-size:0.68rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;">FILTER BULAN KALENDER</label>
+              <label style="font-size:0.68rem;font-weight:700;color:#fed7aa;display:block;margin-bottom:4px;">BULAN AKTIF</label>
               <select id="calMonthFilter" class="filter-select" onchange="renderSubmitProofCalendar()"></select>
-            </div>
-            <div>
-              <label style="font-size:0.68rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;">FILTER STORE KALENDER</label>
-              <select id="calStoreFilter" class="filter-select" onchange="renderSubmitProofCalendar()">
-                <option value="ALL">Semua Store</option>
-              </select>
             </div>
           </div>
 
@@ -972,12 +1080,12 @@
       </div>
     </main>
 
-    <!-- TAB 2: KEDISIPLINAN -->
+    <!-- TAB 2: KEDISIPLINAN (MASTER 106 TOKO + SARAN TINDAKAN SESUAI TNC) -->
     <section id="view-kedisiplinan" class="tab-view">
       <div class="card">
         <div class="disc-top-banner">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-            <span class="card-badge" style="background:var(--grad-army); color:#fff; border:none;">REKAP HARIAN</span>
+            <span class="card-badge" style="background:var(--grad-army-orange); color:#fff; border:none;">REKAP HARIAN 106 STORE</span>
             <span id="discPeriodMeta" class="disc-pill-info">Bulan Aktif • Target Bulanan: 62 Sesi</span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -988,11 +1096,19 @@
           </div>
         </div>
 
+        <div class="tnc-strip-disc">
+          <strong style="color:#fdba74;">Acuan TnC OPS (Min. 2 Sesi/Hari):</strong>
+          <span class="tnc-chip-mini">Jam 1: iPhone Photography</span>
+          <span class="tnc-chip-mini">Jam 3: Markup with Apple Pencil</span>
+          <span class="tnc-chip-mini">Jam 6: Multitaksing with Mac</span>
+          <span class="tnc-chip-mini">Weekdays Jam 1 &amp; 3: Activity Ring</span>
+        </div>
+
         <div class="disc-filter-grid">
           <div class="filter-item">
             <label for="discStatusFilter">Status Keaktifan</label>
             <select id="discStatusFilter" class="filter-select" onchange="renderDisciplineView()">
-              <option value="ALL">Semua Store</option>
+              <option value="ALL">Semua Store (106)</option>
               <option value="ACTIVE">Sudah Jalan</option>
               <option value="INACTIVE">Belum Jalan (0 Sesi)</option>
             </select>
@@ -1005,8 +1121,8 @@
             </select>
           </div>
           <div class="filter-item">
-            <label for="discSearchInput">Cari Nama / Kode Store</label>
-            <input type="text" id="discSearchInput" class="filter-input" placeholder="Ketik store, AM, atau Trainer..." oninput="renderDisciplineView()" />
+            <label for="discSearchInput">Cari Kode / Nama Store</label>
+            <input type="text" id="discSearchInput" class="filter-input" placeholder="Ketik kode M118 / nama toko..." oninput="renderDisciplineView()" />
           </div>
         </div>
 
@@ -1014,11 +1130,11 @@
 
         <div class="legend-row">
           <div class="legend-items">
-            <span class="legend-dot"><span class="day-cell-badge day-cell-ok">✓</span> Ada Sesi (Optimal / ≥2 Sesi)</span>
-            <span class="legend-dot"><span class="day-cell-badge day-cell-warn">1</span> Ada Sesi (1 Sesi)</span>
-            <span class="legend-dot"><span class="day-cell-badge day-cell-miss">!</span> Tanggal Berjalan Kosong</span>
+            <span class="legend-dot"><span class="day-cell-badge day-cell-ok">✓</span> Sesuai TnC (≥2 Sesi)</span>
+            <span class="legend-dot"><span class="day-cell-badge day-cell-warn">1</span> Kurang 1 Sesi TnC</span>
+            <span class="legend-dot"><span class="day-cell-badge day-cell-miss">0</span> Belum Jalan (0 Sesi)</span>
           </div>
-          <span id="discShownSummary" style="font-weight:700; color:var(--accent-lime);">Menampilkan 0 store • 0 sesi</span>
+          <span id="discShownSummary" style="font-weight:700; color:#fdba74;">Menampilkan 106 store • 0 sesi</span>
         </div>
 
         <div class="table-wrap">
@@ -1038,7 +1154,7 @@
             <span class="card-badge" style="margin-bottom:6px; display:inline-block;">OPS (OPEN STUDIO)</span>
             <h2 class="card-title" style="font-size:1.15rem;">OPS (OPEN STUDIO) — Executive Control Tower</h2>
             <p style="font-size:0.78rem; color:var(--text-secondary);">
-              Monitoring kepatuhan harian, capaian target bulanan (Hari × 2 sesi), peserta, penjualan unit, dan minat topik.
+              Monitoring kepatuhan harian, capaian target bulanan (Hari × 2 sesi), peserta, penjualan unit, dan minat topik TnC.
             </p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -1097,7 +1213,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div style="font-size:0.68rem; font-weight:700; color:var(--accent-lime); text-transform:uppercase;">Minat Materi Sesi</div>
+              <div style="font-size:0.68rem; font-weight:700; color:#fdba74; text-transform:uppercase;">Minat Materi Sesi</div>
               <h3 class="card-title">Proporsi Topic yang Diminati (%)</h3>
             </div>
             <span class="card-badge" id="dashTotalSessionsBadge">0 Sesi</span>
@@ -1108,7 +1224,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div style="font-size:0.68rem; font-weight:700; color:var(--accent-lime); text-transform:uppercase;">Diagnosis Materi OPS</div>
+              <div style="font-size:0.68rem; font-weight:700; color:#fdba74; text-transform:uppercase;">Diagnosis Materi OPS</div>
               <h3 class="card-title">Rata-rata Peserta per Materi</h3>
             </div>
             <span class="card-badge">TnC OPS</span>
@@ -1145,9 +1261,9 @@
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:0.74rem; color:var(--text-secondary);">
-            <span>● Optimal (≥50% Target)</span>
-            <span style="color:#fde047;">● Berjalan (&lt;50% Target)</span>
-            <span style="color:#fda4af;">● Perlu Prioritas (0 Sesi)</span>
+            <span style="color:var(--accent-lime);">● Optimal (≥50% Target)</span>
+            <span style="color:#fdba74;">● Berjalan (&lt;50% Target)</span>
+            <span style="color:#fb923c;">● Perlu Prioritas (0 Sesi)</span>
           </div>
         </div>
 
@@ -1160,7 +1276,7 @@
             </label>
           </div>
           <div style="display:flex; align-items:center; gap:10px;">
-            <span id="matrixShownCount" style="font-size:0.78rem; font-weight:700; color:var(--accent-lime);">Menampilkan 0 data</span>
+            <span id="matrixShownCount" style="font-size:0.78rem; font-weight:700; color:#fdba74;">Menampilkan 0 data</span>
             <button type="button" class="btn-refresh-pill" onclick="exportFilteredCSV()">Export CSV</button>
           </div>
         </div>
@@ -1173,8 +1289,8 @@
                   <th>Toko (Store)</th>
                   <th>Area Manager</th>
                   <th>Capaian vs Target</th>
-                  <th>Total Participants</th>
-                  <th>Units Sold</th>
+                  <th>Total Peserta</th>
+                  <th>Unit Terjual</th>
                   <th>Kelengkapan Foto</th>
                   <th>Status</th>
                 </tr>
@@ -1193,8 +1309,8 @@
                   <th>Store</th>
                   <th>Trainer HO</th>
                   <th>Total Sesi</th>
-                  <th>Total Participants</th>
-                  <th>Units Sold</th>
+                  <th>Total Peserta</th>
+                  <th>Unit Terjual</th>
                   <th>Avg Peserta / Sesi</th>
                 </tr>
               </thead>
@@ -1214,7 +1330,7 @@
                   <th>Session</th>
                   <th>Topic</th>
                   <th>Participants</th>
-                  <th>Units Sold</th>
+                  <th>Unit Terjual</th>
                   <th>Interested Products</th>
                   <th>Photo</th>
                 </tr>
@@ -1242,7 +1358,7 @@
     </footer>
   </div>
 
-  <!-- FLOATING BOTTOM DOCK KHUSUS IPHONE / MOBILE (ISOLASI KETAT PER MENU) -->
+  <!-- FLOATING BOTTOM DOCK KHUSUS IPHONE / MOBILE -->
   <nav class="iphone-bottom-dock" aria-label="Menu Dock iPhone">
     <button type="button" class="dock-btn active" data-tab="input" onclick="switchTab('input')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -1262,7 +1378,7 @@
     </button>
     <button type="button" class="dock-btn" data-tab="galeri" onclick="switchTab('galeri')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      <span>Galeri</span>
+      <span>Galeri Bukti</span>
     </button>
   </nav>
 
@@ -1270,6 +1386,142 @@
 
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbwOKxN23HkELTIPzzZgAaDJdm0wwqGpzQ6NA4ZKrFiz61Nt7naFPNcvo1bmV3EdMwmC7g/exec';
+
+    /* MASTER 106 STORE DIGIMAP */
+    const MASTER_106_STORES = [
+      'M118 Digimap Pondok Indah Mall 3',
+      'M119 Digimap Centrepoint Mall Medan',
+      'M120 Digimap Sun Plaza Medan',
+      'M121 Digimap Tunjungan Plaza 3 Surabaya',
+      'M122 Digimap Galaxy Mall Surabaya',
+      'M123 Digimap Mall Bali Galeria',
+      'M124 Digimap Pacific Place',
+      'M125 Digimap Supermall Karawaci',
+      'M126 Digimap Ciputra World Surabaya',
+      'M127 Digimap Lotte Shopping Avenue',
+      'M128 Digimap Emporium Mall Pluit',
+      'M129 Digimap Mall Puri Indah',
+      'M130 Digimap Sunset Road Bali',
+      'M131 Digimap Grand Indonesia',
+      'M132 Digimap Plaza Senayan',
+      'M133 Digimap Trans Studio Mall Bandung',
+      'M134 Digimap Beachwalk Bali',
+      'M201 Digimap Trans Studio Mall Cibubur',
+      'M203 Digimap AEON Mall BSD',
+      'M205 Digimap Paskal 23 Bandung',
+      'M206 Digimap Pakuwon Mall Surabaya',
+      'M212 Digimap Sunter Mall',
+      'M214 Digimap AEON Mall Sentul',
+      'M215 Digimap Mall Taman Anggrek',
+      'M216 Digimap Tentrem Mall Semarang',
+      'M217 Digimap Blok M Plaza',
+      'M218 Digimap Plaza Balikpapan',
+      'M219 Digimap Basko Padang',
+      'M21B Digimap Ruko Pemuda Blora',
+      'M21D Digimap Jig Laksana Mall',
+      'M21F Digimap Ujung Berung Town Square',
+      'M220 Digimap Malioboro Mall',
+      'M221 Digimap A Yani Pontianak',
+      'M222 Digimap Palembang Indah Mall',
+      'M223 Digimap Roxy Square Jember',
+      'M224 Digimap WTC Jambi',
+      'M225 Digimap Citimall Dumai',
+      'M226 Digimap Ambon City Center',
+      'M227 Digimap AEON Tanjung Barat',
+      'M228 Digimap Citimall Cianjur 2',
+      'M229 Digimap Trans Icon Surabaya',
+      'M230 Digimap The Park Kendari',
+      'M231 Digimap Gress Mall Gresik',
+      'M232 Digimap Pakuwon Mall Solo',
+      'M233 Digimap Unimas District Sidoarjo',
+      'M234 Digimap Citra Grand Cibubur',
+      'M235 Digimap Lippo Plaza Kramat Jati',
+      'M236 Digimap Palu Grand Mall',
+      'M237 Digimap Solo Square',
+      'M238 Digimap Pondok Indah Mall 2',
+      'M239 Digimap Icon Mall Bali',
+      'M240 Digimap Pacific Mall Tegal',
+      'M241 Digimap Revo Mall',
+      'M243 Digimap Aeon Mall Delta Mas',
+      'M244 Digimap Java Mall Semarang',
+      'M245 Digimap Living World Kota Wisata',
+      'M246 Digimap Malang Town Square',
+      'M247 Digimap Lippo Plaza Jambi',
+      'M248 Digimap Suncity Mall Sidoarjo',
+      'M249 Digimap Lippo Plaza Palangkaraya',
+      'M250 Digimap Lippo Plaza Batu',
+      'M251 Digimap The Kings Shopping Centre',
+      'M252 Digimap Binjai Mall',
+      'M253 Digimap Plaza Surabaya',
+      'M254 Digimap Basko city Mall',
+      'M255 Digimap Antasari Place',
+      'M256 Digimap Lippo Plaza Lubuklinggau',
+      'M257 Digimap City Plaza Jatinegara',
+      'M258 Digimap Lippo Plaza Manado',
+      'M259 Digimap Jatinangor Town Square',
+      'M260 Digimap Kudus Extention Mall',
+      'M261 Digimap PIK Elang Laut',
+      'M262 Digimap Suzuya Merdeka Square Siantar',
+      'M263 Digimap Citimall Sampit',
+      'M264 Digimap Plaza Semanggi',
+      'M265 Digimap Merr Street',
+      'M266 Digimap HIVE Harapan Indah',
+      'M267 Digimap Mall Cijantung',
+      'M268 Digimap Diana Mall Timika',
+      'M269 Digimap Tenth Avenue',
+      'M270 Digimap Citimall Lahat',
+      'M271 Digimap Mall Indramayu',
+      'M272 Digimap Kota Baru Parahyangan',
+      'M273 Digimap Metro Lampung',
+      'M274 Digimap Street Ciputat Raya',
+      'M275 Digimap Citimall Baturaja',
+      'M276 Digimap Shila At Sawangan',
+      'M277 Digimap Citimall Tuban',
+      'M278 Digimap A.S.S Brebes',
+      'M279 Digimap Ciumbuleuit',
+      'M281 Digimap Ngaliyan Street',
+      'M282 Digimap Citimall Pangkalan bun',
+      'M283 Digimap Basuki Rahmat Tulungagung',
+      'M284 Digimap BSD Loka',
+      'M285 Digimap Blitar Square',
+      'M286 Digimap Citimall Prabumulih',
+      'M287 Digimap Grand Tarakan',
+      'M288 Digimap Mojopahit Street Mojokerto',
+      'M289 Digimap Maleo Town Square',
+      'M290 Digimap Mandau City Mall',
+      'M292 Digimap Graha Raya',
+      'M293 Digimap Jend Sudirman Salatiga',
+      'M294 Digimap Bojonegoro Street',
+      'M295 Digimap Juanda Tasikmalaya',
+      'M296 Digimap Grand Mall Lampung',
+      'M297 Digimap Ponorogo City Center'
+    ];
+
+    const MASTER_STORE_BY_CODE = new Map();
+    const MASTER_STORE_BY_NORM = new Map();
+    MASTER_106_STORES.forEach(full => {
+      const code = full.split(/\s+/)[0].toUpperCase();
+      MASTER_STORE_BY_CODE.set(code, full);
+      MASTER_STORE_BY_NORM.set(full.toLowerCase().trim(), full);
+    });
+
+    function canonicalizeStoreName(rawStore) {
+      const clean = String(rawStore || '').trim();
+      if (!clean) return '';
+      const lower = clean.toLowerCase();
+      if (MASTER_STORE_BY_NORM.has(lower)) return MASTER_STORE_BY_NORM.get(lower);
+
+      const codeMatch = clean.toUpperCase().match(/\b(M\d{2}[A-Z0-9])\b/);
+      if (codeMatch && MASTER_STORE_BY_CODE.has(codeMatch[1])) {
+        return MASTER_STORE_BY_CODE.get(codeMatch[1]);
+      }
+
+      const byContains = MASTER_106_STORES.find(s => {
+        const nameOnly = s.replace(/^M\d{2}[A-Z0-9]\s+/i, '').toLowerCase();
+        return lower.includes(nameOnly) || nameOnly.includes(lower);
+      });
+      return byContains || clean;
+    }
 
     const TNC_TOPICS = [
       'iPhone Photography',
@@ -1304,21 +1556,26 @@
         };
       }
       const s = String(storeName || '').toLowerCase();
-      if (s.includes('bali') || s.includes('kuta') || s.includes('sunset') || s.includes('galeria') || s.includes('beachwalk') || s.includes('denpasar') || s.includes('m130')) {
+      if (s.includes('bali') || s.includes('kuta') || s.includes('sunset') || s.includes('galeria') || s.includes('beachwalk') || s.includes('denpasar') || s.includes('m130') || s.includes('m239')) {
         return { trainer: 'Novi Riyanto & Frandy Putra', am: 'Suhartono' };
       }
-      if (s.includes('balikpapan') || s.includes('samarinda') || s.includes('banjarmasin') || s.includes('pontianak') || s.includes('kalimantan')) {
+      if (s.includes('balikpapan') || s.includes('samarinda') || s.includes('banjarmasin') || s.includes('pontianak') || s.includes('palangkaraya') || s.includes('sampit') || s.includes('pangkalan bun') || s.includes('tarakan') || s.includes('kalimantan')) {
         return { trainer: 'Putra Riza Zaliana', am: 'Riyan Susanto' };
       }
-      if (s.includes('medan') || s.includes('palembang') || s.includes('pekanbaru') || s.includes('batam') || s.includes('lampung') || s.includes('padang') || s.includes('jambi')) {
+      if (s.includes('medan') || s.includes('palembang') || s.includes('pekanbaru') || s.includes('batam') || s.includes('lampung') || s.includes('padang') || s.includes('jambi') || s.includes('dumai') || s.includes('binjai') || s.includes('lubuklinggau') || s.includes('siantar') || s.includes('lahat') || s.includes('baturaja') || s.includes('prabumulih') || s.includes('mandau')) {
         return { trainer: 'Putra Riza Zaliana', am: 'Syarif Hidayat' };
       }
       if (
         s.includes('jakarta') || s.includes('pondok indah') || s.includes('grand indonesia') || s.includes('senayan') ||
-        s.includes('kelapa gading') || s.includes('kota kasablanka') || s.includes('pik') || s.includes('puri') ||
-        s.includes('tangerang') || s.includes('bsd') || s.includes('summarecon') || s.includes('bintaro') ||
-        s.includes('bekasi') || s.includes('depok') || s.includes('bogor') || s.includes('bandung') ||
-        s.includes('cianjur') || s.includes('indramayu') || s.includes('jatinangor') || s.includes('karawang')
+        s.includes('lotte') || s.includes('pluit') || s.includes('puri') || s.includes('pacific place') ||
+        s.includes('karawaci') || s.includes('bsd') || s.includes('sentul') || s.includes('anggrek') ||
+        s.includes('blok m') || s.includes('cibubur') || s.includes('sunter') || s.includes('tanjung barat') ||
+        s.includes('cianjur') || s.includes('kramat jati') || s.includes('revo') || s.includes('delta mas') ||
+        s.includes('kota wisata') || s.includes('kings') || s.includes('antasari') || s.includes('jatinegara') ||
+        s.includes('jatinangor') || s.includes('pik') || s.includes('semanggi') || s.includes('harapan indah') ||
+        s.includes('cijantung') || s.includes('tenth avenue') || s.includes('indramayu') || s.includes('parahyangan') ||
+        s.includes('ciputat') || s.includes('sawangan') || s.includes('ciumbuleuit') || s.includes('graha raya') ||
+        s.includes('tasikmalaya') || s.includes('bandung') || s.includes('ujung berung') || s.includes('paskal')
       ) {
         return { trainer: 'Dharma Wangga & Nentri Firmadoni', am: 'Syarif Hidayat' };
       }
@@ -1349,7 +1606,7 @@
         'status-dot' + (state === 'loading' ? ' loading' : state === 'error' ? ' error' : '');
     }
 
-    /* ISOLASI KETAT MASING-MASING MENU DOCK & DESKTOP */
+    /* ISOLASI MENU */
     function switchTab(tabKey) {
       const validTabs = ['input', 'kedisiplinan', 'dashboard', 'matriks', 'galeri'];
       if (!validTabs.includes(tabKey)) return;
@@ -1391,14 +1648,15 @@
         setPowerGauge(55, 'loading', 'Mengambil...', 'Memuat Data Laporan');
         const masterJson = await masterRes.json();
 
-        const recentRes = await fetch(`${GAS_URL}?action=recent&limit=250&_t=${Date.now()}`);
-        setPowerGauge(85, 'loading', 'Memproses...', 'Sinkronisasi Filter');
+        const recentRes = await fetch(`${GAS_URL}?action=recent&limit=400&_t=${Date.now()}`);
+        setPowerGauge(85, 'loading', 'Memproses...', 'Sinkronisasi 106 Store');
         const recentJson = await recentRes.json();
 
         if (masterJson.status === 'ok' && Array.isArray(masterJson.data)) {
           masterEmployees = masterJson.data.map(emp => {
-            const org = resolveOrgMapping(emp.store, emp);
-            return { ...emp, trainer: org.trainer, am: org.am };
+            const canonStore = canonicalizeStoreName(emp.store);
+            const org = resolveOrgMapping(canonStore, emp);
+            return { ...emp, store: canonStore, trainer: org.trainer, am: org.am };
           });
         }
 
@@ -1407,9 +1665,11 @@
             const matched = masterEmployees.find(
               e => e.name.toLowerCase() === String(rep.presenterName || '').toLowerCase()
             );
-            const org = resolveOrgMapping(rep.store, matched);
+            const canonStore = canonicalizeStoreName(rep.store || (matched ? matched.store : ''));
+            const org = resolveOrgMapping(canonStore, matched);
             return {
               ...rep,
+              store: canonStore,
               monthKey: extractMonthKey(rep.sessionDate),
               monthLabel: formatMonthLabel(rep.sessionDate),
               trainer: org.trainer,
@@ -1427,7 +1687,7 @@
 
         const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         document.getElementById('lastSyncText').textContent = `Update ${nowStr} WIB`;
-        setPowerGauge(100, 'ok', 'Terhubung', `${allReports.length} laporan dimuat`);
+        setPowerGauge(100, 'ok', 'Terhubung', `${allReports.length} laporan • 106 store`);
       } catch (err) {
         console.error(err);
         setPowerGauge(0, 'error', 'Gagal Sync', 'Periksa koneksi / GAS');
@@ -1473,22 +1733,16 @@
         monthSelect.value = prevMonth;
       }
 
-      const storeSet = new Set();
+      const storeSet = new Set(MASTER_106_STORES);
       masterEmployees.forEach(e => { if (e.store) storeSet.add(e.store); });
       allReports.forEach(r => { if (r.store) storeSet.add(r.store); });
-      const sortedStores = Array.from(storeSet).sort();
+      const sortedStores = Array.from(storeSet);
 
       const storeSelect = document.getElementById('filterStore');
       const prevStore = storeSelect.value;
       storeSelect.innerHTML = `<option value="ALL">Semua Store (${sortedStores.length})</option>` +
         sortedStores.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
       if (!forceLatestMonth && prevStore && sortedStores.includes(prevStore)) storeSelect.value = prevStore;
-
-      const calStoreSelect = document.getElementById('calStoreFilter');
-      const prevCalStore = calStoreSelect.value;
-      calStoreSelect.innerHTML = `<option value="ALL">Semua Store</option>` +
-        sortedStores.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-      if (!forceLatestMonth && prevCalStore && sortedStores.includes(prevCalStore)) calStoreSelect.value = prevCalStore;
     }
 
     function applyGlobalFilters(syncCalMonth = false) {
@@ -1521,13 +1775,21 @@
       document.getElementById('filterMonth').value = latestKey;
       document.getElementById('calMonthFilter').value = latestKey;
       document.getElementById('filterStore').value = 'ALL';
-      document.getElementById('calStoreFilter').value = 'ALL';
       document.getElementById('filterTrainer').value = 'ALL';
       document.getElementById('filterAM').value = 'ALL';
       applyGlobalFilters(true);
     }
 
-    /* INPUT, TNC & VALIDASI KETAT */
+    /* INPUT, PERSETUJUAN TNC & VALIDASI KETAT */
+    function onTncConsentToggle() {
+      const checked = document.getElementById('tncAgreeCheckbox').checked;
+      const bar = document.getElementById('tncConsentBar');
+      const pill = document.getElementById('tncStatusPill');
+      bar.classList.toggle('accepted', checked);
+      pill.textContent = checked ? '✓ TnC Disetujui' : 'Wajib Disetujui';
+      validateFormCompleteness();
+    }
+
     function onSessionChangeTnC() {
       const ses = document.getElementById('sessionSelect').value;
       const topicEl = document.getElementById('topicSelect');
@@ -1554,9 +1816,10 @@
       const exact = masterEmployees.find(e => e.name.toLowerCase() === q);
       if (exact) {
         selectEmployee(exact, false);
-      } else if (!q) {
+      } else {
         document.getElementById('emailInput').value = '';
         document.getElementById('storeInput').value = '';
+        renderSubmitProofCalendar();
       }
 
       if (!masterEmployees.length) {
@@ -1601,6 +1864,7 @@
       document.getElementById('presenterInput').value = emp.name;
       document.getElementById('emailInput').value = emp.email || '';
       document.getElementById('storeInput').value = emp.store || '';
+      renderSubmitProofCalendar();
       if (hideDropdown) {
         document.getElementById('autocompleteList').classList.remove('show');
       }
@@ -1655,45 +1919,63 @@
 
     function getMissingFields() {
       const missing = [];
-      if (!document.getElementById('presenterInput').value.trim()) missing.push('Presenter Name');
+      if (!document.getElementById('tncAgreeCheckbox').checked) missing.push('Persetujuan TnC OPS');
+      if (!document.getElementById('presenterInput').value.trim()) missing.push('Nama Presenter');
       if (!document.getElementById('emailInput').value.trim()) missing.push('Email');
       if (!document.getElementById('storeInput').value.trim()) missing.push('Store');
-      if (!document.getElementById('dateInput').value.trim()) missing.push('Session Date');
-      if (!document.getElementById('sessionSelect').value.trim()) missing.push('Session');
-      if (!document.getElementById('topicSelect').value.trim()) missing.push('Topic');
+      if (!document.getElementById('dateInput').value.trim()) missing.push('Tanggal Sesi');
+      if (!document.getElementById('sessionSelect').value.trim()) missing.push('Sesi TnC');
+      if (!document.getElementById('topicSelect').value.trim()) missing.push('Topik OPS');
 
       const partVal = parseInt(document.getElementById('participantsInput').value, 10);
-      if (isNaN(partVal) || partVal < 0) missing.push('Total Participants');
+      if (isNaN(partVal) || partVal < 0) missing.push('Total Peserta');
 
       const unitsVal = parseInt(document.getElementById('unitsSoldInput').value, 10);
-      if (isNaN(unitsVal) || unitsVal < 0) missing.push('Units Sold');
+      if (isNaN(unitsVal) || unitsVal < 0) missing.push('Unit Terjual');
 
       const selectedProducts = Array.from(document.querySelectorAll('#productChips .orange-chip.selected'));
-      if (!selectedProducts.length) missing.push('Interested Products');
+      if (!selectedProducts.length) missing.push('Produk yang Diminati');
 
-      if (!compressedPhotoBase64) missing.push('Report Photo');
+      if (!compressedPhotoBase64) missing.push('Foto Laporan');
       return missing;
     }
 
     function validateFormCompleteness() {
+      const tncChecked = document.getElementById('tncAgreeCheckbox').checked;
       const missing = getMissingFields();
       const btn = document.getElementById('btnSubmit');
       const hint = document.getElementById('validationStatusBox');
 
+      if (!tncChecked) {
+        btn.disabled = true;
+        btn.textContent = 'Setujui TnC Terlebih Dahulu untuk Submit';
+        hint.className = 'validation-hint';
+        hint.textContent = 'Langkah 1: Centang kotak Persetujuan TnC OPS di atas, lalu lengkapi seluruh kolom wajib.';
+        return false;
+      }
+
       if (missing.length === 0) {
         btn.disabled = false;
+        btn.textContent = 'Kirim Laporan OPS';
         hint.className = 'validation-hint ready';
-        hint.textContent = 'Semua kolom wajib sudah lengkap. Silakan tekan Kirim Laporan Open Studio.';
+        hint.textContent = 'TnC sudah disetujui dan seluruh kolom wajib lengkap. Silakan tekan Kirim Laporan OPS.';
+        return true;
       } else {
         btn.disabled = true;
+        btn.textContent = 'Lengkapi Kolom Wajib untuk Kirim';
         hint.className = 'validation-hint';
-        hint.textContent = `Tombol Kirim terkunci — belum lengkap: ${missing.join(', ')}.`;
+        hint.textContent = `TnC sudah disetujui — belum lengkap: ${missing.join(', ')}.`;
+        return false;
       }
-      return missing.length === 0;
     }
 
     async function submitReport(event) {
       event.preventDefault();
+      if (!document.getElementById('tncAgreeCheckbox').checked) {
+        showToast('Harap setujui TnC Open Studio terlebih dahulu!');
+        document.getElementById('tncAgreeCheckbox').focus();
+        return;
+      }
       if (!validateFormCompleteness()) {
         showToast('Lengkapi seluruh kolom wajib terlebih dahulu.');
         return;
@@ -1735,7 +2017,8 @@
           document.getElementById('fileInput').value = '';
           document.getElementById('photoPreview').style.display = 'none';
           document.getElementById('photoPrompt').textContent = 'Di HP: pilih Ambil Kamera untuk memotret langsung atau Pilih File / Galeri.';
-          validateFormCompleteness();
+          document.getElementById('tncAgreeCheckbox').checked = false;
+          onTncConsentToggle();
           await fetchAllData(false);
         } else {
           throw new Error(result.message || 'Gagal menyimpan laporan');
@@ -1745,15 +2028,16 @@
         setPowerGauge(0, 'error', 'Gagal Kirim', err.message);
         showToast('Error: ' + err.message);
       } finally {
-        btn.textContent = 'Kirim Laporan Open Studio';
         validateFormCompleteness();
       }
     }
 
-    /* KALENDER BULANAN BUKTI SUBMIT DENGAN FILTER MANDIRI */
+    /* KALENDER BULANAN BUKTI SUBMIT */
     function renderSubmitProofCalendar() {
       const calMonthVal = document.getElementById('calMonthFilter').value || getLatestMonthKey();
-      const calStoreVal = document.getElementById('calStoreFilter').value || 'ALL';
+      const presenterName = (document.getElementById('presenterInput').value || '').trim();
+      const selectedPresenter = masterEmployees.find(e => e.name.toLowerCase() === presenterName.toLowerCase());
+      const presenterKey = selectedPresenter ? selectedPresenter.name : '';
 
       const [year, month] = calMonthVal.split('-').map(Number);
       document.getElementById('calMonthTitle').textContent = `${MONTHS_ID[month - 1]} ${year}`;
@@ -1761,11 +2045,11 @@
       const daysInMonth = getDaysInMonth(year, month);
       const firstDayIdx = new Date(year, month - 1, 1).getDay();
 
-      const calReports = allReports.filter(r => {
-        if (r.monthKey !== calMonthVal) return false;
-        if (calStoreVal !== 'ALL' && r.store !== calStoreVal) return false;
-        return true;
-      });
+      const calReports = allReports.filter(r =>
+        Boolean(presenterKey) &&
+        r.monthKey === calMonthVal &&
+        String(r.presenterName || '').toLowerCase() === presenterKey.toLowerCase()
+      );
 
       const byDateMap = new Map();
       calReports.forEach(r => {
@@ -1795,7 +2079,7 @@
             <span class="cal-day-num">${d}</span>
             ${hasProof ? `<span class="cal-badge-count">${items.length}x</span>` : `<span style="font-size:0.62rem;color:var(--text-muted);">-</span>`}
             ${hasProof
-              ? `<button type="button" class="btn-lihat-proof" onclick="inspectProofDate('${iso}', '${escapeAttr(calStoreVal)}')">Lihat</button>`
+              ? `<button type="button" class="btn-lihat-proof" onclick="inspectProofDate('${iso}')">Lihat</button>`
               : `<span></span>`}
           </div>
         `;
@@ -1805,24 +2089,29 @@
 
       const inputDateVal = document.getElementById('dateInput').value;
       if (byDateMap.has(inputDateVal)) {
-        inspectProofDate(inputDateVal, calStoreVal);
+        inspectProofDate(inputDateVal);
       } else if (firstDateWithProof) {
-        inspectProofDate(firstDateWithProof, calStoreVal);
+        inspectProofDate(firstDateWithProof);
       } else {
         document.getElementById('proofDetailBox').innerHTML = `
           <div style="font-size:0.78rem; color:var(--text-secondary);">
-            Belum ada bukti submit pada <strong>${MONTHS_ID[month - 1]} ${year}</strong>${calStoreVal !== 'ALL' ? ` (${escapeHtml(calStoreVal)})` : ''}.
+            ${presenterKey
+              ? `Belum ada bukti submit untuk <strong>${escapeHtml(presenterKey)}</strong> pada <strong>${MONTHS_ID[month - 1]} ${year}</strong>.`
+              : 'Pilih nama presenter terlebih dahulu untuk melihat kalender bukti submit.'}
           </div>
         `;
       }
     }
 
-    function inspectProofDate(isoDate, storeFilter = 'ALL') {
-      const items = allReports.filter(r => {
-        if (r.sessionDate !== isoDate) return false;
-        if (storeFilter !== 'ALL' && r.store !== storeFilter) return false;
-        return true;
-      });
+    function inspectProofDate(isoDate) {
+      const presenterName = (document.getElementById('presenterInput').value || '').trim();
+      const selectedPresenter = masterEmployees.find(e => e.name.toLowerCase() === presenterName.toLowerCase());
+      const presenterKey = selectedPresenter ? selectedPresenter.name : '';
+      const items = allReports.filter(r =>
+        r.sessionDate === isoDate &&
+        presenterKey &&
+        String(r.presenterName || '').toLowerCase() === presenterKey.toLowerCase()
+      );
       const box = document.getElementById('proofDetailBox');
 
       if (!items.length) {
@@ -1832,12 +2121,12 @@
 
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span style="font-size:0.8rem; font-weight:800; color:var(--accent-lime);">Bukti Submit: ${escapeHtml(isoDate)}</span>
+          <span style="font-size:0.8rem; font-weight:800; color:#fdba74;">Bukti Submit ${escapeHtml(presenterKey)} • ${escapeHtml(isoDate)}</span>
           <span class="card-badge">${items.length} Laporan</span>
         </div>
         <div style="display:grid; gap:8px; max-height:220px; overflow-y:auto;">
           ${items.map(it => `
-            <div style="padding:9px 11px; border-radius:11px; background:rgba(24,36,20,0.85); border:1px solid var(--border-subtle); font-size:0.76rem;">
+            <div style="padding:9px 11px; border-radius:11px; background:rgba(24,36,20,0.88); border:1px solid rgba(251,146,60,0.28); font-size:0.76rem;">
               <div style="font-weight:700; color:#fff;">${escapeHtml(it.store)} — ${escapeHtml(it.presenterName)}</div>
               <div style="color:var(--text-secondary); margin:2px 0;">${escapeHtml(it.session)} • ${escapeHtml(it.topic)}</div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
@@ -1852,7 +2141,56 @@
       `;
     }
 
-    /* KEDISIPLINAN BULANAN */
+    /* SARAN TINDAKAN BERBASIS TNC OPS */
+    function buildTncActionAdvice(logs, focusCount, isWeekday) {
+      const ranTopics = new Set(logs.map(l => String(l.topic || '').trim()));
+      const missingCoreTopics = [];
+      if (!ranTopics.has('iPhone Photography')) missingCoreTopics.push('Jam 1: iPhone Photography');
+      if (!ranTopics.has('Markup with Apple Pencil')) missingCoreTopics.push('Jam 3: Markup with Apple Pencil');
+      if (!ranTopics.has('Multitaksing with Mac')) missingCoreTopics.push('Jam 6: Multitaksing with Mac');
+
+      const hasWatch = ranTopics.has('Activity Ring');
+      const watchNote = isWeekday && !hasWatch
+        ? ' • Weekdays: sisipkan selang-seling Jam 1 & 3 Apple Watch (Activity Ring)'
+        : '';
+
+      if (focusCount >= 2) {
+        if (missingCoreTopics.length > 0) {
+          return {
+            badge: `${focusCount} / 2 sesi • Sesuai Target`,
+            text: `Target 2 sesi terpenuhi. Rotasikan materi TnC berikutnya (${missingCoreTopics[0]}) & pastikan LOB Champion fasih.${watchNote}`,
+            color: 'var(--accent-lime)',
+            cls: 'pill-ok'
+          };
+        }
+        return {
+          badge: `${focusCount} / 2 sesi • Lengkap TnC`,
+          text: 'Konsisten 2 sesi/hari & seluruh materi LOB TnC sudah dijalankan. Pertahankan kelancaran seluruh staf & LOB Champion.',
+          color: 'var(--accent-lime)',
+          cls: 'pill-ok'
+        };
+      }
+
+      if (focusCount === 1) {
+        const nextSlot = missingCoreTopics.length ? missingCoreTopics[0] : 'Jam 1 (iPhone) / Jam 3 (iPad) / Jam 6 (Mac)';
+        return {
+          badge: `1 / 2 sesi • Kurang 1 Sesi`,
+          text: `Tambah 1 sesi lagi sesuai TnC (${nextSlot}) agar target 2 sesi/hari terpenuhi.${watchNote}`,
+          color: '#fdba74',
+          cls: 'pill-warn'
+        };
+      }
+
+      const startSlot = missingCoreTopics.length ? missingCoreTopics.slice(0, 2).join(' & ') : 'Jam 1 (iPhone Photography) & Jam 3 (Markup with Apple Pencil)';
+      return {
+        badge: `0 / 2 sesi • Belum Jalan`,
+        text: `Segera jalankan 2 sesi TnC (${startSlot}); wajibkan semua staf & LOB Champion kuasai materi.${watchNote}`,
+        color: '#fb923c',
+        cls: 'pill-miss'
+      };
+    }
+
+    /* KEDISIPLINAN BULANAN (106 MASTER STORE, TANPA NAMA AM/TRAINER DI KOLOM STORE) */
     function renderDisciplineView() {
       const { year, month, key } = getActiveMonthYear();
       const daysInMonth = getDaysInMonth(year, month);
@@ -1865,38 +2203,42 @@
       const fAM = document.getElementById('filterAM').value;
       const fStore = document.getElementById('filterStore').value;
       const statusFilter = document.getElementById('discStatusFilter').value;
+      const modeFilter = document.getElementById('discModeFilter').value;
       const q = (document.getElementById('discSearchInput').value || '').trim().toLowerCase();
 
-      const storeSet = new Set();
-      masterEmployees.forEach(e => {
-        if (!e.store) return;
-        if (fStore !== 'ALL' && e.store !== fStore) return;
-        if (fTrainer !== 'ALL' && e.trainer !== fTrainer) return;
-        if (fAM !== 'ALL' && e.am !== fAM) return;
-        storeSet.add(e.store);
-      });
+      const storeSet = new Set(MASTER_106_STORES);
+      masterEmployees.forEach(e => { if (e.store) storeSet.add(e.store); });
       filteredReports.forEach(r => { if (r.store) storeSet.add(r.store); });
 
       const today = new Date();
       const isCurrentMonth = (today.getFullYear() === year && (today.getMonth() + 1) === month);
       const elapsedDayLimit = isCurrentMonth ? today.getDate() : daysInMonth;
+      const checkDateObj = new Date(year, month - 1, Math.max(1, Math.min(elapsedDayLimit, daysInMonth)));
+      const isWeekday = checkDateObj.getDay() >= 1 && checkDateObj.getDay() <= 5;
 
-      let storeRows = Array.from(storeSet).sort().map(store => {
-        const logs = filteredReports.filter(r => r.store === store);
-        const org = resolveOrgMapping(store, masterEmployees.find(e => e.store === store));
-        const dayCounts = {};
-        for (let d = 1; d <= daysInMonth; d++) dayCounts[d] = 0;
+      let storeRows = Array.from(storeSet)
+        .filter(store => {
+          const org = resolveOrgMapping(store, masterEmployees.find(e => e.store === store));
+          if (fStore !== 'ALL' && store !== fStore) return false;
+          if (fTrainer !== 'ALL' && org.trainer !== fTrainer) return false;
+          if (fAM !== 'ALL' && org.am !== fAM) return false;
+          return true;
+        })
+        .map(store => {
+          const logs = filteredReports.filter(r => r.store === store);
+          const dayCounts = {};
+          for (let d = 1; d <= daysInMonth; d++) dayCounts[d] = 0;
 
-        logs.forEach(l => {
-          const m = String(l.sessionDate || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-          if (m && `${m[1]}-${m[2]}` === key) {
-            const dayNum = parseInt(m[3], 10);
-            if (dayCounts[dayNum] !== undefined) dayCounts[dayNum] += 1;
-          }
+          logs.forEach(l => {
+            const m = String(l.sessionDate || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (m && `${m[1]}-${m[2]}` === key) {
+              const dayNum = parseInt(m[3], 10);
+              if (dayCounts[dayNum] !== undefined) dayCounts[dayNum] += 1;
+            }
+          });
+
+          return { store, logs, totalSessions: logs.length, dayCounts };
         });
-
-        return { store, trainer: org.trainer, am: org.am, totalSessions: logs.length, dayCounts };
-      });
 
       const totalMasterStores = storeRows.length;
       const doneStoresCount = storeRows.filter(s => s.totalSessions > 0).length;
@@ -1911,7 +2253,7 @@
         <div class="disc-stat-card">
           <div class="kpi-label">Total Master Store</div>
           <div class="kpi-value">${totalMasterStores} Store</div>
-          <div class="kpi-sub">Target ${targetPerStore} sesi / store</div>
+          <div class="kpi-sub">Target ${targetPerStore} sesi / store (TnC 2×/hari)</div>
         </div>
         <div class="disc-stat-card done">
           <div class="kpi-label">✓ Sudah Jalan</div>
@@ -1920,55 +2262,120 @@
         </div>
         <div class="disc-stat-card pending">
           <div class="kpi-label">✕ Belum Jalan (0 Sesi)</div>
-          <div class="kpi-value" style="color:#fda4af;">${pendingStoresList.length} Store (${pendingPct}%)</div>
-          <div class="kpi-sub" style="color:#fda4af;">Perlu follow-up harian</div>
+          <div class="kpi-value" style="color:#fb923c;">${pendingStoresList.length} Store (${pendingPct}%)</div>
+          <div class="kpi-sub" style="color:#fdba74;">Wajib jadwalkan 2 sesi TnC/hari</div>
         </div>
       `;
 
+      const thead = document.getElementById('disciplineTableHead');
+      const tbody = document.getElementById('disciplineTableBody');
+
+      if (modeFilter === 'PRESENTER') {
+        const presMap = new Map();
+        filteredReports.forEach(r => {
+          const pName = r.presenterName || 'Tanpa Nama';
+          if (!presMap.has(pName)) {
+            presMap.set(pName, { name: pName, store: r.store || '-', logs: [], dayCounts: {} });
+            for (let d = 1; d <= daysInMonth; d++) presMap.get(pName).dayCounts[d] = 0;
+          }
+          const item = presMap.get(pName);
+          item.logs.push(r);
+          const m = String(r.sessionDate || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+          if (m && `${m[1]}-${m[2]}` === key) {
+            const dn = parseInt(m[3], 10);
+            if (item.dayCounts[dn] !== undefined) item.dayCounts[dn] += 1;
+          }
+        });
+
+        let presRows = Array.from(presMap.values()).sort((a, b) => b.logs.length - a.logs.length);
+        if (q) {
+          presRows = presRows.filter(p => p.name.toLowerCase().includes(q) || p.store.toLowerCase().includes(q));
+        }
+
+        const totalPresSessions = presRows.reduce((acc, p) => acc + p.logs.length, 0);
+        document.getElementById('discShownSummary').textContent = `Menampilkan ${presRows.length} presenter • ${totalPresSessions} sesi`;
+
+        let headHtml = `<tr><th>NO</th><th>NAMA PRESENTER</th><th>STORE</th><th>TOTAL SESI</th><th>EVALUASI MATERI TNC</th>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          headHtml += `<th style="text-align:center;">${String(d).padStart(2, '0')}</th>`;
+        }
+        headHtml += `</tr>`;
+        thead.innerHTML = headHtml;
+
+        if (!presRows.length) {
+          tbody.innerHTML = `<tr><td colspan="${daysInMonth + 5}" style="text-align:center;color:var(--text-secondary);">Belum ada aktivitas presenter pada periode ini.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = presRows.map((p, idx) => {
+          const topicsUsed = Array.from(new Set(p.logs.map(x => x.topic).filter(Boolean)));
+          const tncOk = topicsUsed.every(t => TNC_TOPICS.includes(t));
+          let cells = `
+            <td style="font-weight:700;color:var(--text-secondary);">${idx + 1}</td>
+            <td style="font-weight:700;color:#fff;">${escapeHtml(p.name)}</td>
+            <td style="font-weight:600;color:#fed7aa;">${escapeHtml(p.store)}</td>
+            <td style="font-weight:800;color:var(--accent-lime);">${p.logs.length}</td>
+            <td style="min-width:240px;white-space:normal;">
+              <span class="pill-status ${tncOk ? 'pill-ok' : 'pill-warn'}">${tncOk ? 'Sesuai TnC' : 'Cek Materi TnC'}</span>
+              <div style="font-size:0.71rem;color:#e6f2d8;margin-top:4px;">Topik: ${escapeHtml(topicsUsed.join(', ') || '-')}</div>
+            </td>
+          `;
+          for (let d = 1; d <= daysInMonth; d++) {
+            const cnt = p.dayCounts[d] || 0;
+            if (cnt >= 2) cells += `<td style="text-align:center;"><span class="day-cell-badge day-cell-ok">${cnt}</span></td>`;
+            else if (cnt === 1) cells += `<td style="text-align:center;"><span class="day-cell-badge day-cell-warn">1</span></td>`;
+            else cells += `<td style="text-align:center;color:var(--text-muted);">·</td>`;
+          }
+          return `<tr>${cells}</tr>`;
+        }).join('');
+        return;
+      }
+
+      /* MODE PER STORE */
       if (statusFilter === 'ACTIVE') storeRows = storeRows.filter(s => s.totalSessions > 0);
       if (statusFilter === 'INACTIVE') storeRows = storeRows.filter(s => s.totalSessions === 0);
       if (q) {
-        storeRows = storeRows.filter(s =>
-          s.store.toLowerCase().includes(q) ||
-          s.am.toLowerCase().includes(q) ||
-          s.trainer.toLowerCase().includes(q)
-        );
+        storeRows = storeRows.filter(s => s.store.toLowerCase().includes(q));
       }
 
       const shownSessions = storeRows.reduce((acc, s) => acc + s.totalSessions, 0);
       document.getElementById('discShownSummary').textContent = `Menampilkan ${storeRows.length} store • ${shownSessions} sesi`;
 
-      let headHtml = `<tr><th>NO</th><th>KODE / NAMA STORE</th><th>SESI</th>`;
+      let headHtml = `<tr><th>NO</th><th>KODE / NAMA STORE</th><th>TOTAL SESI</th><th>SARAN TINDAKAN (SESUAI TNC)</th>`;
       for (let d = 1; d <= daysInMonth; d++) {
         headHtml += `<th style="text-align:center;">${String(d).padStart(2, '0')}</th>`;
       }
       headHtml += `</tr>`;
-      document.getElementById('disciplineTableHead').innerHTML = headHtml;
+      thead.innerHTML = headHtml;
 
-      const tbody = document.getElementById('disciplineTableBody');
       if (!storeRows.length) {
-        tbody.innerHTML = `<tr><td colspan="${daysInMonth + 3}" style="text-align:center;color:var(--text-secondary);">Tidak ada data store sesuai filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${daysInMonth + 4}" style="text-align:center;color:var(--text-secondary);">Tidak ada data store sesuai filter.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = storeRows.map((row, idx) => {
+        const focusDay = Math.min(elapsedDayLimit, daysInMonth);
+        const focusCount = focusDay > 0 ? (row.dayCounts[focusDay] || 0) : 0;
+        const advice = buildTncActionAdvice(row.logs, focusCount, isWeekday);
+
         let cells = `
           <td style="font-weight:700;color:var(--text-secondary);">${idx + 1}</td>
-          <td>
-            <div style="font-weight:700;color:#fff;">${escapeHtml(row.store)}</div>
-            <div style="font-size:0.7rem;color:var(--text-secondary);">AM: ${escapeHtml(row.am)} • HO: ${escapeHtml(row.trainer)}</div>
-          </td>
+          <td style="font-weight:700;color:#fff;">${escapeHtml(row.store)}</td>
           <td style="font-weight:800;color:var(--accent-lime);">${row.totalSessions}</td>
+          <td style="min-width:290px;white-space:normal;">
+            <span class="pill-status ${advice.cls}">${advice.badge}</span>
+            <div style="font-size:0.72rem;color:${advice.color};margin-top:5px;line-height:1.38;white-space:normal;">${advice.text}</div>
+          </td>
         `;
 
         for (let d = 1; d <= daysInMonth; d++) {
           const cnt = row.dayCounts[d] || 0;
           if (cnt >= 2) {
-            cells += `<td style="text-align:center;"><span class="day-cell-badge day-cell-ok">${cnt}</span></td>`;
+            cells += `<td style="text-align:center;"><span class="day-cell-badge day-cell-ok" title="Sesuai TnC: ${cnt} sesi">${cnt}</span></td>`;
           } else if (cnt === 1) {
-            cells += `<td style="text-align:center;"><span class="day-cell-badge day-cell-warn">1</span></td>`;
+            cells += `<td style="text-align:center;"><span class="day-cell-badge day-cell-warn" title="1 sesi: tambah 1 sesi TnC lagi">1</span></td>`;
           } else if (d <= elapsedDayLimit) {
-            cells += `<td style="text-align:center;"><span class="day-cell-badge day-cell-miss">!</span></td>`;
+            cells += `<td style="text-align:center;"><span class="day-cell-badge day-cell-miss" title="0 sesi: jalankan 2 sesi TnC">0</span></td>`;
           } else {
             cells += `<td style="text-align:center;color:var(--text-muted);">·</td>`;
           }
@@ -2017,9 +2424,10 @@
 
       const activeStores = new Set(data.map(r => r.store).filter(Boolean)).size;
       const allMasterStores = new Set([
+        ...MASTER_106_STORES,
         ...masterEmployees.map(e => e.store).filter(Boolean),
         ...filteredReports.map(r => r.store).filter(Boolean)
-      ]).size || 1;
+      ]).size || 106;
 
       const totalTargetSessions = allMasterStores * targetPerStore;
       const targetAchPct = totalTargetSessions ? ((totalSessions / totalTargetSessions) * 100).toFixed(1) : '0.0';
@@ -2040,22 +2448,22 @@
           <div class="kpi-sub">${totalSessions} / ${totalTargetSessions} sesi</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Total Participants</div>
+          <div class="kpi-label">Total Peserta</div>
           <div class="kpi-value">${totalParticipants}</div>
-          <div class="kpi-sub">Avg ${avgPart} peserta / sesi</div>
+          <div class="kpi-sub">Rata-rata ${avgPart} peserta / sesi</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Units Sold</div>
+          <div class="kpi-label">Unit Terjual</div>
           <div class="kpi-value">${totalUnits}</div>
-          <div class="kpi-sub">${convRate}% conv. peserta</div>
+          <div class="kpi-sub">${convRate}% konversi peserta</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Store Belum Lapor</div>
-          <div class="kpi-value" style="color:#fda4af;">${missingStoresCount}</div>
-          <div class="kpi-sub" style="color:#fda4af;">Perlu follow-up</div>
+          <div class="kpi-label">Store Belum Melapor</div>
+          <div class="kpi-value" style="color:#fb923c;">${missingStoresCount}</div>
+          <div class="kpi-sub" style="color:#fdba74;">Dari ${allMasterStores} store</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Partisipasi Store</div>
+          <div class="kpi-label">Partisipasi Toko</div>
           <div class="kpi-value">${participationPct}%</div>
           <div class="kpi-sub">${activeStores} / ${allMasterStores} store aktif</div>
         </div>
@@ -2072,8 +2480,9 @@
       Object.values(charts).forEach(c => c && c.destroy());
       charts = {};
 
-      const baseGrid = { color: 'rgba(155, 194, 99, 0.12)' };
-      const baseTicks = { color: '#b2c49e', font: { size: 11, family: 'Plus Jakarta Sans' } };
+      const baseGrid = { color: 'rgba(155, 194, 99, 0.14)' };
+      const baseTicks = { color: '#cbe0b6', font: { size: 11, family: 'Plus Jakarta Sans' } };
+      const armyOrangePalette = ['#5e8338', '#f97316', '#89b354', '#fb923c', '#3f5e22', '#ea580c', '#b5dc79'];
 
       const byTopicCount = {};
       const byTopicPax = {};
@@ -2090,15 +2499,16 @@
           labels: topicLabels,
           datasets: [{
             data: topicLabels.map(k => byTopicCount[k]),
-            backgroundColor: ['#557b32', '#769c47', '#9bc263', '#b5dc79'],
-            borderWidth: 0
+            backgroundColor: armyOrangePalette,
+            borderWidth: 1,
+            borderColor: '#131d10'
           }]
         },
         options: {
           responsive: true, maintainAspectRatio: false, cutout: '55%',
           plugins: {
-            legend: { position: 'right', labels: { color: '#e4f2d0', boxWidth: 11, font: { size: 11 } } },
-            datalabels: { color: '#fff', font: { weight: 'bold', size: 11 } }
+            legend: { position: 'right', labels: { color: '#f5f9f0', boxWidth: 11, font: { size: 11 } } },
+            datalabels: { color: '#fff', font: { weight: 'bold', size: 11 }, formatter: (value) => value }
           }
         }
       });
@@ -2113,11 +2523,11 @@
         type: 'bar',
         data: {
           labels: avgList.map(x => x.label),
-          datasets: [{ label: 'Avg Peserta / Sesi', data: avgList.map(x => x.avg), backgroundColor: 'rgba(155, 194, 99, 0.85)', borderRadius: 7 }]
+          datasets: [{ label: 'Avg Peserta / Sesi', data: avgList.map(x => x.avg), backgroundColor: ['#6f9442', '#f97316', '#97be5e', '#fb923c'], borderRadius: 7 }]
         },
         options: {
           indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false }, datalabels: { color: '#fff', anchor: 'end', align: 'right', font: { weight: 'bold', size: 11 } } },
+          plugins: { legend: { display: false }, datalabels: { color: '#fff', anchor: 'center', align: 'center', font: { weight: 'bold', size: 11 }, formatter: (value) => value } },
           scales: { x: { grid: baseGrid, ticks: baseTicks, beginAtZero: true }, y: { grid: { display: false }, ticks: baseTicks } }
         }
       });
@@ -2133,11 +2543,11 @@
         type: 'bar',
         data: {
           labels: sortedDates.map(d => d.slice(5)),
-          datasets: [{ label: 'Participants', data: sortedDates.map(d => byDate[d]), backgroundColor: 'rgba(118, 156, 71, 0.85)', borderRadius: 8 }]
+          datasets: [{ label: 'Participants', data: sortedDates.map(d => byDate[d]), backgroundColor: sortedDates.map((_, i) => i % 2 === 0 ? '#6f9442' : '#f97316'), borderRadius: 8 }]
         },
         options: {
           responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false }, datalabels: { color: '#fff', anchor: 'end', align: 'top', font: { weight: 'bold', size: 11 } } },
+          plugins: { legend: { display: false }, datalabels: { color: '#fff', anchor: 'center', align: 'center', font: { weight: 'bold', size: 11 }, formatter: (value) => value } },
           scales: { x: { grid: { display: false }, ticks: baseTicks }, y: { grid: baseGrid, ticks: baseTicks, beginAtZero: true } }
         }
       });
@@ -2150,11 +2560,11 @@
         type: 'bar',
         data: {
           labels: topStores.map(x => x[0]),
-          datasets: [{ label: 'Participants', data: topStores.map(x => x[1]), backgroundColor: 'rgba(181, 220, 121, 0.85)', borderRadius: 8 }]
+          datasets: [{ label: 'Participants', data: topStores.map(x => x[1]), backgroundColor: topStores.map((_, i) => armyOrangePalette[i % armyOrangePalette.length]), borderRadius: 8 }]
         },
         options: {
           indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false }, datalabels: { color: '#fff', anchor: 'end', align: 'right', font: { weight: 'bold', size: 11 } } },
+          plugins: { legend: { display: false }, datalabels: { color: '#fff', anchor: 'center', align: 'center', font: { weight: 'bold', size: 11 }, formatter: (value) => value } },
           scales: { x: { grid: baseGrid, ticks: baseTicks, beginAtZero: true }, y: { grid: { display: false }, ticks: baseTicks } }
         }
       });
@@ -2166,7 +2576,7 @@
       const totalSessions = data.length;
       const totalPax = data.reduce((s, r) => s + (Number(r.totalParticipants) || 0), 0);
       const totalUnits = data.reduce((s, r) => s + (Number(r.unitsSold) || 0), 0);
-      const text = `*Rekap OPS (Open Studio) — ${MONTHS_ID[month - 1]} ${year}*\n• Total Sesi: ${totalSessions}\n• Total Participants: ${totalPax}\n• Units Sold: ${totalUnits}`;
+      const text = `*Rekap OPS (Open Studio) — ${MONTHS_ID[month - 1]} ${year}*\n• Total Sesi: ${totalSessions}\n• Total Peserta: ${totalPax}\n• Unit Terjual: ${totalUnits}`;
       navigator.clipboard?.writeText(text);
       showToast('Ringkasan laporan WA OPS disalin!');
     }
@@ -2191,26 +2601,28 @@
       const fAM = document.getElementById('filterAM').value;
       const fStore = document.getElementById('filterStore').value;
 
-      const storeSet = new Set();
-      masterEmployees.forEach(e => {
-        if (!e.store) return;
-        if (fStore !== 'ALL' && e.store !== fStore) return;
-        if (fTrainer !== 'ALL' && e.trainer !== fTrainer) return;
-        if (fAM !== 'ALL' && e.am !== fAM) return;
-        storeSet.add(e.store);
-      });
+      const storeSet = new Set(MASTER_106_STORES);
+      masterEmployees.forEach(e => { if (e.store) storeSet.add(e.store); });
       filteredReports.forEach(r => { if (r.store) storeSet.add(r.store); });
 
-      let storeMatrix = Array.from(storeSet).sort().map(store => {
-        const logs = filteredReports.filter(r => r.store === store);
-        const org = resolveOrgMapping(store, masterEmployees.find(e => e.store === store));
-        const done = logs.length;
-        const pct = Math.min(100, Math.round((done / targetPerStore) * 100));
-        const pax = logs.reduce((s, r) => s + (Number(r.totalParticipants) || 0), 0);
-        const units = logs.reduce((s, r) => s + (Number(r.unitsSold) || 0), 0);
-        const photos = logs.filter(r => r.photoUrl && r.photoUrl.trim()).length;
-        return { store, am: org.am, done, target: targetPerStore, pct, pax, units, photos };
-      });
+      let storeMatrix = Array.from(storeSet)
+        .filter(store => {
+          const org = resolveOrgMapping(store, masterEmployees.find(e => e.store === store));
+          if (fStore !== 'ALL' && store !== fStore) return false;
+          if (fTrainer !== 'ALL' && org.trainer !== fTrainer) return false;
+          if (fAM !== 'ALL' && org.am !== fAM) return false;
+          return true;
+        })
+        .map(store => {
+          const logs = filteredReports.filter(r => r.store === store);
+          const org = resolveOrgMapping(store, masterEmployees.find(e => e.store === store));
+          const done = logs.length;
+          const pct = Math.min(100, Math.round((done / targetPerStore) * 100));
+          const pax = logs.reduce((s, r) => s + (Number(r.totalParticipants) || 0), 0);
+          const units = logs.reduce((s, r) => s + (Number(r.unitsSold) || 0), 0);
+          const photos = logs.filter(r => r.photoUrl && r.photoUrl.trim()).length;
+          return { store, am: org.am, done, target: targetPerStore, pct, pax, units, photos };
+        });
 
       if (onlyPriority) storeMatrix = storeMatrix.filter(m => m.done === 0 || m.pct < 25);
       if (q) storeMatrix = storeMatrix.filter(m => m.store.toLowerCase().includes(q) || m.am.toLowerCase().includes(q));
@@ -2304,7 +2716,7 @@
 
     function exportFilteredCSV() {
       if (!filteredReports.length) { showToast('Tidak ada data untuk diexport.'); return; }
-      const headers = ['Session Date', 'Presenter Name', 'Email', 'Store', 'Trainer HO', 'AM', 'Session', 'Topic', 'Total Participants', 'Units Sold', 'Interested Products', 'Report Photo'];
+      const headers = ['Session Date', 'Presenter Name', 'Email', 'Store', 'Trainer HO', 'AM', 'Session', 'Topic', 'Total Peserta', 'Unit Terjual', 'Interested Products', 'Report Photo'];
       const lines = [headers.join(',')];
       filteredReports.forEach(r => {
         const vals = [r.sessionDate, r.presenterName, r.email, r.store, r.trainer, r.am, r.session, r.topic, r.totalParticipants, r.unitsSold, r.interestedProducts, r.photoUrl]
@@ -2372,6 +2784,7 @@
       const now = new Date();
       const localIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       document.getElementById('dateInput').value = localIso;
+      populateFilterDropdowns(true);
       switchTab('input');
       validateFormCompleteness();
       fetchAllData(true);
