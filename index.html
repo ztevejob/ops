@@ -12,10 +12,10 @@
   <style>
     :root {
       --bg-base: #0c120b;
-      --bg-surface: rgba(20, 29, 17, 0.84);
-      --bg-card: rgba(25, 36, 21, 0.90);
-      --bg-input: rgba(14, 21, 12, 0.92);
-      --border-subtle: rgba(145, 176, 114, 0.22);
+      --bg-surface: rgba(20, 29, 17, 0.88);
+      --bg-card: rgba(25, 36, 21, 0.92);
+      --bg-input: rgba(14, 21, 12, 0.94);
+      --border-subtle: rgba(145, 176, 114, 0.24);
       --text-primary: #f4f8ef;
       --text-secondary: #b2c49e;
       --text-muted: #7c8f69;
@@ -25,6 +25,11 @@
       --accent-lime: #b5dc79;
       --accent-amber: #fbbf24;
       --accent-rose: #fb7185;
+      /* Aksen Oranye Terang Form Input */
+      --orange-bright: #f97316;
+      --orange-glow: #fb923c;
+      --orange-border: rgba(251, 146, 60, 0.72);
+      --grad-orange: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fb923c 100%);
       --shadow-card: 0 18px 38px -16px rgba(0, 0, 0, 0.72);
     }
 
@@ -40,107 +45,123 @@
       color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.5;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
+    }
+
+    /* STICKY HEADER AGAR TETAP MENEMPEL DI ATAS SAAT DISCROLL */
+    .sticky-header-shell {
+      position: sticky;
+      top: 0;
+      z-index: 95;
+      background: rgba(12, 18, 11, 0.90);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(155, 194, 99, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .sticky-header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .app-shell { max-width: 1360px; margin: 0 auto; padding: 18px 18px 32px; }
 
-    .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 14px; margin-bottom: 16px;
-    }
-
     .brand-group { display: flex; align-items: center; gap: 12px; }
 
     .brand-badge {
-      width: 44px; height: 44px; border-radius: 14px; background: var(--grad-army);
+      width: 42px; height: 42px; border-radius: 13px; background: var(--grad-army);
       display: grid; place-items: center; box-shadow: 0 8px 22px rgba(118, 156, 71, 0.38);
       flex-shrink: 0;
     }
 
-    .brand-badge svg { width: 22px; height: 22px; color: #fff; }
+    .brand-badge svg { width: 21px; height: 21px; color: #fff; }
 
     .brand-title {
-      font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em;
+      font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em;
       background: linear-gradient(90deg, #ffffff 0%, #cbe3a8 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
-    .brand-sub { font-size: 0.78rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .brand-sub { font-size: 0.75rem; color: var(--text-secondary); display: flex; align-items: center; gap: 7px; }
 
-    .nav-bar-wrapper { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
-
-    .nav-pill-container {
-      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px;
-      border-radius: 999px; background: rgba(20, 29, 17, 0.90);
-      border: 1px solid rgba(137, 179, 84, 0.35); backdrop-filter: blur(16px);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+    .desktop-nav-pill {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 5px;
+      border-radius: 999px; background: rgba(20, 29, 17, 0.94);
+      border: 1px solid rgba(137, 179, 84, 0.35);
     }
 
     .nav-tab {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 17px;
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px;
       border-radius: 999px; border: none; background: transparent; color: #cfe0bc;
-      font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-      transition: all 0.22s ease; white-space: nowrap;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      transition: all 0.2s ease; white-space: nowrap;
     }
 
-    .nav-tab svg { width: 16px; height: 16px; opacity: 0.85; flex-shrink: 0; }
+    .nav-tab svg { width: 15px; height: 15px; opacity: 0.85; flex-shrink: 0; }
     .nav-tab:hover:not(.active) { color: #fff; background: rgba(137, 179, 84, 0.14); }
-    .nav-tab.active { background: var(--grad-army); color: #ffffff; box-shadow: 0 6px 20px rgba(118, 156, 71, 0.42); }
+    .nav-tab.active { background: var(--grad-army); color: #ffffff; box-shadow: 0 5px 16px rgba(118, 156, 71, 0.42); }
     .nav-tab.active svg { opacity: 1; }
 
-    .action-pills { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-left: auto; }
+    .action-pills { display: inline-flex; align-items: center; gap: 8px; }
 
     .btn-refresh-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px;
       border-radius: 999px; border: 1px solid rgba(155, 194, 99, 0.45);
-      background: rgba(22, 32, 18, 0.88); color: #e9f5d8; font-family: inherit;
-      font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
-      backdrop-filter: blur(12px);
+      background: rgba(22, 32, 18, 0.9); color: #e9f5d8; font-family: inherit;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease;
     }
 
     .btn-refresh-pill:hover { border-color: var(--accent-lime); background: rgba(118, 156, 71, 0.22); color: #fff; }
     .btn-refresh-pill.spinning svg { animation: spin 0.9s linear infinite; }
 
     .status-gauge-pill {
-      display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 8px;
+      display: inline-flex; align-items: center; gap: 9px; padding: 5px 14px 5px 7px;
       border-radius: 999px; border: 1px solid rgba(155, 194, 99, 0.48);
-      background: rgba(18, 28, 15, 0.92); backdrop-filter: blur(12px);
-      box-shadow: 0 0 20px rgba(137, 179, 84, 0.14);
+      background: rgba(18, 28, 15, 0.94);
     }
 
-    .gauge-ring-wrap { position: relative; width: 32px; height: 32px; display: grid; place-items: center; }
-    .gauge-ring-wrap svg { width: 32px; height: 32px; transform: rotate(-90deg); }
+    .gauge-ring-wrap { position: relative; width: 30px; height: 30px; display: grid; place-items: center; }
+    .gauge-ring-wrap svg { width: 30px; height: 30px; transform: rotate(-90deg); }
     .gauge-track { fill: none; stroke: rgba(155, 194, 99, 0.2); stroke-width: 3.2; }
     .gauge-progress {
       fill: none; stroke: url(#gaugeGrad); stroke-width: 3.2; stroke-linecap: round;
       stroke-dasharray: 75.4; stroke-dashoffset: 0; transition: stroke-dashoffset 0.35s ease;
     }
-    .gauge-pct { position: absolute; font-size: 0.56rem; font-weight: 800; color: var(--accent-lime); letter-spacing: -0.03em; }
+    .gauge-pct { position: absolute; font-size: 0.54rem; font-weight: 800; color: var(--accent-lime); letter-spacing: -0.03em; }
     .status-text-block { display: flex; flex-direction: column; line-height: 1.15; }
-    .status-main { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: var(--accent-lime); }
+    .status-main { display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 700; color: var(--accent-lime); }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-lime); box-shadow: 0 0 8px var(--accent-lime); }
     .status-dot.loading { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; animation: pulse 1s infinite; }
     .status-dot.error { background: #fb7185; box-shadow: 0 0 8px #fb7185; }
-    .status-sub { font-size: 0.67rem; color: var(--text-secondary); }
+    .status-sub { font-size: 0.64rem; color: var(--text-secondary); }
 
+    /* FILTER GLOBAL (DISEMBUNYIKAN SAAT DI MENU INPUT) */
     .filter-panel {
       background: var(--bg-surface); border: 1px solid var(--border-subtle);
-      border-radius: 20px; padding: 14px 16px; margin-bottom: 20px;
+      border-radius: 20px; padding: 14px 16px; margin-bottom: 18px;
       backdrop-filter: blur(16px); box-shadow: var(--shadow-card);
     }
 
+    .filter-panel.is-hidden { display: none !important; }
+
     .filter-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; }
     .filter-item label {
-      display: flex; align-items: center; gap: 6px; font-size: 0.72rem;
+      display: flex; align-items: center; gap: 6px; font-size: 0.7rem;
       font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-      color: var(--text-secondary); margin-bottom: 6px;
+      color: var(--text-secondary); margin-bottom: 5px;
     }
 
     .filter-select, .filter-input {
-      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-subtle);
+      width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border-subtle);
       background: var(--bg-input); color: var(--text-primary); font-family: inherit;
-      font-size: 0.84rem; font-weight: 600; outline: none;
+      font-size: 0.83rem; font-weight: 600; outline: none;
     }
 
     .filter-select:focus, .filter-input:focus {
@@ -148,15 +169,16 @@
     }
 
     .btn-reset-filter {
-      width: 100%; padding: 10px 14px; border-radius: 12px;
-      border: 1px solid rgba(155, 194, 99, 0.32); background: rgba(42, 59, 34, 0.65);
+      width: 100%; padding: 9px 14px; border-radius: 12px;
+      border: 1px solid rgba(155, 194, 99, 0.35); background: rgba(42, 59, 34, 0.72);
       color: #e4f2d0; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
 
     .btn-reset-filter:hover { background: var(--grad-army); border-color: transparent; color: #fff; }
 
-    .tab-view { display: none; animation: fadeIn 0.25s ease; }
-    .tab-view.active { display: block; }
+    /* ISOLASI KETAT MASING-MASING MENU DOCK / TAB */
+    .tab-view { display: none !important; }
+    .tab-view.active { display: block !important; animation: fadeIn 0.22s ease; }
 
     .card {
       background: var(--bg-card); border: 1px solid var(--border-subtle);
@@ -170,99 +192,196 @@
       background: rgba(137, 179, 84, 0.18); color: var(--accent-lime); border: 1px solid rgba(155, 194, 99, 0.36);
     }
 
-    /* INPUT LAYOUT + CALENDAR PROOF */
+    /* BANNER TNC OPEN STUDIO */
+    .tnc-box {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(75, 107, 45, 0.24));
+      border: 1px solid rgba(251, 146, 60, 0.45);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .tnc-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #fdba74;
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tnc-note {
+      font-size: 0.75rem;
+      color: #e6f2d8;
+      margin-bottom: 8px;
+    }
+
+    .tnc-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+      font-size: 0.76rem;
+      color: #fff7ed;
+      list-style: none;
+    }
+
+    .tnc-list li {
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: rgba(14, 21, 12, 0.58);
+      border: 1px solid rgba(251, 146, 60, 0.24);
+    }
+
+    .tnc-list li strong { color: #fb923c; }
+
+    /* INPUT LAYOUT & KOLOM ORANYE TERANG */
     .input-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; align-items: start; }
     .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
     .form-group.full { grid-column: 1 / -1; }
 
     .form-label {
-      font-size: 0.78rem; font-weight: 700; color: #dbe9ca;
+      font-size: 0.78rem; font-weight: 700; color: #ffedd5;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
     .auto-tag {
       font-size: 0.66rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
-      background: rgba(118, 156, 71, 0.24); color: var(--accent-lime); border: 1px solid rgba(155, 194, 99, 0.36);
+      background: rgba(249, 115, 22, 0.22); color: #fdba74; border: 1px solid rgba(251, 146, 60, 0.48);
       white-space: nowrap;
     }
 
-    .form-control {
-      width: 100%; padding: 11px 14px; border-radius: 13px; border: 1px solid var(--border-subtle);
-      background: var(--bg-input); color: var(--text-primary); font-family: inherit;
-      font-size: 0.88rem; font-weight: 500; outline: none; transition: all 0.2s;
+    .orange-input {
+      width: 100%; padding: 11px 14px; border-radius: 13px;
+      border: 1.5px solid var(--orange-border);
+      background: linear-gradient(145deg, rgba(67, 26, 7, 0.86), rgba(38, 17, 7, 0.94));
+      color: #fff7ed; font-family: inherit;
+      font-size: 0.88rem; font-weight: 600; outline: none; transition: all 0.2s;
+      box-shadow: inset 0 1px 0 rgba(253, 186, 116, 0.16);
     }
 
-    .form-control:focus { border-color: var(--accent-lime); box-shadow: 0 0 0 3px rgba(137, 179, 84, 0.2); }
-    .form-control[readonly] {
-      background: rgba(29, 41, 24, 0.72); color: #c5d8af;
-      border-color: rgba(137, 179, 84, 0.25); cursor: not-allowed;
+    .orange-input::placeholder { color: rgba(254, 215, 170, 0.56); }
+    .orange-input:focus {
+      border-color: #fb923c;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.28);
+      background: linear-gradient(145deg, rgba(84, 32, 9, 0.92), rgba(45, 20, 8, 0.96));
+    }
+    .orange-input[readonly] {
+      background: linear-gradient(145deg, rgba(52, 22, 8, 0.78), rgba(29, 14, 7, 0.88));
+      color: #fed7aa;
+      border-color: rgba(251, 146, 60, 0.45);
+      cursor: not-allowed;
     }
 
     .autocomplete-list {
       position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 250px;
-      overflow-y: auto; background: #131d10; border: 1px solid rgba(155, 194, 99, 0.55);
-      border-radius: 14px; box-shadow: 0 18px 38px rgba(0, 0, 0, 0.85); z-index: 60; display: none;
+      overflow-y: auto; background: #231108; border: 1.5px solid var(--orange-bright);
+      border-radius: 14px; box-shadow: 0 18px 38px rgba(0, 0, 0, 0.88); z-index: 60; display: none;
     }
 
     .autocomplete-list.show { display: block; }
-    .ac-item { padding: 11px 14px; cursor: pointer; border-bottom: 1px solid rgba(155, 194, 99, 0.12); }
+    .ac-item { padding: 11px 14px; cursor: pointer; border-bottom: 1px solid rgba(251, 146, 60, 0.16); }
     .ac-item:last-child { border-bottom: none; }
-    .ac-item:hover { background: rgba(118, 156, 71, 0.28); }
+    .ac-item:hover { background: rgba(249, 115, 22, 0.28); }
     .ac-name { font-size: 0.88rem; font-weight: 700; color: #fff; }
-    .ac-meta { font-size: 0.73rem; color: var(--accent-lime); margin-top: 2px; }
-    .ac-empty { padding: 12px 14px; font-size: 0.8rem; color: var(--text-secondary); }
+    .ac-meta { font-size: 0.73rem; color: #fdba74; margin-top: 2px; }
+    .ac-empty { padding: 12px 14px; font-size: 0.8rem; color: #fed7aa; }
 
-    .stepper-box {
-      display: flex; align-items: center; background: var(--bg-input);
-      border: 1px solid var(--border-subtle); border-radius: 13px; padding: 4px;
+    .orange-stepper {
+      display: flex; align-items: center;
+      background: linear-gradient(145deg, rgba(67, 26, 7, 0.85), rgba(38, 17, 7, 0.94));
+      border: 1.5px solid var(--orange-border); border-radius: 13px; padding: 4px;
     }
 
-    .stepper-btn {
+    .orange-stepper-btn {
       width: 38px; height: 36px; border-radius: 10px; border: none;
-      background: rgba(118, 156, 71, 0.25); color: #fff; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+      background: rgba(249, 115, 22, 0.28); color: #fff7ed;
+      font-size: 1.15rem; font-weight: 800; cursor: pointer;
     }
 
-    .stepper-btn:hover { background: var(--accent-army); }
-    .stepper-input {
+    .orange-stepper-btn:hover { background: var(--grad-orange); color: #fff; }
+
+    .orange-stepper-input {
       flex: 1; text-align: center; background: transparent; border: none;
-      color: #fff; font-family: inherit; font-size: 1rem; font-weight: 800; outline: none; width: 100%;
+      color: #fff7ed; font-family: inherit; font-size: 1rem; font-weight: 800; outline: none; width: 100%;
     }
 
     .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip-btn {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-subtle);
-      background: rgba(17, 25, 14, 0.85); color: #d6e6c3; font-family: inherit;
-      font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.18s;
+    .orange-chip {
+      padding: 8px 14px; border-radius: 999px;
+      border: 1.5px solid rgba(251, 146, 60, 0.48);
+      background: rgba(58, 24, 9, 0.75); color: #fed7aa;
+      font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all 0.18s;
     }
 
-    .chip-btn.selected {
-      background: var(--grad-army); border-color: transparent; color: #fff;
-      box-shadow: 0 4px 14px rgba(118, 156, 71, 0.35);
+    .orange-chip:hover { border-color: #fb923c; color: #fff; }
+    .orange-chip.selected {
+      background: var(--grad-orange); border-color: transparent; color: #fff;
+      box-shadow: 0 4px 16px rgba(249, 115, 22, 0.42);
     }
 
-    .photo-box {
-      border: 1.5px dashed rgba(155, 194, 99, 0.48); border-radius: 16px;
-      padding: 16px; text-align: center; background: rgba(14, 21, 12, 0.72); cursor: pointer;
+    .orange-photo-box {
+      border: 1.5px dashed var(--orange-border); border-radius: 16px;
+      padding: 16px; text-align: center;
+      background: linear-gradient(145deg, rgba(67, 26, 7, 0.65), rgba(28, 14, 7, 0.88));
     }
 
-    .photo-box:hover { border-color: var(--accent-lime); background: rgba(118, 156, 71, 0.08); }
-    .photo-preview { max-height: 180px; border-radius: 12px; margin-top: 10px; display: none; object-fit: cover; border: 1px solid var(--border-subtle); }
+    .mobile-upload-actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 8px;
+    }
+
+    .btn-orange-action {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px;
+      border-radius: 12px; border: 1px solid rgba(251, 146, 60, 0.65);
+      background: var(--grad-orange); color: #fff; font-family: inherit;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.32);
+    }
+
+    .btn-orange-outline {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px;
+      border-radius: 12px; border: 1.5px solid var(--orange-bright);
+      background: rgba(249, 115, 22, 0.18); color: #ffedd5; font-family: inherit;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    }
+
+    .btn-orange-outline:hover { background: rgba(249, 115, 22, 0.32); color: #fff; }
+
+    .photo-preview { max-height: 180px; border-radius: 12px; margin-top: 10px; display: none; object-fit: cover; border: 1.5px solid var(--orange-border); }
+
+    .validation-hint {
+      font-size: 0.75rem; font-weight: 700; color: #fdba74;
+      background: rgba(249, 115, 22, 0.12); border: 1px solid rgba(251, 146, 60, 0.35);
+      padding: 8px 12px; border-radius: 11px; margin-top: 4px;
+    }
+    .validation-hint.ready {
+      color: var(--accent-lime); background: rgba(137, 179, 84, 0.14); border-color: rgba(181, 220, 121, 0.42);
+    }
 
     .btn-submit {
       width: 100%; padding: 14px 20px; border-radius: 14px; border: none;
-      background: var(--grad-army); color: #fff; font-family: inherit;
+      background: var(--grad-orange); color: #fff; font-family: inherit;
       font-size: 0.95rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 10px 24px rgba(118, 156, 71, 0.4); margin-top: 6px;
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.42); margin-top: 4px;
+      transition: all 0.2s ease;
     }
 
-    .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-submit:disabled {
+      opacity: 0.38; filter: grayscale(0.45); cursor: not-allowed; box-shadow: none;
+    }
 
     /* KALENDER BULANAN BUKTI SUBMIT */
     .proof-cal-card {
       background: linear-gradient(165deg, rgba(75, 107, 45, 0.24) 0%, rgba(20, 29, 17, 0.95) 62%);
       border: 1px solid rgba(155, 194, 99, 0.36); border-radius: 22px; padding: 20px;
       box-shadow: var(--shadow-card);
+    }
+
+    .cal-filter-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
     }
 
     .cal-weekdays {
@@ -328,7 +447,7 @@
     .btn-copy-wa:hover { background: rgba(251, 113, 133, 0.26); color: #fff; }
 
     .disc-filter-grid {
-      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
     }
 
     .disc-3kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
@@ -370,7 +489,7 @@
     .kpi-sub { font-size: 0.7rem; color: var(--accent-lime); margin-top: 3px; font-weight: 600; }
 
     .dash-filter-bar {
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
     }
 
     .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -417,11 +536,14 @@
     .gallery-meta { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 8px; }
     .gallery-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 700; color: var(--accent-lime); text-decoration: none; }
 
+    /* IPHONE / MOBILE FLOATING BOTTOM DOCK */
+    .iphone-bottom-dock { display: none; }
+
     .toast {
       position: fixed; bottom: 22px; right: 22px; padding: 13px 18px; border-radius: 14px;
-      background: #142010; border: 1px solid var(--accent-lime); color: #fff;
-      font-size: 0.85rem; font-weight: 600; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7);
-      transform: translateY(120%); opacity: 0; transition: all 0.28s ease; z-index: 100;
+      background: #231108; border: 1.5px solid var(--orange-bright); color: #fff7ed;
+      font-size: 0.85rem; font-weight: 700; box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75);
+      transform: translateY(150%); opacity: 0; transition: all 0.28s ease; z-index: 120;
     }
     .toast.show { transform: translateY(0); opacity: 1; }
 
@@ -433,26 +555,62 @@
 
     @media (max-width: 1180px) {
       .dash-6kpi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .disc-filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
 
     @media (max-width: 1024px) {
       .filter-grid, .dash-filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .disc-3kpi, .dash-6kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .input-layout, .charts-grid { grid-template-columns: 1fr; }
-      .action-pills { margin-left: 0; }
+      .input-layout, .charts-grid, .tnc-list { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 640px) {
-      .filter-grid, .form-grid, .disc-3kpi, .dash-6kpi, .disc-filter-grid, .dash-filter-bar { grid-template-columns: 1fr; }
-      .nav-pill-container { width: 100%; border-radius: 20px; justify-content: space-between; }
-      .nav-tab { flex: 1 1 auto; justify-content: center; padding: 9px 11px; font-size: 0.78rem; }
+    @media (max-width: 768px) {
+      body { padding-bottom: calc(94px + env(safe-area-inset-bottom)); }
+      .desktop-nav-pill { display: none; }
+      .sticky-header-inner { padding: 10px 14px; }
+      .brand-title { font-size: 1.02rem; }
+      .brand-sub { font-size: 0.68rem; }
+      .btn-refresh-pill span { display: none; }
+      .filter-grid, .form-grid, .disc-3kpi, .dash-6kpi, .disc-filter-grid, .dash-filter-bar, .cal-filter-row { grid-template-columns: 1fr; }
+
+      .iphone-bottom-dock {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: calc(8px + env(safe-area-inset-bottom));
+        padding: 7px 6px;
+        border-radius: 22px;
+        background: rgba(18, 27, 15, 0.96);
+        border: 1.5px solid rgba(181, 220, 121, 0.45);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.82);
+        z-index: 105;
+      }
+
+      .dock-btn {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 3px; padding: 7px 4px; border-radius: 15px; border: none;
+        background: transparent; color: #cfe0bc; font-family: inherit;
+        font-size: 0.63rem; font-weight: 800; cursor: pointer; line-height: 1.1;
+      }
+
+      .dock-btn svg { width: 17px; height: 17px; }
+      .dock-btn.active {
+        background: var(--grad-army); color: #fff;
+        box-shadow: 0 4px 14px rgba(118, 156, 71, 0.42);
+      }
+
+      .toast { bottom: calc(84px + env(safe-area-inset-bottom)); left: 14px; right: 14px; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
+  <!-- STICKY HEADER -->
+  <header class="sticky-header-shell">
+    <div class="sticky-header-inner">
       <div class="brand-group">
         <div class="brand-badge">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -470,11 +628,9 @@
           </div>
         </div>
       </div>
-    </header>
 
-    <div class="nav-bar-wrapper">
-      <nav class="nav-pill-container" role="tablist" aria-label="Menu Utama">
-        <button class="nav-tab active" data-tab="input" onclick="switchTab('input')">
+      <nav class="desktop-nav-pill" role="tablist" aria-label="Menu Utama Desktop">
+        <button type="button" class="nav-tab active" data-tab="input" onclick="switchTab('input')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
             <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
@@ -483,7 +639,7 @@
           <span>Input</span>
         </button>
 
-        <button class="nav-tab" data-tab="kedisiplinan" onclick="switchTab('kedisiplinan')">
+        <button type="button" class="nav-tab" data-tab="kedisiplinan" onclick="switchTab('kedisiplinan')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="16" y1="2" x2="16" y2="6"></line>
@@ -494,7 +650,7 @@
           <span>Kedisiplinan</span>
         </button>
 
-        <button class="nav-tab" data-tab="dashboard" onclick="switchTab('dashboard')">
+        <button type="button" class="nav-tab" data-tab="dashboard" onclick="switchTab('dashboard')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path>
             <path d="M22 12A10 10 0 0 0 12 2v10z"></path>
@@ -502,7 +658,7 @@
           <span>Dashboard</span>
         </button>
 
-        <button class="nav-tab" data-tab="matriks" onclick="switchTab('matriks')">
+        <button type="button" class="nav-tab" data-tab="matriks" onclick="switchTab('matriks')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
             <line x1="3" y1="9" x2="21" y2="9"></line>
@@ -512,7 +668,7 @@
           <span>Matriks &amp; Log</span>
         </button>
 
-        <button class="nav-tab" data-tab="galeri" onclick="switchTab('galeri')">
+        <button type="button" class="nav-tab" data-tab="galeri" onclick="switchTab('galeri')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
             <circle cx="8.5" cy="8.5" r="1.5"></circle>
@@ -523,8 +679,8 @@
       </nav>
 
       <div class="action-pills">
-        <button id="btnRefresh" class="btn-refresh-pill" onclick="fetchAllData()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" id="btnRefresh" class="btn-refresh-pill" onclick="fetchAllData()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10"></polyline>
             <polyline points="1 20 1 14 7 14"></polyline>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
@@ -556,8 +712,11 @@
         </div>
       </div>
     </div>
+  </header>
 
-    <section class="filter-panel" aria-label="Filter Global">
+  <div class="app-shell">
+    <!-- FILTER GLOBAL (DISEMBUNYIKAN SAAT BERADA DI MENU INPUT) -->
+    <section id="globalFilterPanel" class="filter-panel is-hidden" aria-label="Filter Global">
       <div class="filter-grid">
         <div class="filter-item">
           <label for="filterMonth">Bulan (Otomatis)</label>
@@ -602,28 +761,44 @@
 
     <!-- TAB 1: INPUT & KALENDER BUKTI SUBMIT -->
     <main id="view-input" class="tab-view active">
+      <div class="tnc-box">
+        <div class="tnc-title">
+          <span>TnC Pelaksanaan OPS (Open Studio) di Toko</span>
+          <span class="auto-tag">Semua Staf Wajib Bisa • LOB Champion Wajib Fasih</span>
+        </div>
+        <p class="tnc-note">
+          Seluruh staf wajib mampu menjalankan OPS, sedangkan masing-masing LOB Champion wajib fasih dan menguasai penuh materi LOB-nya.
+        </p>
+        <ul class="tnc-list">
+          <li><strong>Jam 1:</strong> iPhone — <em>iPhone Photography</em></li>
+          <li><strong>Jam 3:</strong> iPad — <em>Markup with Apple Pencil</em></li>
+          <li><strong>Jam 6:</strong> Mac — <em>Multitaksing with Mac</em></li>
+          <li><strong>Jam 1 &amp; 3 (Selang-seling Weekdays):</strong> Apple Watch — <em>Activity Ring</em></li>
+        </ul>
+      </div>
+
       <div class="input-layout">
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Form Laporan OPS (Open Studio)</h2>
-            <span class="card-badge">Auto-Fill Master Karyawan</span>
+            <span class="card-badge" style="background:rgba(249,115,22,0.18);color:#fdba74;border-color:rgba(251,146,60,0.45);">Kolom Wajib Oranye Terang</span>
           </div>
 
           <form id="reportForm" onsubmit="submitReport(event)">
             <div class="form-grid">
               <div class="form-group full">
                 <label class="form-label" for="presenterInput">
-                  <span>Presenter Name</span>
+                  <span>Presenter Name *</span>
                   <span class="auto-tag" id="masterCountBadge">0 Karyawan dimuat</span>
                 </label>
                 <input
                   type="text"
                   id="presenterInput"
-                  class="form-control"
+                  class="orange-input"
                   placeholder="Klik atau ketik nama presenter untuk auto-suggest..."
                   autocomplete="off"
                   required
-                  oninput="handlePresenterSearch(this.value)"
+                  oninput="handlePresenterSearch(this.value); validateFormCompleteness();"
                   onfocus="handlePresenterSearch(this.value)"
                 />
                 <div id="autocompleteList" class="autocomplete-list"></div>
@@ -631,21 +806,21 @@
 
               <div class="form-group">
                 <label class="form-label" for="emailInput">
-                  <span>Email</span>
+                  <span>Email *</span>
                   <span class="auto-tag">Auto</span>
                 </label>
-                <input type="email" id="emailInput" class="form-control" placeholder="Terisi otomatis..." readonly required />
+                <input type="email" id="emailInput" class="orange-input" placeholder="Terisi otomatis..." readonly required />
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="storeInput">
-                  <span>Store</span>
+                  <span>Store *</span>
                   <span class="auto-tag">Auto Locked</span>
                 </label>
                 <input
                   type="text"
                   id="storeInput"
-                  class="form-control"
+                  class="orange-input"
                   placeholder="Terisi otomatis dari Master Karyawan..."
                   readonly
                   required
@@ -654,99 +829,133 @@
 
               <div class="form-group">
                 <label class="form-label" for="dateInput">
-                  <span>Session Date</span>
+                  <span>Session Date *</span>
                 </label>
-                <input type="date" id="dateInput" class="form-control" required onchange="renderSubmitProofCalendar()" />
+                <input
+                  type="date"
+                  id="dateInput"
+                  class="orange-input"
+                  required
+                  onchange="syncCalendarWithDateInput(); validateFormCompleteness();"
+                />
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="sessionSelect">
-                  <span>Session</span>
+                  <span>Session (Sesuai TnC) *</span>
                 </label>
-                <select id="sessionSelect" class="form-control" required>
-                  <option value="">Pilih Sesi...</option>
-                  <option value="Session 1 (11.00 - 12.00)">Session 1 (11.00 - 12.00)</option>
-                  <option value="Session 2 (15.00 - 16.00)">Session 2 (15.00 - 16.00)</option>
-                  <option value="Session 3 (19.00 - 20.00)">Session 3 (19.00 - 20.00)</option>
+                <select id="sessionSelect" class="orange-input" required onchange="onSessionChangeTnC(); validateFormCompleteness();">
+                  <option value="">Pilih Sesi TnC...</option>
+                  <option value="Jam 1 — iPhone">Jam 1 — iPhone</option>
+                  <option value="Jam 3 — iPad">Jam 3 — iPad</option>
+                  <option value="Jam 6 — Mac">Jam 6 — Mac</option>
+                  <option value="Jam 1 & 3 (Selang-seling Weekdays) — Apple Watch">Jam 1 &amp; 3 (Selang-seling Weekdays) — Apple Watch</option>
                 </select>
               </div>
 
               <div class="form-group full">
                 <label class="form-label" for="topicSelect">
-                  <span>Open Studio Topics *</span>
+                  <span>Topic / Materi Open Studio (Sesuai TnC) *</span>
                 </label>
-                <select id="topicSelect" class="form-control" required>
-                  <option value="">Pilih Open Studio Topic...</option>
-                  <option value="How to personalize your iPhone/iPad/Mac">How to personalize your iPhone/iPad/Mac</option>
-                  <option value="Tips for what's new for iOS 27">Tips for what's new for iOS 27</option>
-                  <option value="Track your health using Apple watch">Track your health using Apple watch</option>
-                  <option value="iPhone Photography">iPhone Photography</option>
-                  <option value="Markup with Apple Pencil">Markup with Apple Pencil</option>
-                  <option value="Multitaksing with Mac">Multitaksing with Mac</option>
-                  <option value="Kuasai Cahaya dengan Kamera utama 48 MP di iPhone">Kuasai Cahaya dengan Kamera utama 48 MP di iPhone</option>
-                  <option value="Menjadi Lebih Sehat dengan Activity Ring di Apple Watch">Menjadi Lebih Sehat dengan Activity Ring di Apple Watch</option>
-                  <option value="Ubah iPad Anda Jadi meja kerja digital tanpa kertas">Ubah iPad Anda Jadi meja kerja digital tanpa kertas</option>
+                <select id="topicSelect" class="orange-input" required onchange="validateFormCompleteness()">
+                  <option value="">Pilih Topic Open Studio...</option>
+                  <option value="iPhone Photography">iPhone Photography (Jam 1 — iPhone)</option>
+                  <option value="Markup with Apple Pencil">Markup with Apple Pencil (Jam 3 — iPad)</option>
+                  <option value="Multitaksing with Mac">Multitaksing with Mac (Jam 6 — Mac)</option>
+                  <option value="Activity Ring">Activity Ring (Jam 1 &amp; 3 Weekdays — Apple Watch)</option>
                 </select>
               </div>
 
               <div class="form-group">
-                <label class="form-label">Total Participants</label>
-                <div class="stepper-box">
-                  <button type="button" class="stepper-btn" onclick="stepNumber('participantsInput', -1)">−</button>
-                  <input type="number" id="participantsInput" class="stepper-input" value="0" min="0" required />
-                  <button type="button" class="stepper-btn" onclick="stepNumber('participantsInput', 1)">+</button>
+                <label class="form-label">Total Participants *</label>
+                <div class="orange-stepper">
+                  <button type="button" class="orange-stepper-btn" onclick="stepNumber('participantsInput', -1)">−</button>
+                  <input type="number" id="participantsInput" class="orange-stepper-input" value="0" min="0" required oninput="validateFormCompleteness()" />
+                  <button type="button" class="orange-stepper-btn" onclick="stepNumber('participantsInput', 1)">+</button>
                 </div>
               </div>
 
               <div class="form-group">
-                <label class="form-label">Units Sold (Setelah Sesi)</label>
-                <div class="stepper-box">
-                  <button type="button" class="stepper-btn" onclick="stepNumber('unitsSoldInput', -1)">−</button>
-                  <input type="number" id="unitsSoldInput" class="stepper-input" value="0" min="0" required />
-                  <button type="button" class="stepper-btn" onclick="stepNumber('unitsSoldInput', 1)">+</button>
+                <label class="form-label">Units Sold (Setelah Sesi) *</label>
+                <div class="orange-stepper">
+                  <button type="button" class="orange-stepper-btn" onclick="stepNumber('unitsSoldInput', -1)">−</button>
+                  <input type="number" id="unitsSoldInput" class="orange-stepper-input" value="0" min="0" required oninput="validateFormCompleteness()" />
+                  <button type="button" class="orange-stepper-btn" onclick="stepNumber('unitsSoldInput', 1)">+</button>
                 </div>
               </div>
 
               <div class="form-group full">
                 <label class="form-label">
-                  <span>Interested Products</span>
-                  <span class="auto-tag">Pilih 1 atau lebih</span>
+                  <span>Interested Products *</span>
+                  <span class="auto-tag">Pilih minimal 1</span>
                 </label>
                 <div class="chips-wrap" id="productChips">
-                  <button type="button" class="chip-btn" data-val="iPhone" onclick="toggleChip(this)">iPhone</button>
-                  <button type="button" class="chip-btn" data-val="iPad" onclick="toggleChip(this)">iPad</button>
-                  <button type="button" class="chip-btn" data-val="Mac" onclick="toggleChip(this)">Mac</button>
-                  <button type="button" class="chip-btn" data-val="Apple Watch" onclick="toggleChip(this)">Apple Watch</button>
-                  <button type="button" class="chip-btn" data-val="AirPods" onclick="toggleChip(this)">AirPods</button>
-                  <button type="button" class="chip-btn" data-val="Accessories" onclick="toggleChip(this)">Accessories</button>
+                  <button type="button" class="orange-chip" data-val="iPhone" onclick="toggleChip(this)">iPhone</button>
+                  <button type="button" class="orange-chip" data-val="iPad" onclick="toggleChip(this)">iPad</button>
+                  <button type="button" class="orange-chip" data-val="Mac" onclick="toggleChip(this)">Mac</button>
+                  <button type="button" class="orange-chip" data-val="Apple Watch" onclick="toggleChip(this)">Apple Watch</button>
+                  <button type="button" class="orange-chip" data-val="AirPods" onclick="toggleChip(this)">AirPods</button>
+                  <button type="button" class="orange-chip" data-val="Accessories" onclick="toggleChip(this)">Accessories</button>
                 </div>
               </div>
 
               <div class="form-group full">
-                <label class="form-label">Report Photo (Auto-Compress ke Google Drive)</label>
-                <div class="photo-box" onclick="document.getElementById('photoFile').click()">
-                  <input type="file" id="photoFile" accept="image/*" style="display:none" onchange="handlePhotoSelect(event)" />
-                  <div id="photoPrompt" style="font-size:0.84rem; color:var(--text-secondary);">
-                    Tap untuk ambil atau unggah foto sesi Open Studio (JPG/PNG)
+                <label class="form-label">
+                  <span>Report Photo (Wajib • Auto-Compress ke Drive) *</span>
+                  <span class="auto-tag">Kamera / File HP</span>
+                </label>
+                <div class="orange-photo-box">
+                  <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoSelect(event)" />
+                  <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handlePhotoSelect(event)" />
+
+                  <div class="mobile-upload-actions">
+                    <button type="button" class="btn-orange-action" onclick="document.getElementById('cameraInput').click()">
+                      <span>📷 Ambil Kamera</span>
+                    </button>
+                    <button type="button" class="btn-orange-outline" onclick="document.getElementById('fileInput').click()">
+                      <span>📁 Pilih File / Galeri</span>
+                    </button>
+                  </div>
+
+                  <div id="photoPrompt" style="font-size:0.78rem; color:#fed7aa;">
+                    Di HP: pilih <strong>Ambil Kamera</strong> untuk memotret langsung atau <strong>Pilih File / Galeri</strong>.
                   </div>
                   <img id="photoPreview" class="photo-preview" alt="Preview Foto Open Studio" />
                 </div>
               </div>
 
               <div class="form-group full">
-                <button type="submit" id="btnSubmit" class="btn-submit">Kirim Laporan Open Studio</button>
+                <div id="validationStatusBox" class="validation-hint">
+                  Lengkapi seluruh isian wajib (Presenter, Email, Store, Session Date, Session, Topic, minimal 1 Interested Product, dan Report Photo) untuk membuka tombol Kirim.
+                </div>
+                <button type="submit" id="btnSubmit" class="btn-submit" disabled>Kirim Laporan Open Studio</button>
               </div>
             </div>
           </form>
         </div>
 
+        <!-- KALENDER BUKTI SUBMIT DENGAN FILTER MANDIRI -->
         <aside class="proof-cal-card">
           <div class="card-header" style="margin-bottom:8px;">
             <h2 class="card-title">Kalender Bukti Submit</h2>
-            <span class="card-badge" id="calMonthTitle">Bulan Aktif</span>
+            <span class="card-badge" id="calMonthTitle">Bulan Terbaru</span>
           </div>
-          <p style="font-size:0.76rem; color:var(--text-secondary); margin-bottom:12px;">
-            Tanggal berarsir hijau army menandakan sudah ada bukti submit. Klik <strong>Lihat</strong> untuk memeriksa detail bukti.
+
+          <div class="cal-filter-row">
+            <div>
+              <label style="font-size:0.68rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;">FILTER BULAN KALENDER</label>
+              <select id="calMonthFilter" class="filter-select" onchange="renderSubmitProofCalendar()"></select>
+            </div>
+            <div>
+              <label style="font-size:0.68rem;font-weight:700;color:var(--text-secondary);display:block;margin-bottom:4px;">FILTER STORE KALENDER</label>
+              <select id="calStoreFilter" class="filter-select" onchange="renderSubmitProofCalendar()">
+                <option value="ALL">Semua Store</option>
+              </select>
+            </div>
+          </div>
+
+          <p style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:10px;">
+            Tanggal berarsir hijau army memiliki bukti submit. Klik <strong>Lihat</strong> untuk melihat detail bukti.
           </p>
 
           <div class="cal-weekdays">
@@ -769,7 +978,7 @@
         <div class="disc-top-banner">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
             <span class="card-badge" style="background:var(--grad-army); color:#fff; border:none;">REKAP HARIAN</span>
-            <span id="discPeriodMeta" class="disc-pill-info">2026-12 • Target Bulanan: 62 Sesi</span>
+            <span id="discPeriodMeta" class="disc-pill-info">Bulan Aktif • Target Bulanan: 62 Sesi</span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" id="btnCopyUnreported" class="btn-copy-wa" onclick="copyUnreportedStores()">
@@ -777,13 +986,6 @@
             </button>
             <button type="button" class="btn-refresh-pill" onclick="fetchAllData()">Sync Data</button>
           </div>
-        </div>
-
-        <div style="margin-bottom:12px;">
-          <h2 class="card-title" style="font-size:1.1rem;">Kedisiplinan Bulanan (Geser Kanan untuk Tanggal)</h2>
-          <p style="font-size:0.78rem; color:var(--text-secondary);">
-            Target bulanan otomatis dihitung: Jumlah Hari Kalender × 2 Sesi (fleksibel dijalankan pagi/siang/malam).
-          </p>
         </div>
 
         <div class="disc-filter-grid">
@@ -802,9 +1004,9 @@
               <option value="PRESENTER">Per Presenter</option>
             </select>
           </div>
-          <div class="filter-item" style="grid-column: span 4;">
+          <div class="filter-item">
             <label for="discSearchInput">Cari Nama / Kode Store</label>
-            <input type="text" id="discSearchInput" class="filter-input" placeholder="Ketik kode/nama store atau AM/Trainer..." oninput="renderDisciplineView()" />
+            <input type="text" id="discSearchInput" class="filter-input" placeholder="Ketik store, AM, atau Trainer..." oninput="renderDisciplineView()" />
           </div>
         </div>
 
@@ -836,11 +1038,10 @@
             <span class="card-badge" style="margin-bottom:6px; display:inline-block;">OPS (OPEN STUDIO)</span>
             <h2 class="card-title" style="font-size:1.15rem;">OPS (OPEN STUDIO) — Executive Control Tower</h2>
             <p style="font-size:0.78rem; color:var(--text-secondary);">
-              Monitoring kepatuhan harian, capaian target bulanan (Hari × 2 sesi), total peserta, penjualan unit, dan minat topik.
+              Monitoring kepatuhan harian, capaian target bulanan (Hari × 2 sesi), peserta, penjualan unit, dan minat topik.
             </p>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
-            <button type="button" class="btn-reset-filter" style="width:auto;" onclick="resetFilters()">Reset Filter</button>
             <button type="button" class="btn-refresh-pill" onclick="copyDashboardSummaryWA()">Salin Laporan WA</button>
             <button type="button" class="btn-refresh-pill" onclick="exportFilteredCSV()">Export Excel</button>
           </div>
@@ -848,27 +1049,23 @@
 
         <div class="dash-filter-bar">
           <div class="filter-item">
-            <label for="dashTopicFilter">Topic / Materi OPS</label>
+            <label for="dashTopicFilter">Materi OPS (TnC)</label>
             <select id="dashTopicFilter" class="filter-select" onchange="renderDashboardAll()">
-              <option value="ALL">Semua Topic (9 Topik)</option>
-              <option value="How to personalize your iPhone/iPad/Mac">How to personalize your iPhone/iPad/Mac</option>
-              <option value="Tips for what's new for iOS 27">Tips for what's new for iOS 27</option>
-              <option value="Track your health using Apple watch">Track your health using Apple watch</option>
+              <option value="ALL">Semua Materi TnC</option>
               <option value="iPhone Photography">iPhone Photography</option>
               <option value="Markup with Apple Pencil">Markup with Apple Pencil</option>
               <option value="Multitaksing with Mac">Multitaksing with Mac</option>
-              <option value="Kuasai Cahaya dengan Kamera utama 48 MP di iPhone">Kuasai Cahaya dengan Kamera utama 48 MP di iPhone</option>
-              <option value="Menjadi Lebih Sehat dengan Activity Ring di Apple Watch">Menjadi Lebih Sehat dengan Activity Ring di Apple Watch</option>
-              <option value="Ubah iPad Anda Jadi meja kerja digital tanpa kertas">Ubah iPad Anda Jadi meja kerja digital tanpa kertas</option>
+              <option value="Activity Ring">Activity Ring</option>
             </select>
           </div>
           <div class="filter-item">
-            <label for="dashSessionFilter">Session</label>
+            <label for="dashSessionFilter">Session (TnC)</label>
             <select id="dashSessionFilter" class="filter-select" onchange="renderDashboardAll()">
-              <option value="ALL">Semua Session (1–3)</option>
-              <option value="Session 1 (11.00 - 12.00)">Session 1 (11.00 - 12.00)</option>
-              <option value="Session 2 (15.00 - 16.00)">Session 2 (15.00 - 16.00)</option>
-              <option value="Session 3 (19.00 - 20.00)">Session 3 (19.00 - 20.00)</option>
+              <option value="ALL">Semua Sesi TnC</option>
+              <option value="Jam 1 — iPhone">Jam 1 — iPhone</option>
+              <option value="Jam 3 — iPad">Jam 3 — iPad</option>
+              <option value="Jam 6 — Mac">Jam 6 — Mac</option>
+              <option value="Jam 1 & 3 (Selang-seling Weekdays) — Apple Watch">Jam 1 &amp; 3 Weekdays — Apple Watch</option>
             </select>
           </div>
           <div class="filter-item">
@@ -891,12 +1088,6 @@
               <option value="NO_PHOTO">Tanpa Foto</option>
             </select>
           </div>
-          <div class="filter-item">
-            <label>Target Bulanan OPS</label>
-            <div id="dashTargetInfoBox" class="filter-input" style="display:flex; align-items:center; color:var(--accent-lime);">
-              62 Sesi / Store
-            </div>
-          </div>
         </div>
 
         <div class="dash-6kpi" id="dashboardKpi"></div>
@@ -918,9 +1109,9 @@
           <div class="card-header">
             <div>
               <div style="font-size:0.68rem; font-weight:700; color:var(--accent-lime); text-transform:uppercase;">Diagnosis Materi OPS</div>
-              <h3 class="card-title">Rata-rata Peserta &amp; Total Sesi per Topic</h3>
+              <h3 class="card-title">Rata-rata Peserta per Materi</h3>
             </div>
-            <span class="card-badge">9 Topik Resmi</span>
+            <span class="card-badge">TnC OPS</span>
           </div>
           <div class="chart-box"><canvas id="chartTopicAvg"></canvas></div>
         </div>
@@ -1051,21 +1242,40 @@
     </footer>
   </div>
 
+  <!-- FLOATING BOTTOM DOCK KHUSUS IPHONE / MOBILE (ISOLASI KETAT PER MENU) -->
+  <nav class="iphone-bottom-dock" aria-label="Menu Dock iPhone">
+    <button type="button" class="dock-btn active" data-tab="input" onclick="switchTab('input')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>Input</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="kedisiplinan" onclick="switchTab('kedisiplinan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="m9 16 2 2 4-4"/></svg>
+      <span>Disiplin</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+      <span>Dash</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="matriks" onclick="switchTab('matriks')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+      <span>Matriks</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="galeri" onclick="switchTab('galeri')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Galeri</span>
+    </button>
+  </nav>
+
   <div id="toast" class="toast"></div>
 
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbwOKxN23HkELTIPzzZgAaDJdm0wwqGpzQ6NA4ZKrFiz61Nt7naFPNcvo1bmV3EdMwmC7g/exec';
 
-    const OFFICIAL_TOPICS = [
-      'How to personalize your iPhone/iPad/Mac',
-      "Tips for what's new for iOS 27",
-      'Track your health using Apple watch',
+    const TNC_TOPICS = [
       'iPhone Photography',
       'Markup with Apple Pencil',
       'Multitaksing with Mac',
-      'Kuasai Cahaya dengan Kamera utama 48 MP di iPhone',
-      'Menjadi Lebih Sehat dengan Activity Ring di Apple Watch',
-      'Ubah iPad Anda Jadi meja kerja digital tanpa kertas'
+      'Activity Ring'
     ];
 
     let masterEmployees = [];
@@ -1080,6 +1290,11 @@
       'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
       'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
     ];
+
+    function getLatestMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    }
 
     function resolveOrgMapping(storeName, empObj) {
       if (empObj && (empObj.trainer || empObj.am)) {
@@ -1112,14 +1327,9 @@
 
     function getActiveMonthYear() {
       const selVal = document.getElementById('filterMonth').value;
-      if (selVal && selVal !== 'ALL' && /^\d{4}-\d{2}$/.test(selVal)) {
-        const [y, m] = selVal.split('-').map(Number);
-        return { year: y, month: m, key: selVal };
-      }
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = now.getMonth() + 1;
-      return { year: y, month: m, key: `${y}-${String(m).padStart(2, '0')}` };
+      const targetKey = (selVal && selVal !== 'ALL' && /^\d{4}-\d{2}$/.test(selVal)) ? selVal : getLatestMonthKey();
+      const [y, m] = targetKey.split('-').map(Number);
+      return { year: y, month: m, key: targetKey };
     }
 
     function getDaysInMonth(year, month) {
@@ -1139,15 +1349,39 @@
         'status-dot' + (state === 'loading' ? ' loading' : state === 'error' ? ' error' : '');
     }
 
+    /* ISOLASI KETAT MASING-MASING MENU DOCK & DESKTOP */
     function switchTab(tabKey) {
-      document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabKey));
-      document.querySelectorAll('.tab-view').forEach(view => view.classList.toggle('active', view.id === 'view-' + tabKey));
-      if (tabKey === 'dashboard') {
-        renderDashboardAll();
-      }
+      const validTabs = ['input', 'kedisiplinan', 'dashboard', 'matriks', 'galeri'];
+      if (!validTabs.includes(tabKey)) return;
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabKey);
+      });
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabKey);
+      });
+
+      document.querySelectorAll('.tab-view').forEach(view => {
+        const isMatch = view.id === 'view-' + tabKey;
+        view.classList.toggle('active', isMatch);
+        view.hidden = !isMatch;
+      });
+
+      const globalFilter = document.getElementById('globalFilterPanel');
+      const hideFilter = (tabKey === 'input');
+      globalFilter.classList.toggle('is-hidden', hideFilter);
+      globalFilter.hidden = hideFilter;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabKey === 'input') renderSubmitProofCalendar();
+      else if (tabKey === 'kedisiplinan') renderDisciplineView();
+      else if (tabKey === 'dashboard') renderDashboardAll();
+      else if (tabKey === 'matriks') renderMatrixAndLog();
+      else if (tabKey === 'galeri') renderGallery();
     }
 
-    async function fetchAllData() {
+    async function fetchAllData(resetToLatestMonth = true) {
       const btnRefresh = document.getElementById('btnRefresh');
       btnRefresh.classList.add('spinning');
       setPowerGauge(20, 'loading', 'Mengambil...', 'Memuat Master Karyawan');
@@ -1188,8 +1422,8 @@
           ? `${masterEmployees.length} Karyawan siap`
           : '0 Karyawan (cek tab Master)';
 
-        populateFilterDropdowns();
-        applyGlobalFilters();
+        populateFilterDropdowns(resetToLatestMonth);
+        applyGlobalFilters(resetToLatestMonth);
 
         const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         document.getElementById('lastSyncText').textContent = `Update ${nowStr} WIB`;
@@ -1215,45 +1449,57 @@
       return `${MONTHS_ID[idx] || m[2]} ${m[1]}`;
     }
 
-    function populateFilterDropdowns() {
+    function populateFilterDropdowns(forceLatestMonth = false) {
       const monthSelect = document.getElementById('filterMonth');
+      const calMonthSelect = document.getElementById('calMonthFilter');
       const prevMonth = monthSelect.value;
 
-      const now = new Date();
-      const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const latestKey = getLatestMonthKey();
       const monthMap = new Map();
-      monthMap.set(currentMonthKey, formatMonthLabel(`${currentMonthKey}-01`));
+      monthMap.set(latestKey, formatMonthLabel(`${latestKey}-01`));
       allReports.forEach(r => { if (r.monthKey) monthMap.set(r.monthKey, r.monthLabel); });
 
       const sortedMonths = Array.from(monthMap.entries()).sort((a, b) => b[0].localeCompare(a[0]));
-      monthSelect.innerHTML = `<option value="ALL">Semua Bulan</option>` +
-        sortedMonths.map(([key, label]) => `<option value="${key}">${label}</option>`).join('');
+      const monthOptionsHtml = sortedMonths.map(([key, label]) => `<option value="${key}">${label}</option>`).join('');
 
-      if (prevMonth && prevMonth !== 'ALL' && monthMap.has(prevMonth)) {
-        monthSelect.value = prevMonth;
-      } else if (!monthSelect.dataset.initialized) {
-        monthSelect.value = currentMonthKey;
+      monthSelect.innerHTML = `<option value="ALL">Semua Bulan</option>` + monthOptionsHtml;
+      calMonthSelect.innerHTML = monthOptionsHtml;
+
+      if (forceLatestMonth || !monthSelect.dataset.initialized) {
+        monthSelect.value = latestKey;
+        calMonthSelect.value = latestKey;
         monthSelect.dataset.initialized = 'true';
+      } else if (prevMonth && prevMonth !== 'ALL' && monthMap.has(prevMonth)) {
+        monthSelect.value = prevMonth;
       }
 
-      const storeSelect = document.getElementById('filterStore');
-      const prevStore = storeSelect.value;
       const storeSet = new Set();
       masterEmployees.forEach(e => { if (e.store) storeSet.add(e.store); });
       allReports.forEach(r => { if (r.store) storeSet.add(r.store); });
+      const sortedStores = Array.from(storeSet).sort();
 
-      storeSelect.innerHTML = `<option value="ALL">Semua Store (${storeSet.size})</option>` +
-        Array.from(storeSet).sort().map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
-      if (prevStore && Array.from(storeSet).includes(prevStore)) {
-        storeSelect.value = prevStore;
-      }
+      const storeSelect = document.getElementById('filterStore');
+      const prevStore = storeSelect.value;
+      storeSelect.innerHTML = `<option value="ALL">Semua Store (${sortedStores.length})</option>` +
+        sortedStores.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (!forceLatestMonth && prevStore && sortedStores.includes(prevStore)) storeSelect.value = prevStore;
+
+      const calStoreSelect = document.getElementById('calStoreFilter');
+      const prevCalStore = calStoreSelect.value;
+      calStoreSelect.innerHTML = `<option value="ALL">Semua Store</option>` +
+        sortedStores.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+      if (!forceLatestMonth && prevCalStore && sortedStores.includes(prevCalStore)) calStoreSelect.value = prevCalStore;
     }
 
-    function applyGlobalFilters() {
+    function applyGlobalFilters(syncCalMonth = false) {
       const fMonth = document.getElementById('filterMonth').value;
       const fStore = document.getElementById('filterStore').value;
       const fTrainer = document.getElementById('filterTrainer').value;
       const fAM = document.getElementById('filterAM').value;
+
+      if (syncCalMonth) {
+        document.getElementById('calMonthFilter').value = getLatestMonthKey();
+      }
 
       filteredReports = allReports.filter(r => {
         if (fMonth !== 'ALL' && r.monthKey !== fMonth) return false;
@@ -1271,16 +1517,36 @@
     }
 
     function resetFilters() {
-      const now = new Date();
-      const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-      document.getElementById('filterMonth').value = currentMonthKey;
+      const latestKey = getLatestMonthKey();
+      document.getElementById('filterMonth').value = latestKey;
+      document.getElementById('calMonthFilter').value = latestKey;
       document.getElementById('filterStore').value = 'ALL';
+      document.getElementById('calStoreFilter').value = 'ALL';
       document.getElementById('filterTrainer').value = 'ALL';
       document.getElementById('filterAM').value = 'ALL';
-      applyGlobalFilters();
+      applyGlobalFilters(true);
     }
 
-    /* INPUT & AUTO-FILL (STORE LOCKED) */
+    /* INPUT, TNC & VALIDASI KETAT */
+    function onSessionChangeTnC() {
+      const ses = document.getElementById('sessionSelect').value;
+      const topicEl = document.getElementById('topicSelect');
+      if (ses.includes('iPhone')) topicEl.value = 'iPhone Photography';
+      else if (ses.includes('iPad')) topicEl.value = 'Markup with Apple Pencil';
+      else if (ses.includes('Mac')) topicEl.value = 'Multitaksing with Mac';
+      else if (ses.includes('Apple Watch')) topicEl.value = 'Activity Ring';
+    }
+
+    function syncCalendarWithDateInput() {
+      const dVal = document.getElementById('dateInput').value;
+      const mk = extractMonthKey(dVal);
+      const calMonth = document.getElementById('calMonthFilter');
+      if (mk && Array.from(calMonth.options).some(o => o.value === mk)) {
+        calMonth.value = mk;
+      }
+      renderSubmitProofCalendar();
+    }
+
     function handlePresenterSearch(query) {
       const listEl = document.getElementById('autocompleteList');
       const q = String(query || '').trim().toLowerCase();
@@ -1325,7 +1591,10 @@
     function onSuggestClick(el) {
       const name = el.getAttribute('data-name');
       const emp = masterEmployees.find(e => e.name === name);
-      if (emp) selectEmployee(emp, true);
+      if (emp) {
+        selectEmployee(emp, true);
+        validateFormCompleteness();
+      }
     }
 
     function selectEmployee(emp, hideDropdown) {
@@ -1346,10 +1615,12 @@
     function stepNumber(inputId, delta) {
       const el = document.getElementById(inputId);
       el.value = Math.max(0, (parseInt(el.value, 10) || 0) + delta);
+      validateFormCompleteness();
     }
 
     function toggleChip(btn) {
       btn.classList.toggle('selected');
+      validateFormCompleteness();
     }
 
     function handlePhotoSelect(event) {
@@ -1375,21 +1646,61 @@
           preview.src = compressedPhotoBase64;
           preview.style.display = 'inline-block';
           document.getElementById('photoPrompt').textContent = `Foto siap dikirim (${w}x${h}px)`;
+          validateFormCompleteness();
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
+    function getMissingFields() {
+      const missing = [];
+      if (!document.getElementById('presenterInput').value.trim()) missing.push('Presenter Name');
+      if (!document.getElementById('emailInput').value.trim()) missing.push('Email');
+      if (!document.getElementById('storeInput').value.trim()) missing.push('Store');
+      if (!document.getElementById('dateInput').value.trim()) missing.push('Session Date');
+      if (!document.getElementById('sessionSelect').value.trim()) missing.push('Session');
+      if (!document.getElementById('topicSelect').value.trim()) missing.push('Topic');
+
+      const partVal = parseInt(document.getElementById('participantsInput').value, 10);
+      if (isNaN(partVal) || partVal < 0) missing.push('Total Participants');
+
+      const unitsVal = parseInt(document.getElementById('unitsSoldInput').value, 10);
+      if (isNaN(unitsVal) || unitsVal < 0) missing.push('Units Sold');
+
+      const selectedProducts = Array.from(document.querySelectorAll('#productChips .orange-chip.selected'));
+      if (!selectedProducts.length) missing.push('Interested Products');
+
+      if (!compressedPhotoBase64) missing.push('Report Photo');
+      return missing;
+    }
+
+    function validateFormCompleteness() {
+      const missing = getMissingFields();
+      const btn = document.getElementById('btnSubmit');
+      const hint = document.getElementById('validationStatusBox');
+
+      if (missing.length === 0) {
+        btn.disabled = false;
+        hint.className = 'validation-hint ready';
+        hint.textContent = 'Semua kolom wajib sudah lengkap. Silakan tekan Kirim Laporan Open Studio.';
+      } else {
+        btn.disabled = true;
+        hint.className = 'validation-hint';
+        hint.textContent = `Tombol Kirim terkunci — belum lengkap: ${missing.join(', ')}.`;
+      }
+      return missing.length === 0;
+    }
+
     async function submitReport(event) {
       event.preventDefault();
-      const btn = document.getElementById('btnSubmit');
-      const selectedProducts = Array.from(document.querySelectorAll('#productChips .chip-btn.selected')).map(b => b.dataset.val);
-
-      if (!selectedProducts.length) {
-        showToast('Pilih minimal 1 produk yang diminati pelanggan.');
+      if (!validateFormCompleteness()) {
+        showToast('Lengkapi seluruh kolom wajib terlebih dahulu.');
         return;
       }
+
+      const btn = document.getElementById('btnSubmit');
+      const selectedProducts = Array.from(document.querySelectorAll('#productChips .orange-chip.selected')).map(b => b.dataset.val);
 
       const payload = {
         presenterName: document.getElementById('presenterInput').value.trim(),
@@ -1418,12 +1729,14 @@
           document.getElementById('topicSelect').value = '';
           document.getElementById('participantsInput').value = '0';
           document.getElementById('unitsSoldInput').value = '0';
-          document.querySelectorAll('#productChips .chip-btn').forEach(b => b.classList.remove('selected'));
+          document.querySelectorAll('#productChips .orange-chip').forEach(b => b.classList.remove('selected'));
           compressedPhotoBase64 = '';
-          document.getElementById('photoFile').value = '';
+          document.getElementById('cameraInput').value = '';
+          document.getElementById('fileInput').value = '';
           document.getElementById('photoPreview').style.display = 'none';
-          document.getElementById('photoPrompt').textContent = 'Tap untuk ambil atau unggah foto sesi Open Studio (JPG/PNG)';
-          await fetchAllData();
+          document.getElementById('photoPrompt').textContent = 'Di HP: pilih Ambil Kamera untuk memotret langsung atau Pilih File / Galeri.';
+          validateFormCompleteness();
+          await fetchAllData(false);
         } else {
           throw new Error(result.message || 'Gagal menyimpan laporan');
         }
@@ -1432,21 +1745,30 @@
         setPowerGauge(0, 'error', 'Gagal Kirim', err.message);
         showToast('Error: ' + err.message);
       } finally {
-        btn.disabled = false;
         btn.textContent = 'Kirim Laporan Open Studio';
+        validateFormCompleteness();
       }
     }
 
-    /* KALENDER BULANAN BUKTI SUBMIT & TOMBOL LIHAT */
+    /* KALENDER BULANAN BUKTI SUBMIT DENGAN FILTER MANDIRI */
     function renderSubmitProofCalendar() {
-      const { year, month, key } = getActiveMonthYear();
+      const calMonthVal = document.getElementById('calMonthFilter').value || getLatestMonthKey();
+      const calStoreVal = document.getElementById('calStoreFilter').value || 'ALL';
+
+      const [year, month] = calMonthVal.split('-').map(Number);
       document.getElementById('calMonthTitle').textContent = `${MONTHS_ID[month - 1]} ${year}`;
 
       const daysInMonth = getDaysInMonth(year, month);
-      const firstDayIdx = new Date(year, month - 1, 1).getDay(); // 0=Min
+      const firstDayIdx = new Date(year, month - 1, 1).getDay();
+
+      const calReports = allReports.filter(r => {
+        if (r.monthKey !== calMonthVal) return false;
+        if (calStoreVal !== 'ALL' && r.store !== calStoreVal) return false;
+        return true;
+      });
 
       const byDateMap = new Map();
-      filteredReports.forEach(r => {
+      calReports.forEach(r => {
         if (!r.sessionDate) return;
         if (!byDateMap.has(r.sessionDate)) byDateMap.set(r.sessionDate, []);
         byDateMap.get(r.sessionDate).push(r);
@@ -1463,7 +1785,7 @@
 
       for (let d = 1; d <= daysInMonth; d++) {
         const dayStr = String(d).padStart(2, '0');
-        const iso = `${key}-${dayStr}`;
+        const iso = `${calMonthVal}-${dayStr}`;
         const items = byDateMap.get(iso) || [];
         const hasProof = items.length > 0;
         if (hasProof && !firstDateWithProof) firstDateWithProof = iso;
@@ -1473,7 +1795,7 @@
             <span class="cal-day-num">${d}</span>
             ${hasProof ? `<span class="cal-badge-count">${items.length}x</span>` : `<span style="font-size:0.62rem;color:var(--text-muted);">-</span>`}
             ${hasProof
-              ? `<button type="button" class="btn-lihat-proof" onclick="inspectProofDate('${iso}')">Lihat</button>`
+              ? `<button type="button" class="btn-lihat-proof" onclick="inspectProofDate('${iso}', '${escapeAttr(calStoreVal)}')">Lihat</button>`
               : `<span></span>`}
           </div>
         `;
@@ -1483,20 +1805,24 @@
 
       const inputDateVal = document.getElementById('dateInput').value;
       if (byDateMap.has(inputDateVal)) {
-        inspectProofDate(inputDateVal);
+        inspectProofDate(inputDateVal, calStoreVal);
       } else if (firstDateWithProof) {
-        inspectProofDate(firstDateWithProof);
+        inspectProofDate(firstDateWithProof, calStoreVal);
       } else {
         document.getElementById('proofDetailBox').innerHTML = `
           <div style="font-size:0.78rem; color:var(--text-secondary);">
-            Belum ada bukti submit pada periode <strong>${MONTHS_ID[month - 1]} ${year}</strong>.
+            Belum ada bukti submit pada <strong>${MONTHS_ID[month - 1]} ${year}</strong>${calStoreVal !== 'ALL' ? ` (${escapeHtml(calStoreVal)})` : ''}.
           </div>
         `;
       }
     }
 
-    function inspectProofDate(isoDate) {
-      const items = filteredReports.filter(r => r.sessionDate === isoDate);
+    function inspectProofDate(isoDate, storeFilter = 'ALL') {
+      const items = allReports.filter(r => {
+        if (r.sessionDate !== isoDate) return false;
+        if (storeFilter !== 'ALL' && r.store !== storeFilter) return false;
+        return true;
+      });
       const box = document.getElementById('proofDetailBox');
 
       if (!items.length) {
@@ -1526,7 +1852,7 @@
       `;
     }
 
-    /* KEDISIPLINAN BULANAN (MATRIKS HARIAN 01..END) */
+    /* KEDISIPLINAN BULANAN */
     function renderDisciplineView() {
       const { year, month, key } = getActiveMonthYear();
       const daysInMonth = getDaysInMonth(year, month);
@@ -1569,13 +1895,7 @@
           }
         });
 
-        return {
-          store,
-          trainer: org.trainer,
-          am: org.am,
-          totalSessions: logs.length,
-          dayCounts
-        };
+        return { store, trainer: org.trainer, am: org.am, totalSessions: logs.length, dayCounts };
       });
 
       const totalMasterStores = storeRows.length;
@@ -1687,7 +2007,6 @@
       const { year, month } = getActiveMonthYear();
       const daysInMonth = getDaysInMonth(year, month);
       const targetPerStore = daysInMonth * 2;
-      document.getElementById('dashTargetInfoBox').textContent = `${targetPerStore} Sesi / Store (${daysInMonth}h × 2)`;
 
       const data = getDashboardScopedReports();
       const totalSessions = data.length;
@@ -1771,23 +2090,23 @@
           labels: topicLabels,
           datasets: [{
             data: topicLabels.map(k => byTopicCount[k]),
-            backgroundColor: ['#557b32', '#769c47', '#9bc263', '#b5dc79', '#3d6647', '#638c52', '#8db85e', '#455c2b', '#c7e396'],
+            backgroundColor: ['#557b32', '#769c47', '#9bc263', '#b5dc79'],
             borderWidth: 0
           }]
         },
         options: {
           responsive: true, maintainAspectRatio: false, cutout: '55%',
           plugins: {
-            legend: { position: 'right', labels: { color: '#e4f2d0', boxWidth: 11, font: { size: 10.5 } } },
+            legend: { position: 'right', labels: { color: '#e4f2d0', boxWidth: 11, font: { size: 11 } } },
             datalabels: { color: '#fff', font: { weight: 'bold', size: 11 } }
           }
         }
       });
 
-      const avgList = OFFICIAL_TOPICS.map(t => {
+      const avgList = TNC_TOPICS.map(t => {
         const cnt = byTopicCount[t] || 0;
         const pax = byTopicPax[t] || 0;
-        return { label: t.length > 28 ? t.slice(0, 28) + '…' : t, avg: cnt ? Number((pax / cnt).toFixed(1)) : 0 };
+        return { label: t, avg: cnt ? Number((pax / cnt).toFixed(1)) : 0 };
       }).sort((a, b) => b.avg - a.avg);
 
       charts.topicAvg = new Chart(document.getElementById('chartTopicAvg'), {
@@ -1798,7 +2117,7 @@
         },
         options: {
           indexAxis: 'y', responsive: true, maintainAspectRatio: false,
-          plugins: { legend: { display: false }, datalabels: { color: '#fff', anchor: 'end', align: 'right', font: { weight: 'bold', size: 10.5 } } },
+          plugins: { legend: { display: false }, datalabels: { color: '#fff', anchor: 'end', align: 'right', font: { weight: 'bold', size: 11 } } },
           scales: { x: { grid: baseGrid, ticks: baseTicks, beginAtZero: true }, y: { grid: { display: false }, ticks: baseTicks } }
         }
       });
@@ -2050,8 +2369,12 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('dateInput').value = new Date().toISOString().slice(0, 10);
-      fetchAllData();
+      const now = new Date();
+      const localIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      document.getElementById('dateInput').value = localIso;
+      switchTab('input');
+      validateFormCompleteness();
+      fetchAllData(true);
     });
   </script>
 </body>
