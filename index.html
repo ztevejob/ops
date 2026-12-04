@@ -2008,7 +2008,7 @@
         setPowerGauge(55, 'loading', 'Mengambil...', 'Memuat Data Laporan OPS');
         const masterJson = await masterRes.json();
 
-        const recentRes = await fetch(`${GAS_URL}?action=recent&limit=400&_t=${Date.now()}`);
+        const recentRes = await fetch(`${GAS_URL}?action=recent&limit=5000&_t=${Date.now()}`);
         setPowerGauge(85, 'loading', 'Memproses...', 'Sinkronisasi 106 Store');
         const recentJson = await recentRes.json();
 
