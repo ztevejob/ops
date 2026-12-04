@@ -100,7 +100,6 @@
 
     .brand-sub { font-size: 0.73rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; font-weight: 600; }
 
-    /* Grup Navigasi + Refresh + Status Terhubung di sebelah kanan Galeri */
     .nav-and-status-cluster {
       display: flex;
       flex-wrap: wrap;
@@ -436,24 +435,6 @@
       color: #0f172a; font-family: inherit; font-size: 1rem; font-weight: 800; outline: none; width: 100%;
     }
 
-    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .blue-chip {
-      padding: 8px 14px; border-radius: 999px;
-      border: 1.5px solid #7dd3fc;
-      background: #f0f9ff; color: #0369a1;
-      font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-      transition: background-color 0.14s ease, color 0.14s ease;
-      display: inline-flex; align-items: center; gap: 6px; touch-action: manipulation;
-    }
-
-    .blue-chip::before { content: '○'; font-size: 0.82rem; opacity: 0.9; }
-    .blue-chip:hover { border-color: #0284c7; background: #e0f2fe; }
-    .blue-chip.selected {
-      background: var(--grad-sky); border-color: #0284c7; color: #ffffff;
-      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
-    }
-    .blue-chip.selected::before { content: '●'; opacity: 1; }
-
     .blue-photo-box {
       border: 1.5px dashed #38bdf8; border-radius: 16px;
       padding: 16px; text-align: center;
@@ -601,19 +582,6 @@
       background: #fff1f2;
     }
 
-    .tnc-strip-disc {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      padding: 10px 14px; border-radius: 14px; margin-bottom: 12px;
-      background: linear-gradient(90deg, #f0f9ff, #ecfeff, #ecfdf5);
-      border: 1.5px solid #bae6fd;
-      font-size: 0.75rem; color: #334155;
-    }
-
-    .tnc-chip-mini {
-      padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 0.71rem;
-      background: #ffffff; border: 1px solid #7dd3fc; color: #0369a1;
-    }
-
     .legend-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 12px; font-size: 0.77rem; color: #334155;
@@ -660,10 +628,7 @@
     .charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .chart-box { position: relative; height: 300px; width: 100%; }
 
-    /* PETUNJUK SCROLL HORIZONTAL MINIMALIS UNTUK MOBILE */
-    .mobile-scroll-hint {
-      display: none;
-    }
+    .mobile-scroll-hint { display: none; }
 
     /* MATRIKS & RIWAYAT */
     .subtab-pills { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
@@ -824,7 +789,7 @@
       .btn-refresh-pill { padding: 7px 10px; }
       .btn-refresh-pill span { display: none; }
       .status-gauge-pill { padding: 3px 9px 3px 5px; gap: 6px; }
-      /* Bottom Dock Ringan, Instan & Area Sentuh Penuh (Seluruh Kotak + Ikon SVG) */
+
       .iphone-bottom-dock {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -907,7 +872,7 @@
   </style>
 </head>
 <body>
-  <!-- STICKY HEADER (URUTAN: INPUT • DASHBOARD • RIWAYAT • DISIPLIN • GALERI • REFRESH • TERHUBUNG) -->
+  <!-- STICKY HEADER -->
   <header class="sticky-header-shell">
     <div class="sticky-header-inner">
       <div class="brand-group">
@@ -978,9 +943,8 @@
           </button>
         </nav>
 
-        <!-- REFRESH & TERHUBUNG TEPAT DI SEBELAH KANAN GALERI -->
         <div class="action-pills">
-          <button type="button" id="btnRefresh" class="btn-refresh-pill" onclick="fetchAllData()" title="Refresh Data Terbaru">
+          <button type="button" id="btnRefresh" class="btn-refresh-pill" onclick="fetchAllData(false)" title="Refresh Data Terbaru">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline>
               <polyline points="1 20 1 14 7 14"></polyline>
@@ -1049,10 +1013,6 @@
           <label for="filterAM">Area Manager (AM)</label>
           <select id="filterAM" class="filter-select" onchange="applyGlobalFilters()">
             <option value="ALL">Semua AM</option>
-            <option value="Yusup Kurniawan">Yusup Kurniawan</option>
-            <option value="Suhartono">Suhartono (Bali)</option>
-            <option value="Syarif Hidayat">Syarif Hidayat</option>
-            <option value="Riyan Susanto">Riyan Susanto (Kalimantan)</option>
           </select>
         </div>
 
@@ -1100,7 +1060,6 @@
           </div>
         </div>
 
-        <!-- KONFIRMASI PERSETUJUAN ATURAN OPS WAJIB -->
         <div id="tncConsentBar" class="tnc-consent-bar">
           <label class="tnc-checkbox-label" for="tncAgreeCheckbox">
             <input type="checkbox" id="tncAgreeCheckbox" onchange="onTncConsentToggle()" />
@@ -1274,7 +1233,6 @@
           </form>
         </div>
 
-        <!-- KALENDER BUKTI SUBMIT DENGAN FILTER MANDIRI -->
         <aside class="proof-cal-card">
           <div class="card-header" style="margin-bottom:8px;">
             <h2 class="card-title">Kalender Bukti Submit OPS</h2>
@@ -1358,10 +1316,8 @@
           </div>
         </div>
 
-        <!-- 6 KPI OPERASIONAL & TARGET -->
         <div class="dash-6kpi" id="dashboardKpi"></div>
 
-        <!-- TABEL KONVERSI & UNIT TERJUAL PER TOPIK OPS -->
         <div class="fair-table-card">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
             <span style="font-size:0.84rem; font-weight:800; color:#0369a1; text-transform:uppercase; letter-spacing:0.04em;">
@@ -1391,7 +1347,6 @@
           </div>
         </div>
 
-        <!-- TABEL RINGKAS METRIK KONVERSI OBJEKTIF OPS (TANPA KOLOM RUMUS & ARTI PRAKTIS) -->
         <div class="fair-table-card" style="margin-bottom:0;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
             <span style="font-size:0.84rem; font-weight:800; color:#0369a1; text-transform:uppercase; letter-spacing:0.04em;">
@@ -1563,7 +1518,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: KEDISIPLINAN OPS (DI SEBELAH KANAN RIWAYAT) -->
+    <!-- TAB 4: KEDISIPLINAN OPS -->
     <section id="view-kedisiplinan" class="tab-view">
       <div class="card">
         <div class="disc-top-banner">
@@ -1640,7 +1595,7 @@
     </footer>
   </div>
 
-  <!-- FLOATING BOTTOM DOCK KHUSUS IPHONE / MOBILE (DISIPLIN DI KANAN RIWAYAT, GALERI PALING KANAN) -->
+  <!-- FLOATING BOTTOM DOCK KHUSUS IPHONE / MOBILE -->
   <nav class="iphone-bottom-dock" id="iphoneBottomDock" aria-label="Menu Navigasi Mobile OPS Hub">
     <button type="button" class="dock-btn active" data-tab="input" aria-label="Input">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
@@ -1686,7 +1641,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxNUSCmkBSlVieFryKoam0NWI0ekXlNIi4hFnaMl616qOWrp-pF36sg-kYcae13nSxP/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyMQqJDltArf9YRaCUWp-oEuklB_kCQ9LxomVlHG0xQNgd-rdmqqIaFR9yObEjpx4xDRQ/exec';
 
     /* MASTER 106 STORE DIGIMAP */
     const MASTER_106_STORES = [
@@ -1862,6 +1817,7 @@
     }
 
     let masterEmployees = [];
+    let STORE_AM_FROM_MASTER = new Map();
     let allReports = [];
     let filteredReports = [];
     let compressedPhotoBase64 = '';
@@ -1879,38 +1835,58 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
     }
 
+    function extractMasterAM(emp) {
+      if (!emp) return '';
+      if (Array.isArray(emp)) return String(emp[8] || '').trim().replace(/\s+/g, ' ');
+      const raw = emp.am ?? emp.AM ?? emp.areaManager ?? emp.area_manager ?? emp['Area Manager'] ?? emp.colI ?? emp['8'] ?? '';
+      return String(raw || '').trim().replace(/\s+/g, ' ');
+    }
+
     function resolveOrgMapping(storeName, empObj) {
-      if (empObj && (empObj.trainer || empObj.am)) {
-        return {
-          trainer: empObj.trainer || 'Novi Riyanto & Frandy Putra',
-          am: empObj.am || 'Yusup Kurniawan'
-        };
+      const canonStore = canonicalizeStoreName(storeName);
+      const amFromEmp = extractMasterAM(empObj);
+      const amFromStoreMaster = canonStore ? (STORE_AM_FROM_MASTER.get(canonStore) || '') : '';
+      const resolvedAM = amFromEmp || amFromStoreMaster;
+
+      const s = String(canonStore || storeName || '').toLowerCase();
+      let resolvedTrainer = (empObj && empObj.trainer) ? String(empObj.trainer).trim() : '';
+
+      if (!resolvedTrainer) {
+        if (s.includes('balikpapan') || s.includes('samarinda') || s.includes('banjarmasin') || s.includes('pontianak') || s.includes('palangkaraya') || s.includes('sampit') || s.includes('pangkalan bun') || s.includes('tarakan') || s.includes('kalimantan') ||
+            s.includes('medan') || s.includes('palembang') || s.includes('pekanbaru') || s.includes('batam') || s.includes('lampung') || s.includes('padang') || s.includes('jambi') || s.includes('dumai') || s.includes('binjai') || s.includes('lubuklinggau') || s.includes('siantar') || s.includes('lahat') || s.includes('baturaja') || s.includes('prabumulih') || s.includes('mandau')) {
+          resolvedTrainer = 'Putra Riza Zaliana';
+        } else if (
+          s.includes('jakarta') || s.includes('pondok indah') || s.includes('grand indonesia') || s.includes('senayan') ||
+          s.includes('lotte') || s.includes('pluit') || s.includes('puri') || s.includes('pacific place') ||
+          s.includes('karawaci') || s.includes('bsd') || s.includes('sentul') || s.includes('anggrek') ||
+          s.includes('blok m') || s.includes('cibubur') || s.includes('sunter') || s.includes('tanjung barat') ||
+          s.includes('cianjur') || s.includes('kramat jati') || s.includes('revo') || s.includes('delta mas') ||
+          s.includes('kota wisata') || s.includes('kings') || s.includes('antasari') || s.includes('jatinegara') ||
+          s.includes('jatinangor') || s.includes('pik') || s.includes('semanggi') || s.includes('harapan indah') ||
+          s.includes('cijantung') || s.includes('tenth avenue') || s.includes('indramayu') || s.includes('parahyangan') ||
+          s.includes('ciputat') || s.includes('sawangan') || s.includes('ciumbuleuit') || s.includes('graha raya') ||
+          s.includes('tasikmalaya') || s.includes('bandung') || s.includes('ujung berung') || s.includes('paskal')
+        ) {
+          resolvedTrainer = 'Dharma Wangga & Nentri Firmadoni';
+        } else {
+          resolvedTrainer = 'Novi Riyanto & Frandy Putra';
+        }
       }
-      const s = String(storeName || '').toLowerCase();
+
+      if (resolvedAM) {
+        return { trainer: resolvedTrainer, am: resolvedAM };
+      }
+
       if (s.includes('bali') || s.includes('kuta') || s.includes('sunset') || s.includes('galeria') || s.includes('beachwalk') || s.includes('denpasar') || s.includes('m130') || s.includes('m239')) {
-        return { trainer: 'Novi Riyanto & Frandy Putra', am: 'Suhartono' };
+        return { trainer: resolvedTrainer, am: 'Suhartono' };
       }
       if (s.includes('balikpapan') || s.includes('samarinda') || s.includes('banjarmasin') || s.includes('pontianak') || s.includes('palangkaraya') || s.includes('sampit') || s.includes('pangkalan bun') || s.includes('tarakan') || s.includes('kalimantan')) {
-        return { trainer: 'Putra Riza Zaliana', am: 'Riyan Susanto' };
+        return { trainer: resolvedTrainer, am: 'Riyan Susanto' };
       }
-      if (s.includes('medan') || s.includes('palembang') || s.includes('pekanbaru') || s.includes('batam') || s.includes('lampung') || s.includes('padang') || s.includes('jambi') || s.includes('dumai') || s.includes('binjai') || s.includes('lubuklinggau') || s.includes('siantar') || s.includes('lahat') || s.includes('baturaja') || s.includes('prabumulih') || s.includes('mandau')) {
-        return { trainer: 'Putra Riza Zaliana', am: 'Syarif Hidayat' };
+      if (resolvedTrainer === 'Putra Riza Zaliana' || resolvedTrainer === 'Dharma Wangga & Nentri Firmadoni') {
+        return { trainer: resolvedTrainer, am: 'Syarif Hidayat' };
       }
-      if (
-        s.includes('jakarta') || s.includes('pondok indah') || s.includes('grand indonesia') || s.includes('senayan') ||
-        s.includes('lotte') || s.includes('pluit') || s.includes('puri') || s.includes('pacific place') ||
-        s.includes('karawaci') || s.includes('bsd') || s.includes('sentul') || s.includes('anggrek') ||
-        s.includes('blok m') || s.includes('cibubur') || s.includes('sunter') || s.includes('tanjung barat') ||
-        s.includes('cianjur') || s.includes('kramat jati') || s.includes('revo') || s.includes('delta mas') ||
-        s.includes('kota wisata') || s.includes('kings') || s.includes('antasari') || s.includes('jatinegara') ||
-        s.includes('jatinangor') || s.includes('pik') || s.includes('semanggi') || s.includes('harapan indah') ||
-        s.includes('cijantung') || s.includes('tenth avenue') || s.includes('indramayu') || s.includes('parahyangan') ||
-        s.includes('ciputat') || s.includes('sawangan') || s.includes('ciumbuleuit') || s.includes('graha raya') ||
-        s.includes('tasikmalaya') || s.includes('bandung') || s.includes('ujung berung') || s.includes('paskal')
-      ) {
-        return { trainer: 'Dharma Wangga & Nentri Firmadoni', am: 'Syarif Hidayat' };
-      }
-      return { trainer: 'Novi Riyanto & Frandy Putra', am: 'Yusup Kurniawan' };
+      return { trainer: resolvedTrainer, am: 'Yusup Kurniawan' };
     }
 
     function getActiveMonthYear() {
@@ -2047,7 +2023,6 @@
         'status-dot' + (state === 'loading' ? ' loading' : state === 'error' ? ' error' : '');
     }
 
-    /* ISOLASI MENU — DIOPTIMALKAN AGAR DOCK MOBILE MERESPONS INSTAN */
     function switchTab(tabKey) {
       const validTabs = ['input', 'dashboard', 'matriks', 'kedisiplinan', 'galeri'];
       if (!validTabs.includes(tabKey)) return;
@@ -2096,11 +2071,22 @@
         const recentJson = await recentRes.json();
 
         if (masterJson.status === 'ok' && Array.isArray(masterJson.data)) {
-          masterEmployees = masterJson.data.map(emp => {
+          STORE_AM_FROM_MASTER = new Map();
+          masterJson.data.forEach(emp => {
             const canonStore = canonicalizeStoreName(emp.store);
-            const org = resolveOrgMapping(canonStore, emp);
-            return { ...emp, store: canonStore, trainer: org.trainer, am: org.am };
+            const amVal = extractMasterAM(emp);
+            if (canonStore && amVal && !STORE_AM_FROM_MASTER.has(canonStore)) {
+              STORE_AM_FROM_MASTER.set(canonStore, amVal);
+            }
           });
+
+          masterEmployees = masterJson.data
+            .filter(emp => String(emp.name || '').trim() !== '')
+            .map(emp => {
+              const canonStore = canonicalizeStoreName(emp.store);
+              const org = resolveOrgMapping(canonStore, emp);
+              return { ...emp, store: canonStore, trainer: org.trainer, am: org.am };
+            });
         }
 
         if (recentJson.status === 'ok' && Array.isArray(recentJson.data)) {
@@ -2190,6 +2176,20 @@
       storeSelect.innerHTML = `<option value="ALL">Semua Store (${sortedStores.length})</option>` +
         sortedStores.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
       if (!forceLatestMonth && prevStore && sortedStores.includes(prevStore)) storeSelect.value = prevStore;
+
+      const amSet = new Set();
+      STORE_AM_FROM_MASTER.forEach(amVal => { if (amVal) amSet.add(amVal); });
+      masterEmployees.forEach(e => { if (e.am) amSet.add(e.am); });
+      allReports.forEach(r => { if (r.am) amSet.add(r.am); });
+      const sortedAMs = Array.from(amSet).sort((a, b) => a.localeCompare(b, 'id'));
+
+      const amSelect = document.getElementById('filterAM');
+      const prevAM = amSelect.value;
+      amSelect.innerHTML = `<option value="ALL">Semua AM (${sortedAMs.length})</option>` +
+        sortedAMs.map(am => `<option value="${escapeHtml(am)}">${escapeHtml(am)}</option>`).join('');
+      if (!forceLatestMonth && prevAM && sortedAMs.includes(prevAM)) {
+        amSelect.value = prevAM;
+      }
     }
 
     function applyGlobalFilters(syncCalMonth = false) {
@@ -2227,7 +2227,6 @@
       applyGlobalFilters(true);
     }
 
-    /* INPUT, PERSETUJUAN ATURAN OPS & VALIDASI KETAT (EMAIL SEBAGAI RUJUKAN UTAMA) */
     function onTncConsentToggle() {
       const checked = document.getElementById('tncAgreeCheckbox').checked;
       const bar = document.getElementById('tncConsentBar');
@@ -2327,19 +2326,6 @@
     function stepNumber(inputId, delta) {
       const el = document.getElementById(inputId);
       el.value = Math.max(0, (parseInt(el.value, 10) || 0) + delta);
-      validateFormCompleteness();
-    }
-
-    function selectSingleChip(btn) {
-      const wasSelected = btn.classList.contains('selected');
-      document.querySelectorAll('#productChips .blue-chip').forEach(b => {
-        b.classList.remove('selected');
-        b.setAttribute('aria-pressed', 'false');
-      });
-      if (!wasSelected) {
-        btn.classList.add('selected');
-        btn.setAttribute('aria-pressed', 'true');
-      }
       validateFormCompleteness();
     }
 
@@ -2488,7 +2474,6 @@
       }
     }
 
-    /* KALENDER BULANAN BUKTI SUBMIT (MERUJUK EMAIL AKTIF) */
     function isReportMatchingActiveEmail(report, selectedEmp, rawEmailInput) {
       const targetEmail = (selectedEmp && selectedEmp.email ? selectedEmp.email : rawEmailInput).trim().toLowerCase();
       if (!targetEmail) return false;
@@ -2615,7 +2600,6 @@
       `;
     }
 
-    /* KEDISIPLINAN OPS (106 MASTER STORE) */
     function renderDisciplineView() {
       const { year, month, key } = getActiveMonthYear();
       const targetInfo = getMonthlyStoreTargetInfo(year, month);
@@ -2748,7 +2732,6 @@
         return;
       }
 
-      /* MODE PER STORE */
       if (statusFilter === 'ACTIVE') storeRows = storeRows.filter(s => s.totalSessions > 0);
       if (statusFilter === 'INACTIVE') storeRows = storeRows.filter(s => s.totalSessions === 0);
       if (q) {
@@ -2804,7 +2787,6 @@
       showToast(`Tersalin ${list.length} store belum jalan ke clipboard.`);
     }
 
-    /* DASHBOARD OPS, TABEL KONVERSI PER TOPIK & CHART WARNA-WARNI */
     function getDashboardScopedReports() {
       const fTopic = document.getElementById('dashTopicFilter').value;
       const fSession = document.getElementById('dashSessionFilter').value;
@@ -2953,7 +2935,6 @@
 
       renderTopicConversionTable(data, fair.totalUnits);
 
-      /* TABEL METRIK KONVERSI OBJEKTIF OPS (RINGKAS: METRIK KONVERSI & NILAI) */
       document.getElementById('dashboardFairTableBody').innerHTML = `
         <tr>
           <td style="font-weight:800;color:#0f172a;">1. Session Closing Rate <span class="pill-status pill-ok" style="margin-left:6px;">Utama</span></td>
@@ -2987,7 +2968,6 @@
       const baseGrid = { color: '#e2e8f0' };
       const baseTicks = { color: '#1e293b', font: { size: 11, weight: '600', family: 'Plus Jakarta Sans' } };
 
-      /* PALET CHART WARNA-WARNI CERAH & HARMONIS */
       const vibrantTopics = ['#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#06b6d4'];
       const vibrantProducts = ['#3b82f6', '#10b981', '#f97316', '#ec4899', '#8b5cf6', '#14b8a6', '#64748b'];
       const vibrantStores = ['#0284c7', '#10b981', '#f59e0b', '#e11d48', '#7c3aed', '#06b6d4', '#f97316'];
@@ -3174,7 +3154,6 @@
       showToast('Ringkasan laporan WA OPS disalin!');
     }
 
-    /* MATRIKS & RIWAYAT */
     function switchMatrixSubtab(subKey) {
       activeMatrixSubtab = subKey;
       document.querySelectorAll('.subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.subtab === subKey));
@@ -3325,7 +3304,6 @@
       document.getElementById('matrixShownCount').textContent = `Menampilkan ${shownLen} data`;
     }
 
-    /* EXPORT EXCEL NATIVE MULTI-SHEET (.XLSX) */
     function exportWorkbookXLSX() {
       if (typeof XLSX === 'undefined') {
         showToast('Library Excel sedang dimuat, silakan coba beberapa detik lagi.');
