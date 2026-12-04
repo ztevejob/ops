@@ -1120,35 +1120,42 @@
           <form id="reportForm" onsubmit="submitReport(event)">
             <div class="form-grid">
               <div class="form-group full">
-                <label class="form-label" for="presenterInput">
-                  <span>Nama Presenter *</span>
+                <label class="form-label" for="emailInput">
+                  <span>Email Presenter (Rujukan Utama) *</span>
                   <span class="auto-tag" id="masterCountBadge">0 Karyawan dimuat</span>
                 </label>
                 <input
-                  type="text"
-                  id="presenterInput"
+                  type="email"
+                  id="emailInput"
                   class="blue-input"
-                  placeholder="Klik atau ketik nama presenter untuk auto-suggest..."
+                  placeholder="Klik atau ketik email Anda untuk mengisi otomatis data & kalender..."
                   autocomplete="off"
                   required
-                  oninput="handlePresenterSearch(this.value); validateFormCompleteness();"
-                  onfocus="handlePresenterSearch(this.value)"
+                  oninput="handleEmailSearch(this.value); validateFormCompleteness();"
+                  onfocus="handleEmailSearch(this.value)"
                 />
                 <div id="autocompleteList" class="autocomplete-list"></div>
               </div>
 
               <div class="form-group">
-                <label class="form-label" for="emailInput">
-                  <span>Email *</span>
-                  <span class="auto-tag">Otomatis</span>
+                <label class="form-label" for="presenterInput">
+                  <span>Nama Presenter *</span>
+                  <span class="auto-tag">Otomatis dari Email</span>
                 </label>
-                <input type="email" id="emailInput" class="blue-input" placeholder="Terisi otomatis..." readonly required />
+                <input
+                  type="text"
+                  id="presenterInput"
+                  class="blue-input"
+                  placeholder="Terisi otomatis dari email..."
+                  readonly
+                  required
+                />
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="storeInput">
                   <span>Store *</span>
-                  <span class="auto-tag">Otomatis</span>
+                  <span class="auto-tag">Otomatis dari Email</span>
                 </label>
                 <input
                   type="text"
@@ -1282,7 +1289,7 @@
           </div>
 
           <p style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:10px;">
-            Tanggal berarsir hijau memiliki bukti submit OPS. Klik <strong>Lihat</strong> untuk memeriksa detail.
+            Tanggal berarsir hijau memiliki bukti submit OPS berdasarkan email aktif. Klik <strong>Lihat</strong> untuk memeriksa detail.
           </p>
 
           <div class="cal-weekdays">
@@ -2099,12 +2106,14 @@
         if (recentJson.status === 'ok' && Array.isArray(recentJson.data)) {
           allReports = recentJson.data.map(rep => {
             const matched = masterEmployees.find(
-              e => e.name.toLowerCase() === String(rep.presenterName || '').toLowerCase()
+              e => (e.email && rep.email && e.email.toLowerCase().trim() === String(rep.email || '').toLowerCase().trim()) ||
+                   e.name.toLowerCase().trim() === String(rep.presenterName || '').toLowerCase().trim()
             );
             const canonStore = canonicalizeStoreName(rep.store || (matched ? matched.store : ''));
             const org = resolveOrgMapping(canonStore, matched);
             return {
               ...rep,
+              email: String(rep.email || (matched ? matched.email : '')).trim(),
               store: canonStore,
               session: normalizeSessionLabel(rep.session),
               topic: normalizeTopicLabel(rep.topic),
@@ -2218,7 +2227,7 @@
       applyGlobalFilters(true);
     }
 
-    /* INPUT, PERSETUJUAN ATURAN OPS & VALIDASI KETAT */
+    /* INPUT, PERSETUJUAN ATURAN OPS & VALIDASI KETAT (EMAIL SEBAGAI RUJUKAN UTAMA) */
     function onTncConsentToggle() {
       const checked = document.getElementById('tncAgreeCheckbox').checked;
       const bar = document.getElementById('tncConsentBar');
@@ -2238,15 +2247,21 @@
       renderSubmitProofCalendar();
     }
 
-    function handlePresenterSearch(query) {
+    function getActiveSelectedEmployee() {
+      const emailVal = String(document.getElementById('emailInput').value || '').trim().toLowerCase();
+      if (!emailVal) return null;
+      return masterEmployees.find(e => String(e.email || '').trim().toLowerCase() === emailVal) || null;
+    }
+
+    function handleEmailSearch(query) {
       const listEl = document.getElementById('autocompleteList');
       const q = String(query || '').trim().toLowerCase();
 
-      const exact = masterEmployees.find(e => e.name.toLowerCase() === q);
+      const exact = masterEmployees.find(e => String(e.email || '').trim().toLowerCase() === q);
       if (exact) {
-        selectEmployee(exact, false);
+        selectEmployeeByEmail(exact, false);
       } else {
-        document.getElementById('emailInput').value = '';
+        document.getElementById('presenterInput').value = '';
         document.getElementById('storeInput').value = '';
         renderSubmitProofCalendar();
       }
@@ -2259,39 +2274,43 @@
 
       const matches = q
         ? masterEmployees.filter(e =>
-            e.name.toLowerCase().includes(q) ||
-            e.store.toLowerCase().includes(q) ||
-            e.email.toLowerCase().includes(q)
+            String(e.email || '').toLowerCase().includes(q) ||
+            String(e.name || '').toLowerCase().includes(q) ||
+            String(e.store || '').toLowerCase().includes(q)
           ).slice(0, 20)
-        : masterEmployees.slice(0, 15);
+        : masterEmployees.filter(e => e.email).slice(0, 15);
 
       if (!matches.length) {
-        listEl.innerHTML = `<div class="ac-empty">Tidak ditemukan nama cocok dengan "<strong>${escapeHtml(query)}</strong>".</div>`;
+        listEl.innerHTML = `<div class="ac-empty">Tidak ditemukan email cocok dengan "<strong>${escapeHtml(query)}</strong>".</div>`;
         listEl.classList.add('show');
         return;
       }
 
       listEl.innerHTML = matches.map(emp => `
-        <div class="ac-item" data-name="${escapeAttr(emp.name)}" onclick="onSuggestClick(this)">
-          <div class="ac-name">${escapeHtml(emp.name)}</div>
-          <div class="ac-meta">${escapeHtml(emp.store || 'Store belum diatur')} • ${escapeHtml(emp.email || '-')}</div>
+        <div class="ac-item" data-email="${escapeAttr(emp.email || '')}" data-name="${escapeAttr(emp.name || '')}" onclick="onSuggestEmailClick(this)">
+          <div class="ac-name">${escapeHtml(emp.email || '(Email belum terdaftar)')}</div>
+          <div class="ac-meta">${escapeHtml(emp.name)} • ${escapeHtml(emp.store || 'Store belum diatur')}</div>
         </div>
       `).join('');
       listEl.classList.add('show');
     }
 
-    function onSuggestClick(el) {
+    function onSuggestEmailClick(el) {
+      const email = el.getAttribute('data-email');
       const name = el.getAttribute('data-name');
-      const emp = masterEmployees.find(e => e.name === name);
+      const emp = masterEmployees.find(e =>
+        (email && String(e.email || '').toLowerCase() === email.toLowerCase()) ||
+        (name && String(e.name || '').toLowerCase() === name.toLowerCase())
+      );
       if (emp) {
-        selectEmployee(emp, true);
+        selectEmployeeByEmail(emp, true);
         validateFormCompleteness();
       }
     }
 
-    function selectEmployee(emp, hideDropdown) {
-      document.getElementById('presenterInput').value = emp.name;
+    function selectEmployeeByEmail(emp, hideDropdown) {
       document.getElementById('emailInput').value = emp.email || '';
+      document.getElementById('presenterInput').value = emp.name || '';
       document.getElementById('storeInput').value = emp.store || '';
       renderSubmitProofCalendar();
       if (hideDropdown) {
@@ -2300,7 +2319,7 @@
     }
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('#presenterInput') && !e.target.closest('#autocompleteList')) {
+      if (!e.target.closest('#emailInput') && !e.target.closest('#autocompleteList')) {
         document.getElementById('autocompleteList').classList.remove('show');
       }
     });
@@ -2357,8 +2376,8 @@
     function getMissingFields() {
       const missing = [];
       if (!document.getElementById('tncAgreeCheckbox').checked) missing.push('Persetujuan Panduan OPS');
+      if (!document.getElementById('emailInput').value.trim()) missing.push('Email Presenter');
       if (!document.getElementById('presenterInput').value.trim()) missing.push('Nama Presenter');
-      if (!document.getElementById('emailInput').value.trim()) missing.push('Email');
       if (!document.getElementById('storeInput').value.trim()) missing.push('Store');
       if (!document.getElementById('dateInput').value.trim()) missing.push('Tanggal Sesi OPS');
       if (!document.getElementById('sessionSelect').value.trim()) missing.push('Sesi OPS');
@@ -2387,7 +2406,7 @@
         btn.disabled = true;
         btn.textContent = 'Setujui Panduan OPS Terlebih Dahulu untuk Submit';
         hint.className = 'validation-hint';
-        hint.textContent = 'Langkah 1: Centang kotak Persetujuan Panduan & Jadwal OPS di atas, lalu lengkapi seluruh kolom wajib.';
+        hint.textContent = 'Langkah 1: Centang kotak Persetujuan Panduan & Jadwal OPS di atas, lalu pilih Email Presenter dan lengkapi seluruh kolom wajib.';
         return false;
       }
 
@@ -2422,8 +2441,8 @@
       const selectedProductVal = document.getElementById('productSelect').value.trim();
 
       const payload = {
-        presenterName: document.getElementById('presenterInput').value.trim(),
         email: document.getElementById('emailInput').value.trim(),
+        presenterName: document.getElementById('presenterInput').value.trim(),
         store: document.getElementById('storeInput').value.trim(),
         sessionDate: document.getElementById('dateInput').value,
         session: document.getElementById('sessionSelect').value,
@@ -2469,12 +2488,25 @@
       }
     }
 
-    /* KALENDER BULANAN BUKTI SUBMIT */
+    /* KALENDER BULANAN BUKTI SUBMIT (MERUJUK EMAIL AKTIF) */
+    function isReportMatchingActiveEmail(report, selectedEmp, rawEmailInput) {
+      const targetEmail = (selectedEmp && selectedEmp.email ? selectedEmp.email : rawEmailInput).trim().toLowerCase();
+      if (!targetEmail) return false;
+
+      const repEmail = String(report.email || '').trim().toLowerCase();
+      if (repEmail && repEmail === targetEmail) return true;
+
+      if (selectedEmp && selectedEmp.name) {
+        return String(report.presenterName || '').trim().toLowerCase() === selectedEmp.name.trim().toLowerCase();
+      }
+      return false;
+    }
+
     function renderSubmitProofCalendar() {
       const calMonthVal = document.getElementById('calMonthFilter').value || getLatestMonthKey();
-      const presenterName = (document.getElementById('presenterInput').value || '').trim();
-      const selectedPresenter = masterEmployees.find(e => e.name.toLowerCase() === presenterName.toLowerCase());
-      const presenterKey = selectedPresenter ? selectedPresenter.name : '';
+      const rawEmailInput = (document.getElementById('emailInput').value || '').trim();
+      const selectedEmp = getActiveSelectedEmployee();
+      const activeEmailKey = selectedEmp ? selectedEmp.email : rawEmailInput;
 
       const [year, month] = calMonthVal.split('-').map(Number);
       document.getElementById('calMonthTitle').textContent = `${MONTHS_ID[month - 1]} ${year}`;
@@ -2483,9 +2515,9 @@
       const firstDayIdx = new Date(year, month - 1, 1).getDay();
 
       const calReports = allReports.filter(r =>
-        Boolean(presenterKey) &&
+        Boolean(activeEmailKey) &&
         r.monthKey === calMonthVal &&
-        String(r.presenterName || '').toLowerCase() === presenterKey.toLowerCase()
+        isReportMatchingActiveEmail(r, selectedEmp, rawEmailInput)
       );
 
       const byDateMap = new Map();
@@ -2530,24 +2562,29 @@
       } else if (firstDateWithProof) {
         inspectProofDate(firstDateWithProof);
       } else {
+        const displayIdentity = selectedEmp
+          ? `${escapeHtml(selectedEmp.email)} (${escapeHtml(selectedEmp.name)})`
+          : escapeHtml(activeEmailKey);
+
         document.getElementById('proofDetailBox').innerHTML = `
           <div style="font-size:0.78rem; color:var(--text-secondary);">
-            ${presenterKey
-              ? `Belum ada bukti submit OPS untuk <strong>${escapeHtml(presenterKey)}</strong> pada <strong>${MONTHS_ID[month - 1]} ${year}</strong>.`
-              : 'Pilih nama presenter terlebih dahulu untuk melihat kalender bukti submit OPS.'}
+            ${activeEmailKey
+              ? `Belum ada bukti submit OPS untuk email <strong>${displayIdentity}</strong> pada <strong>${MONTHS_ID[month - 1]} ${year}</strong>.`
+              : 'Isi atau pilih <strong>Email Presenter</strong> terlebih dahulu untuk melihat kalender bukti submit OPS.'}
           </div>
         `;
       }
     }
 
     function inspectProofDate(isoDate) {
-      const presenterName = (document.getElementById('presenterInput').value || '').trim();
-      const selectedPresenter = masterEmployees.find(e => e.name.toLowerCase() === presenterName.toLowerCase());
-      const presenterKey = selectedPresenter ? selectedPresenter.name : '';
+      const rawEmailInput = (document.getElementById('emailInput').value || '').trim();
+      const selectedEmp = getActiveSelectedEmployee();
+      const activeEmailKey = selectedEmp ? selectedEmp.email : rawEmailInput;
+
       const items = allReports.filter(r =>
         r.sessionDate === isoDate &&
-        presenterKey &&
-        String(r.presenterName || '').toLowerCase() === presenterKey.toLowerCase()
+        Boolean(activeEmailKey) &&
+        isReportMatchingActiveEmail(r, selectedEmp, rawEmailInput)
       );
       const box = document.getElementById('proofDetailBox');
 
@@ -2558,7 +2595,7 @@
 
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span style="font-size:0.8rem; font-weight:800; color:#0369a1;">Bukti Submit ${escapeHtml(presenterKey)} • ${escapeHtml(isoDate)}</span>
+          <span style="font-size:0.8rem; font-weight:800; color:#0369a1;">Bukti Submit ${escapeHtml(activeEmailKey)} • ${escapeHtml(isoDate)}</span>
           <span class="card-badge">${items.length} Laporan</span>
         </div>
         <div style="display:grid; gap:8px; max-height:220px; overflow-y:auto;">
