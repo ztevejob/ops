@@ -715,7 +715,62 @@
 
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
     .gallery-card { background: #ffffff; border: 1.5px solid #bae6fd; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
-    .gallery-thumb { width: 100%; height: 185px; background: #e2e8f0; object-fit: cover; display: block; }
+    .gallery-thumb-wrap { position: relative; overflow: hidden; cursor: zoom-in; background: #e2e8f0; }
+    .gallery-thumb { width: 100%; height: 185px; background: #e2e8f0; object-fit: cover; display: block; transition: transform 0.22s ease; }
+    .gallery-thumb-wrap:hover .gallery-thumb { transform: scale(1.04); }
+    .gallery-zoom-badge {
+      position: absolute; bottom: 8px; right: 8px;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78); color: #ffffff;
+      font-size: 0.68rem; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 4px;
+      pointer-events: none;
+    }
+
+    /* LIGHTBOX PEMBESAR FOTO GALERI */
+    .lightbox-overlay {
+      position: fixed; inset: 0; z-index: 1200;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px;
+    }
+    .lightbox-overlay.show { display: flex; animation: fadeIn 0.16s ease; }
+    .lightbox-dialog {
+      position: relative; max-width: 960px; width: 100%; max-height: 92vh;
+      background: #0f172a; border: 1.5px solid #38bdf8; border-radius: 20px;
+      overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      display: flex; flex-direction: column;
+    }
+    .lightbox-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 16px; background: #1e293b; border-bottom: 1px solid #334155;
+      color: #f8fafc;
+    }
+    .lightbox-title { font-size: 0.88rem; font-weight: 800; color: #ffffff; }
+    .lightbox-sub { font-size: 0.74rem; color: #94a3b8; font-weight: 600; }
+    .lightbox-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .lightbox-btn-drive {
+      padding: 6px 12px; border-radius: 999px; background: var(--grad-sky);
+      color: #ffffff; font-size: 0.74rem; font-weight: 800; text-decoration: none;
+    }
+    .lightbox-btn-close {
+      width: 34px; height: 34px; border-radius: 999px; border: 1px solid #475569;
+      background: #334155; color: #ffffff; font-size: 1.1rem; font-weight: 800;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .lightbox-btn-close:hover { background: #e11d48; border-color: #f43f5e; }
+    .lightbox-body {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: #020617; overflow: auto; padding: 12px;
+    }
+    .lightbox-img {
+      max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 10px;
+      transition: transform 0.2s ease; cursor: zoom-in;
+    }
+    .lightbox-img.zoomed {
+      max-width: none; max-height: none; width: 155%; cursor: zoom-out;
+    }
     .gallery-body { padding: 13px 15px; }
     .gallery-store { font-size: 0.86rem; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
     .gallery-meta { font-size: 0.75rem; color: #475569; margin-bottom: 8px; font-weight: 600; }
@@ -1130,7 +1185,7 @@
                 </select>
               </div>
 
-              <div class="form-group full">
+              <div class="form-group">
                 <label class="form-label" for="topicSelect">
                   <span>Topik Materi OPS *</span>
                 </label>
@@ -1140,6 +1195,22 @@
                   <option value="iPad — Markup w Apple Pencil">iPad — Markup w Apple Pencil</option>
                   <option value="Mac — Multitasking">Mac — Multitasking</option>
                   <option value="AW — Activity Ring">AW — Activity Ring</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="productSelect">
+                  <span>Produk yang Diminati *</span>
+                </label>
+                <select id="productSelect" class="blue-input" required onchange="validateFormCompleteness()">
+                  <option value="">Pilih Produk / Just Practice...</option>
+                  <option value="iPhone">iPhone</option>
+                  <option value="iPad">iPad</option>
+                  <option value="Mac">Mac</option>
+                  <option value="Apple Watch">Apple Watch</option>
+                  <option value="AirPods">AirPods</option>
+                  <option value="Accessories">Accessories</option>
+                  <option value="Just Practice">Just Practice</option>
                 </select>
               </div>
 
@@ -1158,21 +1229,6 @@
                   <button type="button" class="blue-stepper-btn" onclick="stepNumber('unitsSoldInput', -1)">−</button>
                   <input type="number" id="unitsSoldInput" class="blue-stepper-input" value="0" min="0" required oninput="validateFormCompleteness()" />
                   <button type="button" class="blue-stepper-btn" onclick="stepNumber('unitsSoldInput', 1)">+</button>
-                </div>
-              </div>
-
-              <div class="form-group full">
-                <label class="form-label">
-                  <span>Produk yang Diminati *</span>
-                  <span class="auto-tag">Pilih salah satu</span>
-                </label>
-                <div class="chips-wrap" id="productChips" role="radiogroup" aria-label="Produk yang Diminati">
-                  <button type="button" class="blue-chip" data-val="iPhone" onclick="selectSingleChip(this)">iPhone</button>
-                  <button type="button" class="blue-chip" data-val="iPad" onclick="selectSingleChip(this)">iPad</button>
-                  <button type="button" class="blue-chip" data-val="Mac" onclick="selectSingleChip(this)">Mac</button>
-                  <button type="button" class="blue-chip" data-val="Apple Watch" onclick="selectSingleChip(this)">Apple Watch</button>
-                  <button type="button" class="blue-chip" data-val="AirPods" onclick="selectSingleChip(this)">AirPods</button>
-                  <button type="button" class="blue-chip" data-val="Accessories" onclick="selectSingleChip(this)">Accessories</button>
                 </div>
               </div>
 
@@ -1290,6 +1346,7 @@
               <option value="Apple Watch">Apple Watch</option>
               <option value="AirPods">AirPods</option>
               <option value="Accessories">Accessories</option>
+              <option value="Just Practice">Just Practice</option>
             </select>
           </div>
         </div>
@@ -1600,10 +1657,29 @@
     </button>
   </nav>
 
+  <!-- LIGHTBOX PEMBESAR FOTO GALERI -->
+  <div id="photoLightbox" class="lightbox-overlay" onclick="closePhotoLightbox(event)" role="dialog" aria-modal="true" aria-label="Pembesar Foto Dokumentasi OPS">
+    <div class="lightbox-dialog" onclick="event.stopPropagation()">
+      <div class="lightbox-header">
+        <div style="min-width:0;">
+          <div id="lightboxTitle" class="lightbox-title">Dokumentasi OPS</div>
+          <div id="lightboxSub" class="lightbox-sub">-</div>
+        </div>
+        <div class="lightbox-actions">
+          <a id="lightboxDriveLink" href="#" target="_blank" rel="noopener" class="lightbox-btn-drive">Buka Drive ↗</a>
+          <button type="button" class="lightbox-btn-close" onclick="closePhotoLightbox()" aria-label="Tutup">&times;</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightboxImg" class="lightbox-img" src="" alt="Preview Foto OPS" onclick="this.classList.toggle('zoomed')" title="Klik gambar untuk Zoom In / Zoom Out" />
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwOKxN23HkELTIPzzZgAaDJdm0wwqGpzQ6NA4ZKrFiz61Nt7naFPNcvo1bmV3EdMwmC7g/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbxNUSCmkBSlVieFryKoam0NWI0ekXlNIi4hFnaMl616qOWrp-pF36sg-kYcae13nSxP/exec';
 
     /* MASTER 106 STORE DIGIMAP */
     const MASTER_106_STORES = [
@@ -2294,8 +2370,8 @@
       const unitsVal = parseInt(document.getElementById('unitsSoldInput').value, 10);
       if (isNaN(unitsVal) || unitsVal < 0) missing.push('Unit Terjual');
 
-      const selectedProduct = document.querySelector('#productChips .blue-chip.selected');
-      if (!selectedProduct) missing.push('Produk yang Diminati (1 produk)');
+      const selectedProduct = document.getElementById('productSelect').value.trim();
+      if (!selectedProduct) missing.push('Produk yang Diminati');
 
       if (!compressedPhotoBase64) missing.push('Foto Dokumentasi OPS');
       return missing;
@@ -2343,8 +2419,7 @@
       }
 
       const btn = document.getElementById('btnSubmit');
-      const selectedChip = document.querySelector('#productChips .blue-chip.selected');
-      const selectedProductVal = selectedChip ? selectedChip.dataset.val : '';
+      const selectedProductVal = document.getElementById('productSelect').value.trim();
 
       const payload = {
         presenterName: document.getElementById('presenterInput').value.trim(),
@@ -2373,7 +2448,7 @@
           document.getElementById('topicSelect').value = '';
           document.getElementById('participantsInput').value = '0';
           document.getElementById('unitsSoldInput').value = '0';
-          document.querySelectorAll('#productChips .blue-chip').forEach(b => b.classList.remove('selected'));
+          document.getElementById('productSelect').value = '';
           compressedPhotoBase64 = '';
           document.getElementById('cameraInput').value = '';
           document.getElementById('fileInput').value = '';
@@ -2877,7 +2952,7 @@
 
       /* PALET CHART WARNA-WARNI CERAH & HARMONIS */
       const vibrantTopics = ['#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#06b6d4'];
-      const vibrantProducts = ['#3b82f6', '#10b981', '#f97316', '#ec4899', '#8b5cf6', '#14b8a6'];
+      const vibrantProducts = ['#3b82f6', '#10b981', '#f97316', '#ec4899', '#8b5cf6', '#14b8a6', '#64748b'];
       const vibrantStores = ['#0284c7', '#10b981', '#f59e0b', '#e11d48', '#7c3aed', '#06b6d4', '#f97316'];
 
       const byTopicCount = {};
@@ -2954,7 +3029,7 @@
         }
       });
 
-      const productOrder = ['iPhone', 'iPad', 'Mac', 'Apple Watch', 'AirPods', 'Accessories'];
+      const productOrder = ['iPhone', 'iPad', 'Mac', 'Apple Watch', 'AirPods', 'Accessories', 'Just Practice'];
       const byProduct = {};
       productOrder.forEach(p => { byProduct[p] = 0; });
       data.forEach(r => {
@@ -3330,10 +3405,35 @@
       showToast(`File Excel OPS_Hub_Report_${key}.xlsx berhasil diunduh!`);
     }
 
-    function driveUrlToThumb(url) {
+    function driveUrlToThumb(url, size = 'w800') {
       const m = String(url || '').match(/\/d\/([a-zA-Z0-9_-]+)/) || String(url || '').match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w800` : url;
+      return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=${size}` : url;
     }
+
+    function openPhotoLightbox(photoUrl, store, presenter, sessionDate, topic, pax, product) {
+      const overlay = document.getElementById('photoLightbox');
+      const img = document.getElementById('lightboxImg');
+      img.classList.remove('zoomed');
+      img.src = driveUrlToThumb(photoUrl, 'w1600');
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = driveUrlToThumb(photoUrl, 'w800');
+      };
+      document.getElementById('lightboxTitle').textContent = store || 'Dokumentasi OPS';
+      document.getElementById('lightboxSub').textContent = `${presenter || '-'} • ${sessionDate || '-'} • ${topic || '-'} (${pax || 0} pax • ${product || '-'})`;
+      document.getElementById('lightboxDriveLink').href = photoUrl || '#';
+      overlay.classList.add('show');
+    }
+
+    function closePhotoLightbox(event) {
+      if (event && event.target && event.target.id !== 'photoLightbox') return;
+      document.getElementById('photoLightbox').classList.remove('show');
+      document.getElementById('lightboxImg').classList.remove('zoomed');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePhotoLightbox();
+    });
 
     function renderGallery() {
       const withPhotos = filteredReports.filter(r => r.photoUrl && r.photoUrl.trim() !== '');
@@ -3345,20 +3445,42 @@
         return;
       }
 
-      grid.innerHTML = withPhotos.map(r => {
-        const thumb = driveUrlToThumb(r.photoUrl);
+      grid.innerHTML = withPhotos.map((r, idx) => {
+        const thumb = driveUrlToThumb(r.photoUrl, 'w800');
         return `
           <article class="gallery-card">
-            <img class="gallery-thumb" src="${escapeAttr(thumb)}" alt="${escapeAttr(r.store)}" loading="lazy" onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=OPS+Dokumentasi'" />
+            <div class="gallery-thumb-wrap" data-idx="${idx}" onclick="openGalleryByIndex(${idx})" title="Klik untuk memperbesar foto">
+              <img class="gallery-thumb" src="${escapeAttr(thumb)}" alt="${escapeAttr(r.store)}" loading="lazy" onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=OPS+Dokumentasi'" />
+              <span class="gallery-zoom-badge">🔍 Perbesar</span>
+            </div>
             <div class="gallery-body">
               <div class="gallery-store">${escapeHtml(r.store)}</div>
               <div class="gallery-meta">${escapeHtml(r.presenterName)} • ${escapeHtml(r.sessionDate)}</div>
               <div style="font-size:0.75rem;color:#0369a1;font-weight:700;margin-bottom:8px;">${escapeHtml(r.topic)} (${r.totalParticipants} pax • ${escapeHtml(r.interestedProducts || '-')})</div>
-              <a href="${escapeAttr(r.photoUrl)}" target="_blank" rel="noopener" class="gallery-link">Buka di Google Drive ↗</a>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <button type="button" class="btn-lihat-proof" style="font-size:0.73rem;padding:4px 10px;" onclick="openGalleryByIndex(${idx})">🔍 Perbesar Foto</button>
+                <a href="${escapeAttr(r.photoUrl)}" target="_blank" rel="noopener" class="gallery-link">Google Drive ↗</a>
+              </div>
             </div>
           </article>
         `;
       }).join('');
+      window._currentGalleryItems = withPhotos;
+    }
+
+    function openGalleryByIndex(idx) {
+      const list = window._currentGalleryItems || [];
+      const r = list[idx];
+      if (!r) return;
+      openPhotoLightbox(
+        r.photoUrl,
+        r.store,
+        r.presenterName,
+        r.sessionDate,
+        r.topic,
+        r.totalParticipants,
+        r.interestedProducts
+      );
     }
 
     function showToast(msg) {
