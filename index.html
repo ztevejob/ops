@@ -769,7 +769,7 @@
       .btn-refresh-pill { padding: 7px 10px; }
       .btn-refresh-pill span { display: none; }
       .status-gauge-pill { padding: 3px 9px 3px 5px; gap: 6px; }
-      /* Bottom Dock Ringan, Instan & Area Sentuh Penuh */
+      /* Bottom Dock Ringan, Instan & Area Sentuh Penuh (Seluruh Kotak + Ikon SVG) */
       .iphone-bottom-dock {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -784,17 +784,20 @@
         background: #ffffff;
         border: 1.5px solid #7dd3fc;
         box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
-        z-index: 105;
+        z-index: 999;
         touch-action: manipulation;
+        pointer-events: auto;
       }
 
       .dock-btn {
+        position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         width: 100%;
-        min-height: 54px;
+        height: 100%;
+        min-height: 56px;
         gap: 4px;
         padding: 8px 4px;
         border-radius: 15px;
@@ -807,6 +810,7 @@
         cursor: pointer;
         line-height: 1.1;
         touch-action: manipulation;
+        -webkit-touch-callout: none;
         -webkit-tap-highlight-color: transparent;
         user-select: none;
         -webkit-user-select: none;
@@ -820,12 +824,15 @@
       .dock-btn svg,
       .dock-btn svg *,
       .dock-btn span {
-        pointer-events: none;
+        pointer-events: none !important;
+        user-select: none;
+        -webkit-user-select: none;
       }
 
       .dock-btn svg {
-        width: 19px;
-        height: 19px;
+        display: block;
+        width: 20px;
+        height: 20px;
         color: #0284c7;
         flex-shrink: 0;
       }
@@ -1570,25 +1577,25 @@
   </div>
 
   <!-- FLOATING BOTTOM DOCK KHUSUS IPHONE / MOBILE (DISIPLIN DI KANAN RIWAYAT, GALERI PALING KANAN) -->
-  <nav class="iphone-bottom-dock" aria-label="Menu Navigasi Mobile OPS Hub">
-    <button type="button" class="dock-btn active" data-tab="input" onclick="switchTab('input')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+  <nav class="iphone-bottom-dock" id="iphoneBottomDock" aria-label="Menu Navigasi Mobile OPS Hub">
+    <button type="button" class="dock-btn active" data-tab="input" aria-label="Input">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       <span>Input</span>
     </button>
-    <button type="button" class="dock-btn" data-tab="dashboard" onclick="switchTab('dashboard')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+    <button type="button" class="dock-btn" data-tab="dashboard" aria-label="Dashboard OPS">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
       <span>Dash</span>
     </button>
-    <button type="button" class="dock-btn" data-tab="matriks" onclick="switchTab('matriks')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
+    <button type="button" class="dock-btn" data-tab="matriks" aria-label="Matriks dan Riwayat">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="21"/></svg>
       <span>Riwayat</span>
     </button>
-    <button type="button" class="dock-btn" data-tab="kedisiplinan" onclick="switchTab('kedisiplinan')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="m9 16 2 2 4-4"/></svg>
+    <button type="button" class="dock-btn" data-tab="kedisiplinan" aria-label="Kedisiplinan OPS">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="m9 16 2 2 4-4"/></svg>
       <span>Disiplin</span>
     </button>
-    <button type="button" class="dock-btn" data-tab="galeri" onclick="switchTab('galeri')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    <button type="button" class="dock-btn" data-tab="galeri" aria-label="Galeri Bukti">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
       <span>Galeri</span>
     </button>
   </nav>
@@ -3371,7 +3378,31 @@
       return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
+    function bindMobileDockInteractions() {
+      let lastDockTouchTs = 0;
+      document.querySelectorAll('#iphoneBottomDock .dock-btn').forEach(btn => {
+        const triggerTab = (e) => {
+          const tabKey = e.currentTarget && e.currentTarget.dataset ? e.currentTarget.dataset.tab : '';
+          if (tabKey) switchTab(tabKey);
+        };
+
+        btn.addEventListener('pointerup', (e) => {
+          if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+            lastDockTouchTs = Date.now();
+            e.preventDefault();
+            triggerTab(e);
+          }
+        });
+
+        btn.addEventListener('click', (e) => {
+          if (Date.now() - lastDockTouchTs < 450) return;
+          triggerTab(e);
+        });
+      });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      bindMobileDockInteractions();
       const now = new Date();
       const localIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       document.getElementById('dateInput').value = localIso;
