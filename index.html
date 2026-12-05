@@ -466,9 +466,13 @@
       font-size: 0.76rem; font-weight: 700; color: #0369a1;
       background: #e0f2fe; border: 1.5px solid #7dd3fc;
       padding: 9px 12px; border-radius: 11px; margin-top: 4px;
+      line-height: 1.45;
     }
     .validation-hint.ready {
       color: #065f46; background: #ecfdf5; border-color: #6ee7b7;
+    }
+    .validation-hint.duplicate {
+      color: #9f1239; background: #fff1f2; border-color: #fda4af;
     }
 
     .btn-submit {
@@ -1032,10 +1036,10 @@
 
         <div class="tnc-rules-grid">
           <div class="tnc-rule-card">
-            <h4>1. Peran Tim OPS</h4>
+            <h4>1. Peran Tim &amp; Ketentuan Submit</h4>
             <ul>
-              <li><strong>Semua Staf:</strong> Wajib bisa membawakan semua materi OPS sesuai giliran.</li>
-              <li><strong>LOB Champion:</strong> Wajib paling menguasai materi di LOB masing-masing serta menjadi rujukan dan pendamping bagi staf lain.</li>
+              <li><strong>Semua Staf &amp; LOB Champion:</strong> Wajib membawakan materi OPS sesuai giliran; LOB Champion menjadi rujukan &amp; pendamping.</li>
+              <li><strong>Anti Double Submit:</strong> 1 email tidak dapat mensubmit <strong>materi yang sama di hari yang sama</strong>. Jika butuh perbaikan data, silakan <strong>hubungi Trainer Region masing-masing</strong>.</li>
             </ul>
           </div>
 
@@ -1063,7 +1067,7 @@
         <div id="tncConsentBar" class="tnc-consent-bar">
           <label class="tnc-checkbox-label" for="tncAgreeCheckbox">
             <input type="checkbox" id="tncAgreeCheckbox" onchange="onTncConsentToggle()" />
-            <span>Saya telah membaca dan menyetujui <strong>Panduan &amp; Jadwal OPS</strong> di atas (Weekdays 3 sesi, Weekend 2 sesi tanpa Jam 3, sisipan AW 3× seminggu khusus weekdays, serta pembagian peran tim).</span>
+            <span>Saya telah membaca dan menyetujui <strong>Panduan &amp; Jadwal OPS</strong> di atas (Weekdays 3 sesi, Weekend 2 sesi tanpa Jam 3, sisipan AW 3× seminggu khusus weekdays, serta larangan double submit materi yang sama di hari yang sama).</span>
           </label>
           <span id="tncStatusPill" class="tnc-status-pill">Wajib Disetujui</span>
         </div>
@@ -2117,6 +2121,7 @@
 
         populateFilterDropdowns(resetToLatestMonth);
         applyGlobalFilters(resetToLatestMonth);
+        validateFormCompleteness();
 
         const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         document.getElementById('lastSyncText').textContent = `Update ${nowStr} WIB`;
@@ -2359,6 +2364,41 @@
       reader.readAsDataURL(file);
     }
 
+    /* =========================================================================
+       RULE ANTI DOUBLE SUBMIT:
+       Email yang sama tidak bisa submit materi (topik) yang sama di hari yang sama.
+       Jika ingin perbaikan data, wajib menghubungi Trainer Region masing-masing.
+    ========================================================================= */
+    function checkDuplicateSubmissionRule() {
+      const rawEmail = String(document.getElementById('emailInput').value || '').trim().toLowerCase();
+      const selectedEmp = getActiveSelectedEmployee();
+      const targetEmail = (selectedEmp && selectedEmp.email ? selectedEmp.email : rawEmail).trim().toLowerCase();
+      const targetDate = String(document.getElementById('dateInput').value || '').trim();
+      const rawTopic = String(document.getElementById('topicSelect').value || '').trim();
+
+      if (!targetEmail || !targetDate || !rawTopic) return null;
+
+      const normalizedSelectedTopic = normalizeTopicLabel(rawTopic);
+
+      const existing = allReports.find(rep => {
+        const repDate = String(rep.sessionDate || '').trim();
+        if (repDate !== targetDate) return false;
+
+        const repTopic = normalizeTopicLabel(rep.topic);
+        if (repTopic !== normalizedSelectedTopic) return false;
+
+        const repEmail = String(rep.email || '').trim().toLowerCase();
+        if (repEmail && repEmail === targetEmail) return true;
+
+        if (selectedEmp && selectedEmp.name) {
+          return String(rep.presenterName || '').trim().toLowerCase() === selectedEmp.name.trim().toLowerCase();
+        }
+        return false;
+      });
+
+      return existing || null;
+    }
+
     function getMissingFields() {
       const missing = [];
       if (!document.getElementById('tncAgreeCheckbox').checked) missing.push('Persetujuan Panduan OPS');
@@ -2384,9 +2424,21 @@
 
     function validateFormCompleteness() {
       const tncChecked = document.getElementById('tncAgreeCheckbox').checked;
+      const duplicateRecord = checkDuplicateSubmissionRule();
       const missing = getMissingFields();
       const btn = document.getElementById('btnSubmit');
       const hint = document.getElementById('validationStatusBox');
+
+      if (duplicateRecord) {
+        const trainerRegion = duplicateRecord.trainer || resolveOrgMapping(duplicateRecord.store, getActiveSelectedEmployee()).trainer;
+        btn.disabled = true;
+        btn.textContent = 'Submit Ditolak — Materi Sudah Disubmit Hari Ini';
+        hint.className = 'validation-hint duplicate';
+        hint.innerHTML =
+          `<strong>⚠️ Double Submit Terdeteksi:</strong> Email <strong>${escapeHtml(document.getElementById('emailInput').value.trim())}</strong> sudah mensubmit materi <strong>${escapeHtml(duplicateRecord.topic)}</strong> pada tanggal <strong>${escapeHtml(duplicateRecord.sessionDate)}</strong> (${escapeHtml(duplicateRecord.session || 'sesi tercatat')}).<br>` +
+          `Untuk menghindari double submit, email yang sama tidak dapat mengirim materi yang sama di hari yang sama. Jika ingin melakukan perbaikan data, silakan hubungi <strong>Trainer Region masing-masing (${escapeHtml(trainerRegion)})</strong>.`;
+        return false;
+      }
 
       if (!tncChecked) {
         btn.disabled = true;
@@ -2413,6 +2465,15 @@
 
     async function submitReport(event) {
       event.preventDefault();
+
+      const duplicateRecord = checkDuplicateSubmissionRule();
+      if (duplicateRecord) {
+        const trainerRegion = duplicateRecord.trainer || resolveOrgMapping(duplicateRecord.store, getActiveSelectedEmployee()).trainer;
+        validateFormCompleteness();
+        showToast(`Materi "${duplicateRecord.topic}" sudah disubmit hari ini. Hubungi Trainer Region (${trainerRegion}) untuk perbaikan.`);
+        return;
+      }
+
       if (!document.getElementById('tncAgreeCheckbox').checked) {
         showToast('Harap setujui Panduan & Jadwal OPS terlebih dahulu!');
         document.getElementById('tncAgreeCheckbox').focus();
@@ -3503,7 +3564,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.remove('show'), 3600);
+      el._timer = setTimeout(() => el.classList.remove('show'), 4200);
     }
 
     function escapeHtml(str) {
