@@ -143,25 +143,40 @@
 
     .action-pills { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
+    /* Tombol aksi umum */
     .btn-refresh-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
       border-radius: 999px; border: 1.5px solid #f59e0b;
       background: linear-gradient(135deg, #fef2f2, #fef3c7);
-      color: #991b1b; font-family: inherit;
-      font-size: 0.79rem; font-weight: 800; cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease;
+      color: #991b1b; font-family: inherit; font-size: .79rem; font-weight: 800;
+      cursor: pointer; transition: background-color .16s ease, color .16s ease;
       white-space: nowrap; touch-action: manipulation;
     }
-
     .btn-refresh-pill svg { color: #dc2626; flex-shrink: 0; }
+    .btn-refresh-pill:hover { border-color: #dc2626; background: var(--gradient-primary); color: #fff; }
+    .btn-refresh-pill:hover svg { color: #fff; }
 
-    .btn-refresh-pill:hover {
-      border-color: #dc2626;
-      background: var(--gradient-primary);
-      color: #ffffff;
+    /* Indikator sinkronisasi: kompak dan sejajar dengan navigasi */
+    #btnRefresh {
+      display: inline-flex; flex-direction: row; align-items: center; justify-content: center;
+      gap: 6px; width: 92px; min-width: 92px; height: 46px; padding: 5px 8px;
+      border: 0; border-radius: 13px; color: #fff; font-family: inherit;
+      background: linear-gradient(90deg, #54bd89 0%, #83c943 var(--sync-progress, 100%), #174d3c var(--sync-progress, 100%), #174d3c 100%);
+      box-shadow: 0 2px 7px rgba(15, 80, 55, .16); cursor: pointer;
+      transition: background .2s ease, opacity .16s ease; text-align: left;
+      white-space: nowrap; touch-action: manipulation;
     }
-    .btn-refresh-pill:hover svg { color: #ffffff; }
-    .btn-refresh-pill.spinning svg { animation: spin 0.9s linear infinite; }
+    #btnRefresh:hover:not(:disabled) { filter: brightness(1.04); }
+    #btnRefresh:disabled { cursor: wait; opacity: .96; }
+    #btnRefresh.spinning .refresh-icon-wrap svg { animation: spin .9s linear infinite; }
+    .sync-status-block { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+    .sync-status-main { display: flex; align-items: center; min-width: 0; line-height: 1; }
+    #btnRefresh .refresh-icon-wrap { display: grid; place-items: center; width: 15px; height: 15px; flex: 0 0 15px; }
+    #btnRefresh .refresh-icon-wrap svg { width: 14px; height: 14px; }
+    #btnRefresh svg { color: #fff; flex-shrink: 0; }
+    .sync-status-pct { font-size: .88rem; color: #fff; font-weight: 900; letter-spacing: .01em; }
+    .sync-status-sub { display: flex; align-items: center; gap: 3px; font-size: .58rem; color: rgba(255,255,255,.96); font-weight: 800; line-height: 1; }
+
 
         .btn-pptx-pill {
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px;
@@ -183,15 +198,15 @@
 
 
     .btn-notif-pill {
-      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px;
       border-radius: 999px; border: 1.5px solid #0284c7;
       background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
       color: #0369a1; font-family: inherit;
-      font-size: 0.79rem; font-weight: 800; cursor: pointer;
+      font-size: 0.70rem; font-weight: 800; cursor: pointer;
       transition: all 0.16s ease;
       white-space: nowrap; touch-action: manipulation;
     }
-    .btn-notif-pill svg { color: #0284c7; flex-shrink: 0; }
+    .btn-notif-pill svg { color: #0284c7; flex-shrink: 0; width: 13px; height: 13px; }
     .btn-notif-pill.active {
       background: var(--gradient-info);
       color: #ffffff;
@@ -250,6 +265,14 @@
       font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer;
     }
     .btn-banner-action:hover { background: rgba(255,255,255,0.28); }
+    .ops-banner-actions .btn-pptx-pill {
+      min-height: 34px; padding: 6px 12px; font-size: .72rem;
+      border: 1px solid rgba(255,255,255,.5);
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      box-shadow: 0 2px 7px rgba(0,0,0,.16);
+    }
+    .ops-banner-actions .btn-pptx-pill:hover { transform: translateY(-1px); }
+
 
     @media (max-width: 768px) {
       .ops-live-banner { padding: 0 12px; margin-top: 10px; }
@@ -260,8 +283,11 @@
       .ops-banner-left { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 8px; min-width: 0; }
       .ops-banner-badge { justify-self: start; font-size: 0.62rem; }
       #opsBannerText { min-width: 0; overflow-wrap: anywhere; line-height: 1.45; }
-      .ops-banner-actions { display: flex; width: 100%; }
-      .btn-banner-action { width: 100%; min-height: 38px; padding: 8px 12px; }
+      .ops-banner-actions { display: flex; width: 100%; gap: 8px; }
+      .ops-banner-actions .btn-pptx-pill,
+      .ops-banner-actions .btn-banner-action { flex: 1 1 0; width: auto; justify-content: center; min-height: 38px; padding: 8px 10px; }
+      .ops-banner-actions .pptx-label-full { display: inline !important; }
+      .ops-banner-actions .pptx-label-short { display: none !important; }
     }
 
     .btn-xlsx-pill {
@@ -280,10 +306,11 @@
     }
 
     .status-gauge-pill {
-      display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 6px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 6px;
       border-radius: 999px; border: 1.5px solid #f59e0b;
       background: linear-gradient(135deg, #fffbeb, #fef2f2);
       white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.14);
     }
 
     .gauge-ring-wrap { position: relative; width: 28px; height: 28px; display: grid; place-items: center; flex-shrink: 0; }
@@ -294,12 +321,21 @@
       stroke-dasharray: 75.4; stroke-dashoffset: 0; transition: stroke-dashoffset 0.3s ease;
     }
     .gauge-pct { position: absolute; font-size: 0.52rem; font-weight: 800; color: #0f172a; letter-spacing: -0.03em; }
-    .status-text-block { display: flex; flex-direction: column; line-height: 1.15; }
+    .status-text-block { display: flex; flex-direction: column; line-height: 1.15; min-width: 96px; }
     .status-main { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 800; color: #991b1b; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 9px rgba(56, 189, 248, 0.95); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 9px rgba(56, 189, 248, 0.95); flex-shrink: 0; }
     .status-dot.loading { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.75); animation: pulse 1s infinite; }
     .status-dot.error { background: #e11d48; box-shadow: 0 0 6px rgba(225, 29, 72, 0.6); }
     .status-sub { font-size: 0.63rem; color: #475569; font-weight: 600; }
+    .status-linear-track {
+      width: 100%; height: 4px; border-radius: 999px; background: #e2e8f0;
+      overflow: hidden; margin-top: 3px;
+    }
+    .status-linear-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, #991b1b 0%, #f59e0b 55%, #38bdf8 100%);
+      transition: width 0.3s ease;
+    }
 
     .app-shell { max-width: 1400px; margin: 0 auto; padding: 18px 18px 32px; }
 
@@ -938,18 +974,40 @@
       .brand-badge svg { width: 17px; height: 17px; }
       .brand-title { font-size: 0.96rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .brand-sub { font-size: 0.64rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .brand-sub span:first-child, .brand-sub span:nth-child(2) { display: none; }
 
-      .nav-and-status-cluster { margin-left: auto; flex-shrink: 0; gap: 6px; }
-      .action-pills { gap: 6px; }
-      .btn-notif-pill, .status-gauge-pill { display: none !important; }
+      .nav-and-status-cluster { margin-left: auto; flex-shrink: 0; gap: 5px; }
+      .action-pills { gap: 5px; }
+      .btn-notif-pill { display: none !important; }
       .app-shell { padding-bottom: 0; }
-      .btn-refresh-pill { padding: 7px 10px; }
-      .btn-refresh-pill span { display: none; }
-      .btn-pptx-pill { padding: 7px 10px; font-size: 0.72rem; }
+      #btnRefresh { min-width: 82px; width: 82px; max-width: 82px; height: 42px; padding: 4px 6px; border-radius: 11px; gap: 5px; }
+      #btnRefresh .refresh-icon-wrap { width: 14px; height: 14px; flex-basis: 14px; }
+      #btnRefresh .refresh-icon-wrap svg { width: 13px; height: 13px; }
+      .sync-status-pct { font-size: .78rem; }
+      .sync-status-sub { font-size: .53rem; }
+      .btn-notif-pill { padding: 5px 8px; gap: 4px; font-size: .66rem; }
+      .btn-notif-pill svg { width: 12px; height: 12px; }
+      .btn-pptx-pill { padding: 6px 8px; font-size: 0.68rem; }
       .btn-pptx-pill span.pptx-label-full { display: none; }
       .btn-pptx-pill span.pptx-label-short { display: inline; }
-      .status-gauge-pill { padding: 3px 9px 3px 5px; gap: 6px; }
+      .status-gauge-pill {
+        display: inline-flex !important;
+        padding: 3px 8px 3px 4px;
+        gap: 5px;
+        max-width: 146px;
+      }
+      .gauge-ring-wrap { width: 24px; height: 24px; }
+      .gauge-ring-wrap svg { width: 24px; height: 24px; }
+      .gauge-pct { font-size: 0.46rem; }
+      .status-text-block { min-width: 0; overflow: hidden; }
+      .status-main { font-size: 0.66rem; gap: 4px; }
+      .status-sub {
+        font-size: 0.55rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 102px;
+      }
+      .status-linear-track { height: 3px; margin-top: 2px; }
 
       .iphone-bottom-dock {
         display: grid;
@@ -1067,8 +1125,6 @@
           </div>
           <div class="brand-sub">
             <span>Open Studio • Experience &amp; Training</span>
-            <span>•</span>
-            <span id="lastSyncText">Menunggu sinkronisasi...</span>
           </div>
         </div>
       </div>
@@ -1129,51 +1185,26 @@
               <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
               <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
             </svg>
-            <span class="notif-label-full" id="opsNotifLabelFull">Notif OPS: OFF</span>
+            <span class="notif-label-full" id="opsNotifLabelFull">Notif: OFF</span>
             <span class="notif-label-short" id="opsNotifLabelShort" style="display:none;">Notif</span>
           </button>
 
-          <button type="button" id="btnExportPptHeader" class="btn-pptx-pill" style="display:none;" onclick="exportDashboardPPTX()" title="Export 8 Slide Presentasi OPS (.pptx)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-              <line x1="8" y1="21" x2="16" y2="21"></line>
-              <line x1="12" y1="17" x2="12" y2="21"></line>
-            </svg>
-            <span class="pptx-label-full">Export PPT (.pptx)</span>
-            <span class="pptx-label-short" style="display:none;">PPT</span>
-          </button>
-
-          <button type="button" id="btnRefresh" class="btn-refresh-pill" onclick="fetchAllData(false)" title="Refresh Data Terbaru">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <polyline points="1 20 1 14 7 14"></polyline>
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-            </svg>
-            <span>Refresh</span>
-          </button>
-
-          <div class="status-gauge-pill" title="Status Sinkronisasi Data OPS">
-            <div class="gauge-ring-wrap">
-              <svg viewBox="0 0 32 32">
-                <defs>
-                  <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#991b1b" />
-                    <stop offset="55%" stop-color="#f59e0b" />
-                    <stop offset="100%" stop-color="#38bdf8" />
-                  </linearGradient>
-                </defs>
-                <circle class="gauge-track" cx="16" cy="16" r="12"></circle>
-                <circle id="gaugeProgress" class="gauge-progress" cx="16" cy="16" r="12"></circle>
+          <button type="button" id="btnRefresh" class="btn-refresh-pill" onclick="fetchAllData(false)" title="Klik untuk memperbarui data OPS" aria-label="Refresh dan status sinkronisasi data">
+            <span class="refresh-icon-wrap" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
               </svg>
-              <span id="gaugePct" class="gauge-pct">0%</span>
-            </div>
-            <div class="status-text-block">
-              <div class="status-main">
-                <span id="statusDot" class="status-dot loading"></span>
-                <span id="statusLabel">Memuat...</span>
-              </div>
-              <span id="statusSub" class="status-sub">Sync Master &amp; Report</span>
-            </div>
+            </span>
+            <span class="sync-status-block">
+              <span class="sync-status-main">
+                <span id="gaugePct" class="sync-status-pct">0%</span>
+              </span>
+              <span id="statusTimer" class="sync-status-sub">◴ 0.0s</span>
+            </span>
+          </button>
+
           </div>
         </div>
       </div>
@@ -1188,6 +1219,15 @@
         <span id="opsBannerText" style="font-weight:700;">Memuat jadwal Open Studio hari ini...</span>
       </div>
       <div class="ops-banner-actions">
+        <button type="button" id="btnExportPptHeader" class="btn-pptx-pill" style="display:none;" onclick="exportDashboardPPTX()" title="Export 8 Slide Presentasi OPS (.pptx)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span class="pptx-label-full">Export PPT</span>
+          <span class="pptx-label-short" style="display:none;">PPT</span>
+        </button>
         <button type="button" class="btn-banner-action" id="btnBannerEnableNotif" onclick="toggleOpsNotifications()">Aktifkan Notif HP</button>
       </div>
     </div>
@@ -2306,15 +2346,15 @@
 
     function setPowerGauge(percent, state, label, sub) {
       const clamped = Math.max(0, Math.min(100, Math.round(percent)));
-      const circumference = 2 * Math.PI * 12;
-      const offset = circumference - (clamped / 100) * circumference;
-
-      document.getElementById('gaugeProgress').style.strokeDashoffset = offset;
-      document.getElementById('gaugePct').textContent = clamped + '%';
-      document.getElementById('statusLabel').textContent = label;
-      document.getElementById('statusSub').textContent = sub;
-      document.getElementById('statusDot').className =
-        'status-dot' + (state === 'loading' ? ' loading' : state === 'error' ? ' error' : '');
+      const pctEl = document.getElementById('gaugePct');
+      const refreshBtn = document.getElementById('btnRefresh');
+      if (pctEl) pctEl.textContent = clamped + '%';
+      if (refreshBtn) {
+        refreshBtn.style.setProperty('--sync-progress', clamped + '%');
+        refreshBtn.classList.toggle('spinning', state === 'loading');
+        refreshBtn.setAttribute('aria-busy', state === 'loading' ? 'true' : 'false');
+        refreshBtn.setAttribute('aria-label', `Refresh data OPS, ${clamped}%`);
+      }
     }
 
     function switchTab(tabKey) {
@@ -2369,17 +2409,25 @@
 
     async function fetchAllData(resetToLatestMonth = true) {
       const btnRefresh = document.getElementById('btnRefresh');
-      btnRefresh.classList.add('spinning');
-      setPowerGauge(20, 'loading', 'Mengambil...', 'Memuat Master Karyawan');
+      if (btnRefresh) btnRefresh.disabled = true;
+      const fetchStartedAt = Date.now();
+      const updateElapsed = () => {
+        const elapsedSeconds = ((Date.now() - fetchStartedAt) / 1000).toFixed(1);
+        const timerEl = document.getElementById('statusTimer');
+        if (timerEl) timerEl.textContent = `◴ ${elapsedSeconds}s`;
+      };
+      const fetchTimer = setInterval(updateElapsed, 100);
+      updateElapsed();
+      setPowerGauge(20, 'loading');
 
       try {
         const masterRes = await fetch(`${GAS_URL}?action=master&_t=${Date.now()}`);
         const masterJson = await readJsonResponse(masterRes, 'Gagal mengambil Master Karyawan');
-        setPowerGauge(55, 'loading', 'Mengambil...', 'Memuat Data Laporan OPS');
+        setPowerGauge(55, 'loading', `Mengambil ${Math.floor((Date.now() - fetchStartedAt) / 1000)} detik`, 'Memuat Data Laporan OPS');
 
         const recentRes = await fetch(`${GAS_URL}?action=recent&limit=5000&_t=${Date.now()}`);
         const recentJson = await readJsonResponse(recentRes, 'Gagal mengambil Laporan OPS');
-        setPowerGauge(85, 'loading', 'Memproses...', 'Sinkronisasi 106 Store');
+        setPowerGauge(85, 'loading', `Mengambil ${Math.floor((Date.now() - fetchStartedAt) / 1000)} detik`, 'Memproses data 106 Store');
 
         if (masterJson.status === 'ok' && Array.isArray(masterJson.data)) {
           STORE_AM_FROM_MASTER = new Map();
@@ -2446,8 +2494,7 @@
         applyGlobalFilters(resetToLatestMonth);
         validateFormCompleteness();
 
-        document.getElementById('lastSyncText').textContent = `Live Sheet • Update ${nowStr} WIB`;
-        setPowerGauge(100, 'ok', 'Live Sheet', `${allReports.length} laporan • ${mergedStoreSet.size} store`);
+        setPowerGauge(100, 'ok', 'Refresh', `${allReports.length} laporan • ${mergedStoreSet.size} store`);
       } catch (err) {
         console.error(err);
         const cachedRaw = localStorage.getItem(OPS_CACHE_KEY);
@@ -2457,7 +2504,6 @@
           allReports = cached.allReports || [];
           populateFilterDropdowns(resetToLatestMonth);
           applyGlobalFilters(resetToLatestMonth);
-          document.getElementById('lastSyncText').textContent = `Cache Lokal (${cached.savedAt} WIB)`;
           setPowerGauge(75, 'ok', 'Cache Lokal', `${allReports.length} laporan tersimpan`);
           showToast('Koneksi terganggu, menampilkan data Cache Lokal terakhir.');
         } else {
@@ -2465,7 +2511,9 @@
           showToast('Gagal mengambil data OPS dari Google Sheet.');
         }
       } finally {
-        btnRefresh.classList.remove('spinning');
+        updateElapsed();
+        clearInterval(fetchTimer);
+        if (btnRefresh) btnRefresh.disabled = false;
       }
     }
 
@@ -5748,7 +5796,7 @@ Weekend: ${fair.weSessions} sesi (${fair.wePax} pax, ${fair.weUnits} unit)`, {
       const isActive = opsNotifEnabled && permGranted;
 
       if (btn) btn.classList.toggle('active', isActive);
-      if (lblFull) lblFull.textContent = isActive ? 'Notif OPS: ON' : 'Notif OPS: OFF';
+      if (lblFull) lblFull.textContent = isActive ? 'Notif: ON' : 'Notif: OFF';
       if (lblShort) lblShort.textContent = isActive ? 'ON' : 'Notif';
       if (bannerBtn) {
         bannerBtn.textContent = isActive ? '✓ Notif HP Aktif' : 'Aktifkan Notif HP';
