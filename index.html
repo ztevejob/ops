@@ -5121,20 +5121,51 @@ Weekend: ${fair.weSessions} sesi (${fair.wePax} pax, ${fair.weUnits} unit)`, {
             'Perbandingan jumlah sesi, peserta, rata-rata peserta/sesi, session closing rate, dan unit terjual per topik'
           );
 
-          // 4 Kartu Topik Utama di atas
+          // 4 Kartu Topik Utama — layout khusus agar judul, sesi, dan unit tidak bertumpuk
           const top4Topics = topicStats.slice(0, 4);
           const tCardW = 2.92;
+          const tCardY = 1.42;
+          const tCardH = 1.40;
           const tAccents = [C.crimson, C.sky, C.gold, C.emerald];
           top4Topics.forEach((tp, idx) => {
             const xPos = 0.55 + idx * (tCardW + 0.18);
-            const shortName = tp.topic.split('—')[0].trim();
-            addKpiBox(
-              s5, xPos, 1.42, tCardW, 1.40,
-              tp.topic.toUpperCase(),
-              `${tp.sessions} Sesi • ${tp.units} Unit`,
-              `${tp.pax} Pax (Avg ${tp.avgPax}) • Closing ${tp.closingPct}%`,
-              tAccents[idx % tAccents.length], C.white
-            );
+            const accent = tAccents[idx % tAccents.length];
+
+            s5.addShape(pptx.ShapeType.roundRect, {
+              x: xPos, y: tCardY, w: tCardW, h: tCardH, rectRadius: 0.10,
+              fill: { color: C.white }, line: { color: accent, pt: 1.25 }
+            });
+            s5.addShape(pptx.ShapeType.rect, {
+              x: xPos + 0.16, y: tCardY + 0.13, w: 0.42, h: 0.055,
+              fill: { color: accent }, line: { type: 'none' }
+            });
+            // Judul diberi area tetap dua baris dan ukuran font lebih kecil agar tidak menabrak angka.
+            s5.addText(tp.topic.toUpperCase(), {
+              x: xPos + 0.16, y: tCardY + 0.25, w: tCardW - 0.32, h: 0.39,
+              fontFace: FONT, fontSize: 9.2, bold: true, color: C.slate,
+              valign: 'mid', breakLine: false, fit: 'shrink', margin: 0
+            });
+
+            // Sesi dan unit dipisah menjadi dua metrik agar tidak membungkus ke baris berikutnya.
+            s5.addText(`${tp.sessions} Sesi`, {
+              x: xPos + 0.16, y: tCardY + 0.68, w: 1.28, h: 0.34,
+              fontFace: FONT, fontSize: 18, bold: true, color: C.navy,
+              valign: 'mid', fit: 'shrink', margin: 0
+            });
+            s5.addShape(pptx.ShapeType.line, {
+              x: xPos + 1.48, y: tCardY + 0.70, w: 0, h: 0.28,
+              line: { color: 'E2E8F0', pt: 0.8 }
+            });
+            s5.addText(`${tp.units} Unit`, {
+              x: xPos + 1.60, y: tCardY + 0.68, w: 1.16, h: 0.34,
+              fontFace: FONT, fontSize: 18, bold: true, color: C.navy,
+              valign: 'mid', fit: 'shrink', margin: 0
+            });
+            s5.addText(`${tp.pax} Pax  •  Avg ${tp.avgPax}  •  Closing ${tp.closingPct}%`, {
+              x: xPos + 0.16, y: tCardY + 1.12, w: tCardW - 0.32, h: 0.17,
+              fontFace: FONT, fontSize: 8.1, bold: true, color: accent,
+              valign: 'mid', fit: 'shrink', margin: 0
+            });
           });
 
           // Tabel Rincian Topik OPS
@@ -5187,7 +5218,9 @@ Weekend: ${fair.weSessions} sesi (${fair.wePax} pax, ${fair.weUnits} unit)`, {
           s5.addTable(tpRows, {
             x: 0.75, y: 3.56, w: 11.83,
             colW: [3.43, 1.15, 1.35, 1.25, 1.25, 1.20, 1.15, 1.05],
-            rowH: 0.48,
+            // 7 baris (header + topik + total) dibuat lebih ringkas agar
+            // baris total dan catatan kaki tidak saling bertumpuk.
+            rowH: 0.40,
             border: { pt: 0.5, color: 'E2E8F0' }
           });
 
@@ -5198,10 +5231,11 @@ Weekend: ${fair.weSessions} sesi (${fair.wePax} pax, ${fair.weUnits} unit)`, {
           ).join('\n');
 
           s5.addText(
-            '*Catatan: Closing Rate dihitung berbasis sesi berpeserta yang closing, sedangkan Unit Terjual menghitung total unit (1 sesi dapat >1 unit). Total Share Unit tetap 100.0% (rincian per baris hasil pembulatan 1 desimal).',
+            '*Catatan: Closing Rate = sesi closing ÷ sesi berpeserta. Unit Terjual dapat lebih dari 1 unit per sesi; Share Unit dihitung dari total unit.',
             {
-              x: 0.78, y: 6.54, w: 11.77, h: 0.24,
-              fontFace: FONT, fontSize: 8.2, italic: true, color: C.muted
+              x: 0.78, y: 6.47, w: 11.77, h: 0.20,
+              fontFace: FONT, fontSize: 7.4, italic: true, color: C.muted,
+              valign: 'mid', fit: 'shrink', margin: 0
             }
           );
 
