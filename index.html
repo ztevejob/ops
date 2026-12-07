@@ -10,6 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <style>
     :root {
       /* BRIGHT IRON MAN ARMOR GRADIENT THEME (50% BRIGHTER: BRIGHT CRIMSON -> WARM GOLD -> SKY CYAN) */
@@ -25,31 +26,31 @@
       --text-muted: #64748b;
 
       /* Aksen Bright Crimson, Sun Gold & Arc Reactor Sky Blue */
-      --sky-bright: #ef4444;
-      --sky-deep: #dc2626;
-      --sky-dark: #b91c1c;
-      --sky-light: #fee2e2;
-      --sky-border: #fca5a5;
-      --mint-fresh: #f59e0b;
-      --mint-deep: #d97706;
-      --mint-bg: #fefce8;
-      --mint-border: #fde047;
-      --blue-bright: #0ea5e9;
-      --blue-deep: #0284c7;
-      --blue-light: #e0f2fe;
-      --blue-border: #7dd3fc;
+      --accent-primary: #ef4444;
+      --accent-primary-strong: #dc2626;
+      --accent-primary-dark: #b91c1c;
+      --accent-primary-soft: #fee2e2;
+      --accent-primary-border: #fca5a5;
+      --accent-secondary: #f59e0b;
+      --accent-secondary-strong: #d97706;
+      --accent-secondary-soft: #fefce8;
+      --accent-secondary-border: #fde047;
+      --info-primary: #0ea5e9;
+      --info-primary-strong: #0284c7;
+      --info-primary-soft: #e0f2fe;
+      --info-primary-border: #7dd3fc;
       --coral-warn: #f43f5e;
       --coral-bg: #fff1f2;
       --amber-bg: #fffbeb;
       --amber-text: #b45309;
 
-      --grad-fresh: linear-gradient(135deg, #dc2626 0%, #ef4444 36%, #f59e0b 66%, #0ea5e9 88%, #38bdf8 100%);
-      --grad-green-blue: linear-gradient(135deg, #dc2626 0%, #ef4444 40%, #f59e0b 70%, #0ea5e9 100%);
-      --grad-sky: linear-gradient(135deg, #b91c1c 0%, #ef4444 44%, #0284c7 80%, #38bdf8 100%);
-      --grad-mint: linear-gradient(135deg, #d97706 0%, #f59e0b 46%, #0ea5e9 84%, #38bdf8 100%);
-      --grad-blue-btn: linear-gradient(135deg, #b91c1c 0%, #ef4444 40%, #0284c7 80%, #38bdf8 100%);
-      --grad-gold-crimson: linear-gradient(135deg, #fff5f5 0%, #fffbeb 48%, #f0f9ff 100%);
-      --grad-arc-blue: linear-gradient(135deg, #0284c7 0%, #0ea5e9 52%, #38bdf8 100%);
+      --gradient-brand: linear-gradient(135deg, #dc2626 0%, #ef4444 36%, #f59e0b 66%, #0ea5e9 88%, #38bdf8 100%);
+      --gradient-accent: linear-gradient(135deg, #dc2626 0%, #ef4444 40%, #f59e0b 70%, #0ea5e9 100%);
+      --gradient-primary: linear-gradient(135deg, #b91c1c 0%, #ef4444 44%, #0284c7 80%, #38bdf8 100%);
+      --gradient-secondary: linear-gradient(135deg, #d97706 0%, #f59e0b 46%, #0ea5e9 84%, #38bdf8 100%);
+      --gradient-action: linear-gradient(135deg, #b91c1c 0%, #ef4444 40%, #0284c7 80%, #38bdf8 100%);
+      --gradient-surface: linear-gradient(135deg, #fff5f5 0%, #fffbeb 48%, #f0f9ff 100%);
+      --gradient-info: linear-gradient(135deg, #0284c7 0%, #0ea5e9 52%, #38bdf8 100%);
       --shadow-card: 0 12px 28px -8px rgba(239, 68, 68, 0.16), 0 6px 16px -4px rgba(14, 165, 233, 0.14);
     }
 
@@ -94,7 +95,7 @@
     .brand-group { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
     .brand-badge {
-      width: 38px; height: 38px; border-radius: 11px; background: var(--grad-fresh);
+      width: 38px; height: 38px; border-radius: 11px; background: var(--gradient-brand);
       display: grid; place-items: center; box-shadow: 0 6px 16px rgba(220, 38, 38, 0.38), 0 0 12px rgba(56, 189, 248, 0.25);
       flex-shrink: 0;
     }
@@ -134,7 +135,7 @@
     .nav-tab svg { width: 15px; height: 15px; color: #dc2626; flex-shrink: 0; }
     .nav-tab:hover:not(.active) { color: #7f1d1d; background: #fef3c7; }
     .nav-tab.active {
-      background: var(--grad-sky);
+      background: var(--gradient-primary);
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(220, 38, 38, 0.34);
     }
@@ -156,16 +157,117 @@
 
     .btn-refresh-pill:hover {
       border-color: #dc2626;
-      background: var(--grad-sky);
+      background: var(--gradient-primary);
       color: #ffffff;
     }
     .btn-refresh-pill:hover svg { color: #ffffff; }
     .btn-refresh-pill.spinning svg { animation: spin 0.9s linear infinite; }
 
+        .btn-pptx-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px;
+      border-radius: 999px; border: 1.5px solid #dc2626;
+      background: var(--gradient-primary);
+      color: #ffffff; font-family: inherit;
+      font-size: 0.8rem; font-weight: 800; cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.30);
+      white-space: nowrap; touch-action: manipulation;
+    }
+    .btn-pptx-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.42);
+    }
+    .btn-pptx-pill:disabled {
+      opacity: 0.6; cursor: wait; transform: none;
+    }
+
+
+    .btn-notif-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
+      border-radius: 999px; border: 1.5px solid #0284c7;
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      color: #0369a1; font-family: inherit;
+      font-size: 0.79rem; font-weight: 800; cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap; touch-action: manipulation;
+    }
+    .btn-notif-pill svg { color: #0284c7; flex-shrink: 0; }
+    .btn-notif-pill.active {
+      background: var(--gradient-info);
+      color: #ffffff;
+      border-color: #0369a1;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.32);
+    }
+    .btn-notif-pill.active svg { color: #ffffff; animation: bellRing 2.5s infinite; }
+    .btn-notif-pill:hover:not(.active) {
+      background: #bae6fd;
+      border-color: #0284c7;
+    }
+
+    @keyframes bellRing {
+      0%, 85%, 100% { transform: rotate(0deg); }
+      88% { transform: rotate(14deg); }
+      91% { transform: rotate(-12deg); }
+      94% { transform: rotate(8deg); }
+      97% { transform: rotate(-6deg); }
+    }
+
+    .ops-live-banner {
+      max-width: 1400px;
+      margin: 12px auto 0;
+      padding: 0 18px;
+    }
+    .ops-live-banner-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px; border-radius: 16px;
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 55%, #0369a1 100%);
+      border: 1.5px solid #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.22);
+    }
+    .ops-live-banner-inner.session-now {
+      background: linear-gradient(90deg, #991b1b 0%, #dc2626 50%, #d97706 100%);
+      border-color: #fde047;
+      animation: pulseBorder 2s infinite;
+    }
+    @keyframes pulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0); }
+    }
+    .ops-banner-left { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; }
+    .ops-banner-badge {
+      padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800;
+      background: #38bdf8; color: #0f172a; text-transform: uppercase; letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .ops-live-banner-inner.session-now .ops-banner-badge {
+      background: #fef08a; color: #7f1d1d;
+    }
+    .ops-banner-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn-banner-action {
+      padding: 5px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.14); color: #ffffff;
+      font-family: inherit; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    }
+    .btn-banner-action:hover { background: rgba(255,255,255,0.28); }
+
+    @media (max-width: 768px) {
+      .ops-live-banner { padding: 0 12px; margin-top: 10px; }
+      .ops-live-banner-inner {
+        display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px;
+        padding: 12px; align-items: stretch;
+      }
+      .ops-banner-left { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 8px; min-width: 0; }
+      .ops-banner-badge { justify-self: start; font-size: 0.62rem; }
+      #opsBannerText { min-width: 0; overflow-wrap: anywhere; line-height: 1.45; }
+      .ops-banner-actions { display: flex; width: 100%; }
+      .btn-banner-action { width: 100%; min-height: 38px; padding: 8px 12px; }
+    }
+
     .btn-xlsx-pill {
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px;
       border-radius: 999px; border: 1.5px solid #fbbf24;
-      background: var(--grad-mint);
+      background: var(--gradient-secondary);
       color: #ffffff; font-family: inherit;
       font-size: 0.8rem; font-weight: 800; cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -203,7 +305,7 @@
 
     /* FILTER GLOBAL */
     .filter-panel {
-      background: var(--grad-gold-crimson);
+      background: var(--gradient-surface);
       border: 1.5px solid #f59e0b;
       border-radius: 20px; padding: 14px 16px; margin-bottom: 18px;
       box-shadow: var(--shadow-card);
@@ -240,7 +342,7 @@
       touch-action: manipulation;
     }
 
-    .btn-reset-filter:hover { background: var(--grad-sky); border-color: #dc2626; color: #ffffff; }
+    .btn-reset-filter:hover { background: var(--gradient-primary); border-color: #dc2626; color: #ffffff; }
 
     /* ISOLASI TAB */
     .tab-view { display: none !important; }
@@ -367,7 +469,7 @@
     }
 
     .tnc-consent-bar.accepted .tnc-status-pill {
-      background: var(--grad-mint);
+      background: var(--gradient-secondary);
       color: #ffffff;
       border-color: transparent;
     }
@@ -437,7 +539,7 @@
       font-size: 1.15rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
     }
 
-    .blue-stepper-btn:hover { background: var(--grad-sky); color: #ffffff; border-color: #dc2626; }
+    .blue-stepper-btn:hover { background: var(--gradient-primary); color: #ffffff; border-color: #dc2626; }
 
     .blue-stepper-input {
       flex: 1; text-align: center; background: transparent; border: none;
@@ -455,7 +557,7 @@
     .btn-blue-action {
       display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px;
       border-radius: 12px; border: 1.5px solid #991b1b;
-      background: var(--grad-sky); color: #ffffff; font-family: inherit;
+      background: var(--gradient-primary); color: #ffffff; font-family: inherit;
       font-size: 0.8rem; font-weight: 800; cursor: pointer;
       box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28); touch-action: manipulation;
     }
@@ -486,7 +588,7 @@
 
     .btn-submit {
       width: 100%; padding: 14px 20px; border-radius: 14px; border: none;
-      background: var(--grad-fresh); color: #ffffff; font-family: inherit;
+      background: var(--gradient-brand); color: #ffffff; font-family: inherit;
       font-size: 0.95rem; font-weight: 800; cursor: pointer;
       box-shadow: 0 8px 22px rgba(220, 38, 38, 0.34); margin-top: 6px;
       transition: opacity 0.16s ease, transform 0.14s ease; touch-action: manipulation;
@@ -529,7 +631,7 @@
     .cal-day-num { font-weight: 800; color: #0f172a; line-height: 1; }
     .cal-badge-count {
       font-size: 0.62rem; font-weight: 800; padding: 2px 5px; border-radius: 999px;
-      background: var(--grad-sky); color: #ffffff; line-height: 1.1;
+      background: var(--gradient-primary); color: #ffffff; line-height: 1.1;
     }
 
     .btn-lihat-proof {
@@ -538,7 +640,7 @@
       font-family: inherit; font-size: 0.62rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
     }
 
-    .btn-lihat-proof:hover { background: var(--grad-sky); color: #ffffff; border-color: #dc2626; }
+    .btn-lihat-proof:hover { background: var(--gradient-primary); color: #ffffff; border-color: #dc2626; }
 
     .proof-detail-box {
       margin-top: 14px; padding: 14px; border-radius: 16px;
@@ -567,7 +669,7 @@
       white-space: nowrap; touch-action: manipulation;
     }
 
-    .btn-copy-wa:hover { background: var(--grad-sky); color: #ffffff; border-color: #dc2626; }
+    .btn-copy-wa:hover { background: var(--gradient-primary); color: #ffffff; border-color: #dc2626; }
 
     .disc-filter-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
@@ -583,7 +685,7 @@
     }
     .disc-stat-card::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3.5px;
-      background: var(--grad-fresh);
+      background: var(--gradient-brand);
     }
 
     .disc-stat-card.done {
@@ -620,7 +722,7 @@
       border: 1.5px solid #f59e0b;
       border-radius: 18px; padding: 15px; position: relative; overflow: hidden;
     }
-    .kpi-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--grad-fresh); }
+    .kpi-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--gradient-brand); }
 
     .kpi-label { font-size: 0.72rem; font-weight: 700; color: #475569; margin-bottom: 5px; }
     .kpi-value { font-size: 1.52rem; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; }
@@ -650,10 +752,10 @@
       background: #fffbeb; color: #15803d; font-family: inherit;
       font-size: 0.8rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
     }
-    .subtab-btn.active { background: var(--grad-sky); color: #ffffff; border-color: #dc2626; }
+    .subtab-btn.active { background: var(--gradient-primary); color: #ffffff; border-color: #dc2626; }
 
     .progress-mini-wrap { width: 120px; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 4px; }
-    .progress-mini-bar { height: 100%; background: var(--grad-fresh); border-radius: 999px; }
+    .progress-mini-bar { height: 100%; background: var(--gradient-brand); border-radius: 999px; }
 
     .table-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .search-input {
@@ -679,6 +781,47 @@
     }
     td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #1e293b; vertical-align: middle; white-space: nowrap; }
     tr:hover td { background: #fffbeb; }
+    .table-footnotes {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      font-size: 0.72rem;
+      color: #475569;
+      line-height: 1.55;
+      display: grid;
+      gap: 4px;
+    }
+    .table-footnotes strong { color: #991b1b; }
+    .th-info-tip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      margin-left: 3px;
+      border-radius: 50%;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      cursor: help;
+      vertical-align: middle;
+      text-transform: none;
+    }
+    .small-sample-badge {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fbbf24;
+      font-size: 0.64rem;
+      font-weight: 800;
+      vertical-align: middle;
+    }
     tr.total-row td {
       background: linear-gradient(90deg, #fef2f2, #fef3c7);
       border-top: 2px solid #f59e0b;
@@ -729,7 +872,7 @@
     .lightbox-sub { font-size: 0.74rem; color: #94a3b8; font-weight: 600; }
     .lightbox-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .lightbox-btn-drive {
-      padding: 6px 12px; border-radius: 999px; background: var(--grad-sky);
+      padding: 6px 12px; border-radius: 999px; background: var(--gradient-primary);
       color: #ffffff; font-size: 0.74rem; font-weight: 800; text-decoration: none;
     }
     .lightbox-btn-close {
@@ -799,8 +942,13 @@
 
       .nav-and-status-cluster { margin-left: auto; flex-shrink: 0; gap: 6px; }
       .action-pills { gap: 6px; }
+      .btn-notif-pill, .status-gauge-pill { display: none !important; }
+      .app-shell { padding-bottom: 0; }
       .btn-refresh-pill { padding: 7px 10px; }
       .btn-refresh-pill span { display: none; }
+      .btn-pptx-pill { padding: 7px 10px; font-size: 0.72rem; }
+      .btn-pptx-pill span.pptx-label-full { display: none; }
+      .btn-pptx-pill span.pptx-label-short { display: inline; }
       .status-gauge-pill { padding: 3px 9px 3px 5px; gap: 6px; }
 
       .iphone-bottom-dock {
@@ -871,7 +1019,7 @@
       }
 
       .dock-btn.active {
-        background: var(--grad-sky);
+        background: var(--gradient-primary);
         color: #ffffff;
         box-shadow: 0 4px 10px rgba(220, 38, 38, 0.35);
       }
@@ -881,6 +1029,22 @@
       }
 
       .toast { bottom: calc(82px + env(safe-area-inset-bottom)); left: 14px; right: 14px; text-align: center; }
+    }
+
+    .table-wrap td:first-child {
+      max-width: 240px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 640px) {
+      .table-wrap td:first-child {
+        max-width: 155px;
+      }
+      .kpi-sub {
+        font-size: 0.70rem;
+        line-height: 1.35;
+      }
     }
   </style>
 </head>
@@ -957,6 +1121,25 @@
         </nav>
 
         <div class="action-pills">
+          <button type="button" id="btnOpsNotifToggle" class="btn-notif-pill" onclick="toggleOpsNotifications()" title="Aktifkan Push Notifikasi Jam Open Studio ke HP/Browser">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="notif-label-full" id="opsNotifLabelFull">Notif OPS: OFF</span>
+            <span class="notif-label-short" id="opsNotifLabelShort" style="display:none;">Notif</span>
+          </button>
+
+          <button type="button" id="btnExportPptHeader" class="btn-pptx-pill" onclick="exportDashboardPPTX()" title="Export 8 Slide Presentasi OPS (.pptx)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+            <span class="pptx-label-full">Export PPT (.pptx)</span>
+            <span class="pptx-label-short" style="display:none;">PPT</span>
+          </button>
+
           <button type="button" id="btnRefresh" class="btn-refresh-pill" onclick="fetchAllData(false)" title="Refresh Data Terbaru">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="23 4 23 10 17 10"></polyline>
@@ -993,6 +1176,19 @@
       </div>
     </div>
   </header>
+
+  <!-- LIVE OPS REMINDER & COUNTDOWN BANNER -->
+  <div class="ops-live-banner" id="opsLiveBanner">
+    <div class="ops-live-banner-inner" id="opsLiveBannerInner">
+      <div class="ops-banner-left">
+        <span class="ops-banner-badge" id="opsBannerBadge">JADWAL OPS</span>
+        <span id="opsBannerText" style="font-weight:700;">Memuat jadwal Open Studio hari ini...</span>
+      </div>
+      <div class="ops-banner-actions">
+        <button type="button" class="btn-banner-action" id="btnBannerEnableNotif" onclick="toggleOpsNotifications()">Aktifkan Notif HP</button>
+      </div>
+    </div>
+  </div>
 
   <div class="app-shell">
     <!-- FILTER GLOBAL (DISEMBUNYIKAN SAAT DI MENU INPUT) -->
@@ -1057,7 +1253,7 @@
             <ul>
               <li><strong>Weekdays (Senin–Jumat — 3 Sesi/hari = 15 sesi/minggu):</strong><br>
                 • Jam 1 (13.00): Phone — <em>iPhone Photography</em><br>
-                • Jam 3 (15.00): iPad — <em>Markup w Apple Pencil</em><br>
+                • Jam 3 (15.00): iPad — <em>Markup with Apple Pencil</em><br>
                 • Jam 6 (18.00): Mac — <em>Multitasking</em>
               </li>
               <li><strong>Weekend (Sabtu–Minggu — 2 Sesi/hari = 4 sesi/minggu):</strong> Hanya <strong>Jam 1 (13.00)</strong> &amp; <strong>Jam 6 (18.00)</strong> (Jam 3 off).</li>
@@ -1162,6 +1358,7 @@
                   <option value="Jam 3 (15.00)">Jam 3 (15.00)</option>
                   <option value="Jam 6 (18.00)">Jam 6 (18.00)</option>
                 </select>
+                <div id="weekendSessionWarning" class="validation-hint" style="display:none; margin-top:6px;">Jam 3 (15.00) tidak tersedia pada Sabtu/Minggu. Silakan pilih Jam 1 atau Jam 6.</div>
               </div>
 
               <div class="form-group">
@@ -1171,7 +1368,7 @@
                 <select id="topicSelect" class="blue-input" required onchange="validateFormCompleteness()">
                   <option value="">Pilih Topik Materi OPS...</option>
                   <option value="Phone — iPhone Photography">Phone — iPhone Photography</option>
-                  <option value="iPad — Markup w Apple Pencil">iPad — Markup w Apple Pencil</option>
+                  <option value="iPad — Markup with Apple Pencil">iPad — Markup with Apple Pencil</option>
                   <option value="Mac — Multitasking">Mac — Multitasking</option>
                   <option value="AW — Activity Ring">AW — Activity Ring</option>
                 </select>
@@ -1259,6 +1456,7 @@
             </div>
           </div>
 
+          <div id="calendarQuickSummary" class="card-badge" style="display:block; margin:0 0 10px; white-space:normal; line-height:1.45;">Pilih Email Presenter untuk melihat ringkasan submit bulan ini.</div>
           <p style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:10px;">
             Tanggal berarsir merah-emas memiliki bukti submit OPS berdasarkan email aktif. Klik <strong>Lihat</strong> untuk memeriksa detail.
           </p>
@@ -1290,6 +1488,7 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="btn-refresh-pill" onclick="copyDashboardSummaryWA()">Salin Laporan WA</button>
+            <button type="button" class="btn-pptx-pill" onclick="exportDashboardPPTX()">Export PPT (.pptx)</button>
             <button type="button" class="btn-xlsx-pill" onclick="exportDashboardXLSX()">Export Dashboard (.xlsx)</button>
           </div>
         </div>
@@ -1300,7 +1499,7 @@
             <select id="dashTopicFilter" class="filter-select" onchange="renderDashboardAll()">
               <option value="ALL">Semua Topik OPS</option>
               <option value="Phone — iPhone Photography">Phone — iPhone Photography</option>
-              <option value="iPad — Markup w Apple Pencil">iPad — Markup w Apple Pencil</option>
+              <option value="iPad — Markup with Apple Pencil">iPad — Markup with Apple Pencil</option>
               <option value="Mac — Multitasking">Mac — Multitasking</option>
               <option value="AW — Activity Ring">AW — Activity Ring</option>
             </select>
@@ -1350,14 +1549,15 @@
                   <th style="text-align:right;">Sesi Berpeserta</th>
                   <th style="text-align:right;">Total Peserta</th>
                   <th style="text-align:right;">Unit Terjual</th>
-                  <th style="text-align:right;">Conv. Rate</th>
-                  <th style="text-align:right;">Closing Rate</th>
-                  <th style="text-align:right;">Kontribusi Unit</th>
+                  <th style="text-align:right;" title="Persentase rasio Total Unit Terjual dibagi Total Peserta (1 peserta bisa membeli lebih dari 1 unit; angka pada topik dengan peserta kecil perlu dibaca proporsional).">Conv. Rate <span class="th-info-tip">?</span></th>
+                  <th style="text-align:right;" title="Persentase Sesi Berpeserta yang menghasilkan minimal 1 unit closing (berbasis jumlah sesi berpeserta, bukan jumlah unit terjual karena satu sesi/closing bisa menghasilkan >1 unit).">Closing Rate <span class="th-info-tip">?</span></th>
+                  <th style="text-align:right;" title="Proporsi unit terjual per topik terhadap total unit keseluruhan. Total baris tetap 100.0%, sedangkan rincian per baris adalah hasil pembulatan satu desimal.">Kontribusi Unit <span class="th-info-tip">?</span></th>
                 </tr>
               </thead>
               <tbody id="topicConversionTableBody"></tbody>
             </table>
           </div>
+          <div id="topicConversionFootnotes" class="table-footnotes"></div>
         </div>
 
         <div class="fair-table-card" style="margin-bottom:0;">
@@ -1445,8 +1645,8 @@
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:0.74rem; color:#334155; font-weight:700;">
-            <span style="color:#b45309;">● Optimal (≥50% Target)</span>
-            <span style="color:#d97706;">● Berjalan (&lt;50% Target)</span>
+            <span style="color:#b45309;">● Target Tercapai (≥100% Target)</span>
+            <span style="color:#d97706;">● Berjalan (&lt;100% Target)</span>
             <span style="color:#e11d48;">● Belum Jalan (0 Sesi)</span>
           </div>
         </div>
@@ -1536,7 +1736,7 @@
       <div class="card">
         <div class="disc-top-banner">
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-            <span class="card-badge" style="background:var(--grad-sky); color:#ffffff; border:none;">KEDISIPLINAN HARIAN OPS • 106 STORE</span>
+            <span class="card-badge" style="background:var(--gradient-primary); color:#ffffff; border:none;">KEDISIPLINAN HARIAN OPS • 106 STORE</span>
             <span id="discPeriodMeta" class="disc-pill-info">Bulan Aktif • Target Bulanan: 85 Sesi</span>
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
@@ -1595,9 +1795,16 @@
     <!-- TAB 5: GALERI BUKTI OPS -->
     <section id="view-galeri" class="tab-view">
       <div class="card">
-        <div class="card-header">
+        <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <h2 class="card-title">Galeri Dokumentasi OPS</h2>
-          <span class="card-badge" id="galleryCountBadge">0 Foto</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label for="gallerySortOrder" style="font-size:0.78rem;font-weight:700;color:#475569;">Urutkan:</label>
+            <select id="gallerySortOrder" class="filter-select" style="min-width:155px;padding:8px 10px;" onchange="renderGallery()">
+              <option value="newest">Terbaru ke Terlama</option>
+              <option value="oldest">Terlama ke Terbaru</option>
+            </select>
+            <span class="card-badge" id="galleryCountBadge">0 Foto</span>
+          </div>
         </div>
         <div id="galleryGrid" class="gallery-grid"></div>
       </div>
@@ -1654,6 +1861,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    // Endpoint ini terlihat oleh pengguna karena berjalan di browser. Validasi payload, otorisasi, dan pembatasan akses wajib ditegakkan di Google Apps Script.
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbwcahRdPsPhGF0YB9MQ7vlRUTK7wd2VdUkw8_PxXzAFeQrgqsE0eQ82vaGoin3JbqGZ5A/exec';
 
     /* MASTER 106 STORE DIGIMAP */
@@ -1794,7 +2002,7 @@
 
     const TNC_TOPICS = [
       'Phone — iPhone Photography',
-      'iPad — Markup w Apple Pencil',
+      'iPad — Markup with Apple Pencil',
       'Mac — Multitasking',
       'AW — Activity Ring'
     ];
@@ -1803,7 +2011,7 @@
       const t = String(rawTopic || '').trim();
       const lower = t.toLowerCase();
       if (lower.includes('iphone photography')) return 'Phone — iPhone Photography';
-      if (lower.includes('markup')) return 'iPad — Markup w Apple Pencil';
+      if (lower.includes('markup')) return 'iPad — Markup with Apple Pencil';
       if (lower.includes('multitask') || lower.includes('multitaks')) return 'Mac — Multitasking';
       if (lower.includes('activity ring')) return 'AW — Activity Ring';
       return t || 'Lainnya';
@@ -1819,9 +2027,10 @@
     }
 
     function classifyConversionType(topic, interestedProduct) {
-      const t = String(topic || '').toLowerCase();
-      const p = String(interestedProduct || '').toLowerCase();
+      const t = String(topic || '').trim().toLowerCase();
+      const p = String(interestedProduct || '').trim().toLowerCase();
       if (!p) return 'Belum Tercatat';
+      if (p.includes('just practice')) return 'Just Practice / Non-Produk';
       if (t.includes('phone') && p.includes('iphone')) return 'Direct (Sesuai Topik)';
       if (t.includes('ipad') && p.includes('ipad')) return 'Direct (Sesuai Topik)';
       if (t.includes('mac') && p.includes('mac')) return 'Direct (Sesuai Topik)';
@@ -1829,10 +2038,26 @@
       return 'Ecosystem / Cross-Sell';
     }
 
+    function getEffectiveDateRange(records) {
+      const dates = records
+        .map(r => String(r.sessionDate || '').trim())
+        .filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d))
+        .sort();
+      if (!dates.length) return 'Belum ada tanggal sesi';
+      return dates[0] === dates[dates.length - 1]
+        ? dates[0]
+        : `${dates[0]} s.d. ${dates[dates.length - 1]}`;
+    }
+
     let masterEmployees = [];
     let STORE_AM_FROM_MASTER = new Map();
     let allReports = [];
     let filteredReports = [];
+    window.allOpsStores = [...MASTER_106_STORES];
+    window.opsReports = [];
+    window.filteredReports = [];
+    window.selectedPeriod = 'ALL';
+    window.activePeriodLabel = 'Semua Bulan';
     let compressedPhotoBase64 = '';
     let compressedPhotoMime = 'image/jpeg';
     let charts = {};
@@ -1956,6 +2181,60 @@
       };
     }
 
+    // Target mengikuti bulan yang dipilih pada filter utama.
+    // Untuk ALL, jumlahkan target semua bulan yang tersedia pada periode filter.
+    function getActivePeriodTargetInfo() {
+      const monthSelect = document.getElementById('filterMonth');
+      const selectedKey = monthSelect ? monthSelect.value : getLatestMonthKey();
+      let monthKeys = [];
+
+      if (selectedKey && selectedKey !== 'ALL' && /^\d{4}-\d{2}$/.test(selectedKey)) {
+        monthKeys = [selectedKey];
+      } else if (monthSelect) {
+        monthKeys = Array.from(monthSelect.options)
+          .map(option => option.value)
+          .filter(value => /^\d{4}-\d{2}$/.test(value));
+      }
+
+      if (!monthKeys.length) {
+        monthKeys = Array.from(new Set([getLatestMonthKey(), ...allReports.map(r => r.monthKey || extractMonthKey(r.sessionDate)).filter(Boolean)]));
+      }
+      monthKeys = Array.from(new Set(monthKeys)).sort();
+
+      const totals = {
+        monthKeys,
+        monthsCount: monthKeys.length,
+        targetSessions: 0,
+        prorataSessions: 0,
+        weekdaysCount: 0,
+        weekendsCount: 0,
+        daysInPeriod: 0,
+        elapsedDayLimit: null
+      };
+
+      monthKeys.forEach(monthKey => {
+        const [year, month] = monthKey.split('-').map(Number);
+        const info = getMonthlyStoreTargetInfo(year, month);
+        totals.targetSessions += info.targetSessions;
+        totals.prorataSessions += info.prorataSessions;
+        totals.weekdaysCount += info.weekdaysCount;
+        totals.weekendsCount += info.weekendsCount;
+        totals.daysInPeriod += info.daysInMonth;
+        if (info.elapsedDayLimit < info.daysInMonth) totals.elapsedDayLimit = info.elapsedDayLimit;
+      });
+
+      totals.periodLabel = selectedKey === 'ALL'
+        ? `Semua Bulan (${totals.monthsCount} bulan)`
+        : `${MONTHS_ID[Number(selectedKey.slice(5, 7)) - 1]} ${selectedKey.slice(0, 4)}`;
+      totals.isAllMonths = selectedKey === 'ALL';
+      return totals;
+    }
+
+    function getStoreAchievementStatus(done, target) {
+      if ((Number(done) || 0) <= 0) return 'Belum Jalan';
+      return target > 0 && done >= target ? 'Target Tercapai' : 'Berjalan';
+    }
+
     function computeFairMetrics(records) {
       const totalSessions = records.length;
       const activeAudienceRecords = records.filter(r => (Number(r.totalParticipants) || 0) >= 1);
@@ -1974,7 +2253,8 @@
       const audienceCapturePct = totalSessions ? ((activeSessionsCount / totalSessions) * 100).toFixed(1) : '0.0';
       const unitsPerActiveSession = activeSessionsCount ? (totalUnits / activeSessionsCount).toFixed(2) : '0.00';
 
-      let directUnits = 0, crossSellUnits = 0, directSessions = 0, crossSellSessions = 0;
+      let directUnits = 0, crossSellUnits = 0, practiceUnits = 0, unrecordedUnits = 0;
+      let directSessions = 0, crossSellSessions = 0, practiceSessions = 0, unrecordedSessions = 0;
       let wdSessions = 0, wdUnits = 0, wdPax = 0, weSessions = 0, weUnits = 0, wePax = 0;
 
       records.forEach(r => {
@@ -1982,11 +2262,13 @@
         const p = Number(r.totalParticipants) || 0;
         const convType = classifyConversionType(r.topic, r.interestedProducts);
         if (convType === 'Direct (Sesuai Topik)') {
-          directSessions++;
-          directUnits += u;
+          directSessions++; directUnits += u;
         } else if (convType === 'Ecosystem / Cross-Sell') {
-          crossSellSessions++;
-          crossSellUnits += u;
+          crossSellSessions++; crossSellUnits += u;
+        } else if (convType === 'Just Practice / Non-Produk') {
+          practiceSessions++; practiceUnits += u;
+        } else {
+          unrecordedSessions++; unrecordedUnits += u;
         }
 
         const m = String(r.sessionDate || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
@@ -2010,16 +2292,12 @@
         sessionClosingPct,
         audienceCapturePct,
         unitsPerActiveSession,
-        directSessions,
-        directUnits,
-        crossSellSessions,
-        crossSellUnits,
-        wdSessions,
-        wdUnits,
-        wdPax,
-        weSessions,
-        weUnits,
-        wePax
+        directSessions, directUnits,
+        crossSellSessions, crossSellUnits,
+        practiceSessions, practiceUnits,
+        unrecordedSessions, unrecordedUnits,
+        wdSessions, wdUnits, wdPax,
+        weSessions, weUnits, wePax
       };
     }
 
@@ -2058,7 +2336,11 @@
       globalFilter.classList.toggle('is-hidden', hideFilter);
       globalFilter.hidden = hideFilter;
 
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      const focusedElement = document.activeElement;
+      const focusIsInForm = focusedElement && focusedElement.closest && focusedElement.closest('#reportForm');
+      if (!(tabKey === 'input' && focusIsInForm)) {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
 
       requestAnimationFrame(() => {
         if (tabKey === 'input') renderSubmitProofCalendar();
@@ -2069,6 +2351,19 @@
       });
     }
 
+    const OPS_CACHE_KEY = 'ops_hub_cache_v3_2';
+
+    async function readJsonResponse(response, label) {
+      const raw = await response.text();
+      if (!response.ok) throw new Error(`${label}: HTTP ${response.status} ${response.statusText || ''}`.trim());
+      try {
+        return JSON.parse(raw);
+      } catch (err) {
+        const preview = String(raw || '').replace(/\s+/g, ' ').slice(0, 180);
+        throw new Error(`${label}: respons bukan JSON yang valid${preview ? ` — ${preview}` : ''}`);
+      }
+    }
+
     async function fetchAllData(resetToLatestMonth = true) {
       const btnRefresh = document.getElementById('btnRefresh');
       btnRefresh.classList.add('spinning');
@@ -2076,12 +2371,12 @@
 
       try {
         const masterRes = await fetch(`${GAS_URL}?action=master&_t=${Date.now()}`);
+        const masterJson = await readJsonResponse(masterRes, 'Gagal mengambil Master Karyawan');
         setPowerGauge(55, 'loading', 'Mengambil...', 'Memuat Data Laporan OPS');
-        const masterJson = await masterRes.json();
 
         const recentRes = await fetch(`${GAS_URL}?action=recent&limit=5000&_t=${Date.now()}`);
+        const recentJson = await readJsonResponse(recentRes, 'Gagal mengambil Laporan OPS');
         setPowerGauge(85, 'loading', 'Memproses...', 'Sinkronisasi 106 Store');
-        const recentJson = await recentRes.json();
 
         if (masterJson.status === 'ok' && Array.isArray(masterJson.data)) {
           STORE_AM_FROM_MASTER = new Map();
@@ -2114,6 +2409,7 @@
               ...rep,
               email: String(rep.email || (matched ? matched.email : '')).trim(),
               store: canonStore,
+              presenterName: String(rep.presenterName || 'Tanpa Nama').trim().replace(/\s+/g, ' '),
               session: normalizeSessionLabel(rep.session),
               topic: normalizeTopicLabel(rep.topic),
               monthKey: extractMonthKey(rep.sessionDate),
@@ -2124,6 +2420,21 @@
           });
         }
 
+        const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        try {
+          localStorage.setItem(OPS_CACHE_KEY, JSON.stringify({
+            savedAt: nowStr,
+            masterEmployees,
+            allReports
+          }));
+        } catch (e) { /* abaikan jika quota penuh */ }
+
+        const mergedStoreSet = new Set(MASTER_106_STORES);
+        masterEmployees.forEach(e => { if (e.store) mergedStoreSet.add(e.store); });
+        allReports.forEach(r => { if (r.store) mergedStoreSet.add(r.store); });
+        window.allOpsStores = Array.from(mergedStoreSet);
+        window.opsReports = allReports;
+
         document.getElementById('masterCountBadge').textContent = masterEmployees.length > 0
           ? `${masterEmployees.length} Karyawan siap`
           : '0 Karyawan (cek tab Master)';
@@ -2132,13 +2443,24 @@
         applyGlobalFilters(resetToLatestMonth);
         validateFormCompleteness();
 
-        const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-        document.getElementById('lastSyncText').textContent = `Update ${nowStr} WIB`;
-        setPowerGauge(100, 'ok', 'Terhubung', `${allReports.length} laporan • 106 store`);
+        document.getElementById('lastSyncText').textContent = `Live Sheet • Update ${nowStr} WIB`;
+        setPowerGauge(100, 'ok', 'Live Sheet', `${allReports.length} laporan • ${mergedStoreSet.size} store`);
       } catch (err) {
         console.error(err);
-        setPowerGauge(0, 'error', 'Gagal Sync', 'Periksa koneksi / GAS');
-        showToast('Gagal mengambil data OPS dari Google Sheet.');
+        const cachedRaw = localStorage.getItem(OPS_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          masterEmployees = cached.masterEmployees || [];
+          allReports = cached.allReports || [];
+          populateFilterDropdowns(resetToLatestMonth);
+          applyGlobalFilters(resetToLatestMonth);
+          document.getElementById('lastSyncText').textContent = `Cache Lokal (${cached.savedAt} WIB)`;
+          setPowerGauge(75, 'ok', 'Cache Lokal', `${allReports.length} laporan tersimpan`);
+          showToast('Koneksi terganggu, menampilkan data Cache Lokal terakhir.');
+        } else {
+          setPowerGauge(0, 'error', 'Gagal Sync', 'Periksa koneksi / GAS');
+          showToast('Gagal mengambil data OPS dari Google Sheet.');
+        }
       } finally {
         btnRefresh.classList.remove('spinning');
       }
@@ -2224,6 +2546,7 @@
         return true;
       });
 
+      syncWindowOpsState();
       renderSubmitProofCalendar();
       renderDashboardAll();
       renderMatrixAndLog();
@@ -2432,9 +2755,18 @@
     }
 
     function validateFormCompleteness() {
+      const dateValue = document.getElementById('dateInput').value;
+      const sessionValue = document.getElementById('sessionSelect').value;
+      const selectedDate = dateValue ? new Date(`${dateValue}T12:00:00`) : null;
+      const isWeekendDate = selectedDate && (selectedDate.getDay() === 0 || selectedDate.getDay() === 6);
+      const invalidWeekendSession = Boolean(isWeekendDate && sessionValue === 'Jam 3 (15.00)');
+      const weekendWarning = document.getElementById('weekendSessionWarning');
+      if (weekendWarning) weekendWarning.style.display = invalidWeekendSession ? 'block' : 'none';
+
       const tncChecked = document.getElementById('tncAgreeCheckbox').checked;
       const duplicateRecord = checkDuplicateSubmissionRule();
       const missing = getMissingFields();
+      if (invalidWeekendSession) missing.push('Sesi Jam 3 tidak tersedia saat weekend');
       const btn = document.getElementById('btnSubmit');
       const hint = document.getElementById('validationStatusBox');
 
@@ -2516,7 +2848,7 @@
 
       try {
         const res = await fetch(GAS_URL, { method: 'POST', body: JSON.stringify(payload) });
-        const result = await res.json();
+        const result = await readJsonResponse(res, 'Gagal mengirim Laporan OPS');
         if (result.status === 'ok') {
           showToast('Laporan OPS berhasil disimpan!');
           document.getElementById('sessionSelect').value = '';
@@ -2574,6 +2906,15 @@
         r.monthKey === calMonthVal &&
         isReportMatchingActiveEmail(r, selectedEmp, rawEmailInput)
       );
+
+      const quickSummary = document.getElementById('calendarQuickSummary');
+      if (quickSummary) {
+        const sessionCount = calReports.length;
+        const activeIdentity = selectedEmp ? selectedEmp.email : rawEmailInput;
+        quickSummary.textContent = activeIdentity
+          ? `${sessionCount} submit pada ${MONTHS_ID[month - 1]} ${year} untuk ${activeIdentity}`
+          : `Pilih Email Presenter untuk melihat jumlah submit ${MONTHS_ID[month - 1]} ${year}.`;
+      }
 
       const byDateMap = new Map();
       calReports.forEach(r => {
@@ -2848,13 +3189,42 @@
       }).join('');
     }
 
-    function copyUnreportedStores() {
+    async function copyTextWithFallback(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (err) {
+        console.warn('Clipboard API gagal, mencoba fallback:', err);
+      }
+      let textarea;
+      try {
+        textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.style.pointerEvents = 'none';
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        return document.execCommand('copy');
+      } catch (err) {
+        console.warn('Fallback clipboard gagal:', err);
+        return false;
+      } finally {
+        if (textarea && textarea.parentNode) textarea.parentNode.removeChild(textarea);
+      }
+    }
+
+    async function copyUnreportedStores() {
       const raw = document.getElementById('btnCopyUnreported').dataset.list || '[]';
       const list = JSON.parse(raw);
       if (!list.length) { showToast('Semua store pada filter ini sudah berjalan OPS!'); return; }
       const text = `Daftar Store Belum Jalan OPS (${list.length} Store):\n` + list.map((s, i) => `${i + 1}. ${s}`).join('\n');
-      navigator.clipboard?.writeText(text);
-      showToast(`Tersalin ${list.length} store belum jalan ke clipboard.`);
+      const copied = await copyTextWithFallback(text);
+      showToast(copied ? `Tersalin ${list.length} store belum jalan ke clipboard.` : 'Clipboard tidak tersedia. Silakan salin teks secara manual.');
     }
 
     function getDashboardScopedReports() {
@@ -2912,18 +3282,30 @@
       const grandClosingPct = grandActiveSessions ? ((grandClosedSessions / grandActiveSessions) * 100).toFixed(1) : '0.0';
       const grandContribPct = grandUnits ? '100.0' : '0.0';
 
-      const bodyHtml = rows.map(r => `
+      const SMALL_SAMPLE_PAX_THRESHOLD = 30;
+      const smallSampleTopics = rows.filter(r => r.totalPax > 0 && r.totalPax < SMALL_SAMPLE_PAX_THRESHOLD);
+      const sumRoundedContrib = rows.reduce((acc, r) => acc + parseFloat(r.contribPct || '0'), 0);
+
+      const bodyHtml = rows.map(r => {
+        const isSmallSample = r.totalPax > 0 && r.totalPax < SMALL_SAMPLE_PAX_THRESHOLD;
+        const smallSampleBadge = isSmallSample
+          ? `<span class="small-sample-badge" title="Volume peserta kecil (${r.totalUnits} unit dari ${r.totalPax} peserta)">*Sample kecil (${r.totalUnits}/${r.totalPax} pax)</span>`
+          : '';
+        const closingTitle = `Closing Rate dihitung berbasis sesi berpeserta yang closing (${r.closedActiveSessions} sesi closing dari ${r.activeSessions} sesi berpeserta), sedangkan Unit Terjual (${r.totalUnits}) menghitung total unit produk terjual karena 1 sesi dapat menghasilkan >1 unit.`;
+
+        return `
         <tr>
           <td style="font-weight:800;color:#0f172a;">${escapeHtml(r.topic)}</td>
           <td style="text-align:right;font-weight:700;">${r.totalSessions}</td>
           <td style="text-align:right;color:#991b1b;font-weight:700;">${r.activeSessions}</td>
           <td style="text-align:right;font-weight:700;">${r.totalPax}</td>
           <td style="text-align:right;font-weight:800;color:#b45309;">${r.totalUnits}</td>
-          <td style="text-align:right;font-weight:700;color:#0f172a;">${r.convRatePct}%</td>
-          <td style="text-align:right;font-weight:700;color:#dc2626;">${r.closingRatePct}% <span style="font-size:0.68rem;color:#64748b;">(${r.closedActiveSessions}/${r.activeSessions})</span></td>
+          <td style="text-align:right;font-weight:700;color:#0f172a;">${r.convRatePct}%${smallSampleBadge}</td>
+          <td style="text-align:right;font-weight:700;color:#dc2626;" title="${escapeAttr(closingTitle)}">${r.closingRatePct}% <span style="font-size:0.68rem;color:#64748b;">(${r.closedActiveSessions}/${r.activeSessions})</span></td>
           <td style="text-align:right;font-weight:800;color:#b45309;">${r.contribPct}%</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
 
       const totalRowHtml = `
         <tr class="total-row">
@@ -2939,67 +3321,90 @@
       `;
 
       document.getElementById('topicConversionTableBody').innerHTML = bodyHtml + totalRowHtml;
+
+      const smallSampleNoteHtml = smallSampleTopics.length
+        ? smallSampleTopics.map(t =>
+            `<strong>*Catatan Sample Kecil (Conv. Rate):</strong> Angka <strong>${t.convRatePct}%</strong> pada topik <em>${escapeHtml(t.topic)}</em> berasal dari volume peserta yang kecil (<strong>${t.totalUnits} unit dari ${t.totalPax} peserta</strong>).`
+          ).join(' ')
+        : `<strong>*Catatan Sample Kecil (Conv. Rate):</strong> Topik dengan volume peserta kecil (&lt;${SMALL_SAMPLE_PAX_THRESHOLD} peserta) diberi penanda khusus agar rasio konversi dibaca secara proporsional.`;
+
+      const roundingDiffText = grandUnits > 0 && Math.abs(sumRoundedContrib - 100) > 0.01
+        ? ` (jumlah rincian per baris = <strong>${sumRoundedContrib.toFixed(1)}%</strong> akibat pembulatan satu desimal)`
+        : ` (rincian per baris merupakan hasil pembulatan satu desimal; mis. 99.9% jika dijumlahkan)`;
+
+      document.getElementById('topicConversionFootnotes').innerHTML = `
+        <div><strong>• Definisi Closing Rate vs Unit Terjual:</strong> <strong>Closing Rate</strong> (${grandClosedSessions}/${grandActiveSessions} pada total) dihitung berbasis jumlah sesi berpeserta yang closing (&ge;1 unit), sedangkan <strong>Unit Terjual</strong> (${grandUnits}) menghitung total unit produk terjual karena satu sesi/closing dapat menghasilkan lebih dari satu unit.</div>
+        <div>${smallSampleNoteHtml}</div>
+        <div><strong>• Konsistensi Pembulatan Kontribusi Unit:</strong> Total baris dipertahankan tetap <strong>${grandContribPct}%</strong>${roundingDiffText}.</div>
+      `;
     }
 
     function renderDashboardAll() {
-      const { year, month } = getActiveMonthYear();
-      const targetInfo = getMonthlyStoreTargetInfo(year, month);
+      const targetInfo = getActivePeriodTargetInfo();
       const targetPerStore = targetInfo.targetSessions;
       const prorataPerStore = targetInfo.prorataSessions;
 
       const data = getDashboardScopedReports();
+      if (document.getElementById('view-dashboard')?.classList.contains('active')) {
+        window.filteredReports = data;
+      }
       const fair = computeFairMetrics(data);
       const avgPart = fair.totalSessions ? (fair.totalParticipants / fair.totalSessions).toFixed(1) : '0.0';
+      const dateRangeStr = getEffectiveDateRange(data);
 
-      const activeStores = new Set(data.map(r => r.store).filter(Boolean)).size;
-      const allMasterStores = new Set([
-        ...MASTER_106_STORES,
-        ...masterEmployees.map(e => e.store).filter(Boolean),
-        ...filteredReports.map(r => r.store).filter(Boolean)
-      ]).size || 106;
+      const dTopic = document.getElementById('dashTopicFilter')?.value || 'ALL';
+      const dSession = document.getElementById('dashSessionFilter')?.value || 'ALL';
+      const dProduct = document.getElementById('dashProductFilter')?.value || 'ALL';
+      const hasSubFilter = (dTopic !== 'ALL' || dSession !== 'ALL' || dProduct !== 'ALL');
+
+      const scopedStores = getScopedMasterStores();
+      const allMasterStores = scopedStores.length || 106;
+      const runningStoresCount = new Set(data.map(r => r.store).filter(Boolean)).size;
 
       const totalTargetSessions = allMasterStores * targetPerStore;
       const totalProrataSessions = allMasterStores * prorataPerStore;
       const targetAchPct = totalTargetSessions ? ((fair.totalSessions / totalTargetSessions) * 100).toFixed(1) : '0.0';
       const prorataAchPct = totalProrataSessions ? ((fair.totalSessions / totalProrataSessions) * 100).toFixed(1) : '0.0';
-      const participationPct = Math.round((activeStores / allMasterStores) * 100);
-      const missingStoresCount = Math.max(0, allMasterStores - activeStores);
+      const participationPct = allMasterStores ? Math.round((runningStoresCount / allMasterStores) * 100) : 0;
+      const missingStoresCount = Math.max(0, allMasterStores - runningStoresCount);
 
-      document.getElementById('dashTotalSessionsBadge').textContent = `${fair.totalSessions} Sesi`;
+      document.getElementById('dashTotalSessionsBadge').textContent = `${fair.totalSessions} Sesi • ${dateRangeStr}`;
 
       const productCountTotal = data.filter(r => String(r.interestedProducts || '').trim() !== '').length;
       document.getElementById('dashProductsBadge').textContent = `${productCountTotal} Minat`;
 
+      const subFilterHint = hasSubFilter ? ' • *Filter Topik/Sesi/Produk aktif' : '';
+
       document.getElementById('dashboardKpi').innerHTML = `
         <div class="kpi-card">
           <div class="kpi-label">Total Sesi OPS</div>
-          <div class="kpi-value">${fair.totalSessions}</div>
-          <div class="kpi-sub">${new Set(data.map(r => r.presenterName).filter(Boolean)).size} presenter aktif • ${fair.zeroAudienceCount} sesi 0 pax</div>
+          <div class="kpi-value">${fair.totalSessions.toLocaleString('id-ID')}</div>
+          <div class="kpi-sub">${fair.activeSessionsCount} sesi berpeserta • ${fair.zeroAudienceCount} sesi 0 pax</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Realisasi / Target Bulan</div>
+          <div class="kpi-label">Realisasi / Target Cakupan</div>
           <div class="kpi-value">${targetAchPct}%</div>
-          <div class="kpi-sub">${fair.totalSessions} / ${totalTargetSessions} sesi (${targetPerStore}/store)</div>
+          <div class="kpi-sub">${fair.totalSessions} / ${totalTargetSessions} sesi (${allMasterStores} store × ${targetPerStore} sesi/periode)${subFilterHint}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Realisasi Prorata (s.d. Tgl ${targetInfo.elapsedDayLimit})</div>
+          <div class="kpi-label">Realisasi terhadap Target Prorata Periode</div>
           <div class="kpi-value" style="color:#b45309;">${prorataAchPct}%</div>
-          <div class="kpi-sub">${fair.totalSessions} / ${totalProrataSessions} sesi (${prorataPerStore}/store)</div>
+          <div class="kpi-sub">${fair.totalSessions} / ${totalProrataSessions} sesi (${prorataPerStore}/store • ${targetInfo.periodLabel})</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Total Peserta</div>
-          <div class="kpi-value">${fair.totalParticipants}</div>
+          <div class="kpi-value">${fair.totalParticipants.toLocaleString('id-ID')}</div>
           <div class="kpi-sub">Rata-rata ${avgPart} peserta / sesi</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Unit Terjual</div>
-          <div class="kpi-value">${fair.totalUnits}</div>
-          <div class="kpi-sub">${fair.directUnits} Direct • ${fair.crossSellUnits} Ecosystem</div>
+          <div class="kpi-value">${fair.totalUnits.toLocaleString('id-ID')}</div>
+          <div class="kpi-sub">${fair.directUnits} Direct • ${fair.crossSellUnits} Ecosystem${fair.practiceUnits ? ` • ${fair.practiceUnits} Practice` : ''}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Partisipasi Store</div>
-          <div class="kpi-value">${participationPct}%</div>
-          <div class="kpi-sub">${activeStores} aktif • ${missingStoresCount} belum jalan</div>
+          <div class="kpi-label">Store Berjalan (≥1 Sesi)</div>
+          <div class="kpi-value">${runningStoresCount} / ${allMasterStores}</div>
+          <div class="kpi-sub">${participationPct}% store berjalan • ${missingStoresCount} belum jalan (0 sesi)</div>
         </div>
       `;
 
@@ -3007,19 +3412,19 @@
 
       document.getElementById('dashboardFairTableBody').innerHTML = `
         <tr>
-          <td style="font-weight:800;color:#0f172a;">1. Session Closing Rate <span class="pill-status pill-ok" style="margin-left:6px;">Utama</span></td>
+          <td style="font-weight:800;color:#0f172a;">1. Session Closing Rate <span class="pill-status pill-ok" style="margin-left:6px;">Utama</span> <span style="display:block;font-size:0.7rem;font-weight:600;color:#64748b;">% sesi berpeserta yang menghasilkan ≥1 unit closing</span></td>
           <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#dc2626;">${fair.sessionClosingPct}% <span style="font-size:0.74rem;font-weight:600;color:#475569;">(${fair.closedSessionsCount}/${fair.activeSessionsCount} sesi)</span></td>
         </tr>
         <tr>
-          <td style="font-weight:800;color:#0f172a;">2. Audience Capture Rate</td>
+          <td style="font-weight:800;color:#0f172a;">2. Audience Capture Rate <span style="display:block;font-size:0.7rem;font-weight:600;color:#64748b;">% total sesi yang memiliki minimal 1 peserta</span></td>
           <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#b45309;">${fair.audienceCapturePct}% <span style="font-size:0.74rem;font-weight:600;color:#475569;">(${fair.activeSessionsCount}/${fair.totalSessions} sesi)</span></td>
         </tr>
         <tr>
-          <td style="font-weight:800;color:#0f172a;">3. Participant Conversion Rate</td>
+          <td style="font-weight:800;color:#0f172a;">3. Participant Conversion Rate <span style="display:block;font-size:0.7rem;font-weight:600;color:#64748b;">Rasio total unit terjual dibagi total peserta (1 pax bisa >1 unit)</span></td>
           <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#991b1b;">${fair.participantConvPct}% <span style="font-size:0.74rem;font-weight:600;color:#475569;">(${fair.totalUnits}/${fair.totalParticipants} pax)</span></td>
         </tr>
         <tr>
-          <td style="font-weight:800;color:#0f172a;">4. Units per Active Session</td>
+          <td style="font-weight:800;color:#0f172a;">4. Units per Active Session <span style="display:block;font-size:0.7rem;font-weight:600;color:#64748b;">Rata-rata unit terjual per sesi berpeserta</span></td>
           <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#0284c7;">${fair.unitsPerActiveSession} unit/sesi</td>
         </tr>
       `;
@@ -3216,21 +3621,37 @@
       });
     }
 
-    function copyDashboardSummaryWA() {
+    async function copyDashboardSummaryWA() {
       const data = getDashboardScopedReports();
       const { year, month } = getActiveMonthYear();
       const targetInfo = getMonthlyStoreTargetInfo(year, month);
       const fair = computeFairMetrics(data);
+      const scopedStores = getScopedMasterStores();
+      const runningStoresCount = new Set(data.map(r => r.store).filter(Boolean)).size;
+      const dateRangeStr = getEffectiveDateRange(data);
+      const filterText = getActiveFilterSummaryText(true);
+
       const text =
-        `*Rekap OPS (Open Studio) — ${MONTHS_ID[month - 1]} ${year}*\n` +
-        `• Target Bulan: ${targetInfo.targetSessions} sesi/store\n` +
-        `• Total Sesi Berjalan: ${fair.totalSessions} (${fair.activeSessionsCount} berpeserta • Audience Capture ${fair.audienceCapturePct}%)\n` +
-        `• Total Peserta: ${fair.totalParticipants} pax\n` +
-        `• Unit Terjual: ${fair.totalUnits} unit (${fair.directUnits} Direct • ${fair.crossSellUnits} Ecosystem)\n` +
-        `• Session Closing Rate: ${fair.sessionClosingPct}% (${fair.closedSessionsCount}/${fair.activeSessionsCount} sesi aktif)\n` +
-        `• Participant Conversion: ${fair.participantConvPct}% | Units/Active Session: ${fair.unitsPerActiveSession}`;
-      navigator.clipboard?.writeText(text);
-      showToast('Ringkasan laporan WA OPS disalin!');
+        `*Rekap OPS (Open Studio) — ${MONTHS_ID[month - 1]} ${year}*
+` +
+        `_Filter: ${filterText}_
+` +
+        `_Rentang Data Efektif: ${dateRangeStr}_
+
+` +
+        `• *Store Berjalan:* ${runningStoresCount} / ${scopedStores.length} store (Target ${targetInfo.targetSessions} sesi/store | Prorata s.d. tgl ${targetInfo.elapsedDayLimit}: ${targetInfo.prorataSessions} sesi/store)
+` +
+        `• *Total Sesi OPS:* ${fair.totalSessions} sesi (${fair.activeSessionsCount} sesi berpeserta • Audience Capture ${fair.audienceCapturePct}%)
+` +
+        `• *Total Peserta:* ${fair.totalParticipants} pax (Avg ${(fair.totalSessions ? (fair.totalParticipants / fair.totalSessions).toFixed(1) : '0.0')} pax/sesi)
+` +
+        `• *Unit Terjual:* ${fair.totalUnits} unit (${fair.directUnits} Direct • ${fair.crossSellUnits} Ecosystem${fair.practiceUnits ? ` • ${fair.practiceUnits} Just Practice` : ''})
+` +
+        `• *Session Closing Rate:* ${fair.sessionClosingPct}% (${fair.closedSessionsCount}/${fair.activeSessionsCount} sesi berpeserta)
+` +
+        `• *Participant Conversion:* ${fair.participantConvPct}% | *Units/Sesi Berpeserta:* ${fair.unitsPerActiveSession}`;
+      const copied = await copyTextWithFallback(text);
+      showToast(copied ? 'Ringkasan laporan WA OPS disalin!' : 'Clipboard tidak tersedia. Silakan salin teks secara manual.');
     }
 
     function switchMatrixSubtab(subKey) {
@@ -3243,8 +3664,8 @@
     }
 
     function renderMatrixAndLog() {
-      const { year, month } = getActiveMonthYear();
-      const targetPerStore = getMonthlyStoreTargetInfo(year, month).targetSessions;
+      const periodTargetInfo = getActivePeriodTargetInfo();
+      const targetPerStore = periodTargetInfo.targetSessions;
       const q = (document.getElementById('logSearchInput').value || '').trim().toLowerCase();
       const onlyZeroSession = document.getElementById('onlyZeroSessionCheck').checked;
 
@@ -3267,7 +3688,7 @@
         .map(store => {
           const logs = filteredReports.filter(r => r.store === store);
           const done = logs.length;
-          const pct = Math.min(100, Math.round((done / targetPerStore) * 100));
+          const pct = targetPerStore ? Number(((done / targetPerStore) * 100).toFixed(1)) : 0;
           const fair = computeFairMetrics(logs);
           const photos = logs.filter(r => r.photoUrl && r.photoUrl.trim()).length;
           return {
@@ -3290,9 +3711,10 @@
       document.getElementById('matrixStoreTargetBody').innerHTML = storeMatrix.length
         ? storeMatrix.map(m => {
             const lack = Math.max(0, m.target - m.done);
+            const status = getStoreAchievementStatus(m.done, m.target);
             let badge = `<span class="pill-status pill-miss">Belum Jalan (0 Sesi)</span>`;
-            if (m.pct >= 50) badge = `<span class="pill-status pill-ok">Optimal (${m.pct}%)</span>`;
-            else if (m.done > 0) badge = `<span class="pill-status pill-warn">Berjalan (${m.pct}%)</span>`;
+            if (status === 'Target Tercapai') badge = `<span class="pill-status pill-ok">Target Tercapai (${m.pct.toFixed(1)}%)</span>`;
+            else if (m.done > 0) badge = `<span class="pill-status pill-warn">Berjalan (${m.pct.toFixed(1)}%)</span>`;
 
             return `
               <tr>
@@ -3300,7 +3722,7 @@
                 <td>
                   <div style="font-weight:700;">${m.done} / ${m.target} sesi <span style="color:#b45309;">(${m.pct}%)</span></div>
                   <div style="font-size:0.69rem;color:#64748b;">Sisa ${lack} sesi</div>
-                  <div class="progress-mini-wrap"><div class="progress-mini-bar" style="width:${m.pct}%"></div></div>
+                  <div class="progress-mini-wrap"><div class="progress-mini-bar" style="width:${Math.min(100, m.pct)}%"></div></div>
                 </td>
                 <td style="font-weight:800;color:#b45309;">${m.pax}</td>
                 <td>${m.units}</td>
@@ -3458,7 +3880,7 @@
         ['DASHBOARD OPS — RINGKASAN EKSEKUTIF (OPEN STUDIO)'],
         ['Filter Aktif', filterSummary],
         ['Periode Kalender', `${MONTHS_ID[month - 1]} ${year} (${key})`, 'Waktu Export', new Date().toLocaleString('id-ID')],
-        ['Target Bulanan / Store', `${targetInfo.targetSessions} Sesi (${targetInfo.weekdaysCount} WD×3 + ${targetInfo.weekendsCount} WE×2)`, `Target Prorata s.d. Tgl ${targetInfo.elapsedDayLimit}`, `${targetInfo.prorataSessions} Sesi / Store`],
+        ['Target Periode / Store', `${targetInfo.targetSessions} Sesi (${targetInfo.monthsCount} bulan; ${targetInfo.weekdaysCount} WD×3 + ${targetInfo.weekendsCount} WE×2)`, 'Target Prorata Periode', `${targetInfo.prorataSessions} Sesi / Store`],
         [],
         ['KPI UTAMA & METRIK KONVERSI OBJEKTIF', 'NILAI', 'KETERANGAN'],
         ['Total Sesi OPS Berjalan', fair.totalSessions, `${new Set(data.map(r => r.presenterName).filter(Boolean)).size} presenter aktif (${fair.zeroAudienceCount} sesi 0 pax)`],
@@ -3568,7 +3990,7 @@
       }
 
       const { year, month, key } = getActiveMonthYear();
-      const targetInfo = getMonthlyStoreTargetInfo(year, month);
+      const targetInfo = getActivePeriodTargetInfo();
       const scopedStores = getScopedMasterStores();
       const q = (document.getElementById('logSearchInput').value || '').trim().toLowerCase();
       const onlyZeroSession = document.getElementById('onlyZeroSessionCheck').checked;
@@ -3601,7 +4023,7 @@
           units: fStoreMetrics.totalUnits,
           sessionClosingPct: Number(fStoreMetrics.sessionClosingPct),
           photos,
-          status: fStoreMetrics.totalSessions === 0 ? 'Belum Jalan' : (achPct >= 50 ? 'Optimal' : 'Berjalan')
+          status: getStoreAchievementStatus(fStoreMetrics.totalSessions, targetInfo.targetSessions)
         };
       });
 
@@ -3612,7 +4034,7 @@
       const storeAoA = [
         ['MATRIKS PENCAPAIAN & KELENGKAPAN STORE OPS'],
         ['Filter Aktif', filterSummary],
-        ['Periode', `${MONTHS_ID[month - 1]} ${year} (${key})`, 'Jumlah Store Ditampilkan', `${storeMatrix.length} Store`],
+        ['Periode', targetInfo.periodLabel, 'Jumlah Store Ditampilkan', `${storeMatrix.length} Store`],
         [],
         [
           'No', 'Store', 'Area Manager (AM)', 'Trainer HO', 'Target Bulan', 'Target Prorata',
@@ -3774,7 +4196,21 @@
     });
 
     function renderGallery() {
-      const withPhotos = filteredReports.filter(r => r.photoUrl && r.photoUrl.trim() !== '');
+      const sortOrder = document.getElementById('gallerySortOrder')?.value || 'newest';
+      const withPhotos = filteredReports
+        .filter(r => r.photoUrl && String(r.photoUrl).trim() !== '')
+        .slice()
+        .sort((a, b) => {
+          // sessionDate tersimpan dalam format ISO YYYY-MM-DD sehingga aman dibandingkan secara leksikografis.
+          const dateA = String(a.sessionDate || '').trim();
+          const dateB = String(b.sessionDate || '').trim();
+          const dateCompare = dateB.localeCompare(dateA);
+          if (dateCompare !== 0) return sortOrder === 'oldest' ? -dateCompare : dateCompare;
+          // Jika tanggal sama, urutkan berdasarkan waktu submit terbaru bila tersedia.
+          const stampA = new Date(a.timestamp || a.createdAt || a.submittedAt || 0).getTime() || 0;
+          const stampB = new Date(b.timestamp || b.createdAt || b.submittedAt || 0).getTime() || 0;
+          return sortOrder === 'oldest' ? stampA - stampB : stampB - stampA;
+        });
       document.getElementById('galleryCountBadge').textContent = `${withPhotos.length} Foto`;
       const grid = document.getElementById('galleryGrid');
 
@@ -3860,7 +4296,1513 @@
       });
     }
 
+
+    function syncWindowOpsState() {
+      const fMonthSel = document.getElementById('filterMonth');
+      const fMonthVal = fMonthSel ? fMonthSel.value : 'ALL';
+      const fMonthText = (fMonthSel && fMonthSel.selectedIndex >= 0)
+        ? fMonthSel.options[fMonthSel.selectedIndex].text
+        : 'Semua Bulan';
+
+      window.selectedPeriod = fMonthVal;
+      window.activePeriodLabel = fMonthText;
+      window.opsReports = allReports;
+
+      const isDashboardActive = document.getElementById('view-dashboard')?.classList.contains('active');
+      window.filteredReports = isDashboardActive ? getDashboardScopedReports() : filteredReports;
+    }
+
+    window.getActiveFilterSummary = function(includeDashboardFilters = true) {
+      return getActiveFilterSummaryText(includeDashboardFilters);
+    };
+
+    async function exportDashboardPPTX() {
+      if (typeof PptxGenJS === 'undefined') {
+        showToast('Library PptxGenJS sedang dimuat, silakan coba beberapa detik lagi.');
+        return;
+      }
+
+      syncWindowOpsState();
+
+      const headerBtn = document.getElementById('btnExportPptHeader');
+      if (headerBtn) headerBtn.disabled = true;
+      showToast('Menyusun 8 slide presentasi OPS (.pptx)...');
+
+      try {
+        const { year, month, key } = getActiveMonthYear();
+        const targetInfo = getActivePeriodTargetInfo();
+        const fMonthVal = document.getElementById('filterMonth').value;
+        const periodLabel = targetInfo.periodLabel;
+        const nowForPeriod = new Date();
+        const currentMonthKey = `${nowForPeriod.getFullYear()}-${String(nowForPeriod.getMonth() + 1).padStart(2, '0')}`;
+        // Status Target Tercapai baru ditampilkan bila semua bulan dalam periode sudah selesai.
+        const isPeriodComplete = (targetInfo.monthKeys || []).length > 0 &&
+          (targetInfo.monthKeys || []).every(monthKey => monthKey < currentMonthKey);
+
+        // Gunakan data dashboard jika filter topik/sesi/produk aktif, atau filteredReports global
+        const dTopic = document.getElementById('dashTopicFilter')?.value || 'ALL';
+        const dSession = document.getElementById('dashSessionFilter')?.value || 'ALL';
+        const dProduct = document.getElementById('dashProductFilter')?.value || 'ALL';
+        const hasDashSubFilter = (dTopic !== 'ALL' || dSession !== 'ALL' || dProduct !== 'ALL');
+        const data = hasDashSubFilter ? getDashboardScopedReports() : filteredReports;
+        window.filteredReports = data;
+
+        const scopedStores = getScopedMasterStores();
+        const totalMasterStores = scopedStores.length || window.allOpsStores.length || 106;
+        const fair = computeFairMetrics(data);
+        const filterSummary = getActiveFilterSummaryText(hasDashSubFilter);
+
+        const totalTargetNetwork = totalMasterStores * targetInfo.targetSessions;
+        const totalProrataNetwork = totalMasterStores * targetInfo.prorataSessions;
+        const targetAchPct = totalTargetNetwork ? ((fair.totalSessions / totalTargetNetwork) * 100).toFixed(1) : '0.0';
+        const prorataAchPct = totalProrataNetwork ? ((fair.totalSessions / totalProrataNetwork) * 100).toFixed(1) : '0.0';
+        const avgPart = fair.totalSessions ? (fair.totalParticipants / fair.totalSessions).toFixed(1) : '0.0';
+
+        // Analisa per Store dari seluruh scopedStores (106 master store sesuai filter)
+        const storeStats = scopedStores.map(store => {
+          const org = resolveOrgMapping(store, masterEmployees.find(e => e.store === store));
+          const logs = data.filter(r => r.store === store);
+          const sf = computeFairMetrics(logs);
+          const pct = targetInfo.targetSessions ? (sf.totalSessions / targetInfo.targetSessions) * 100 : 0;
+          const prorataPct = targetInfo.prorataSessions ? (sf.totalSessions / targetInfo.prorataSessions) * 100 : 0;
+          let status = 'Belum Jalan';
+          status = getStoreAchievementStatus(sf.totalSessions, targetInfo.targetSessions);
+
+          return {
+            store,
+            am: org.am || '-',
+            trainer: org.trainer || '-',
+            sessions: sf.totalSessions,
+            activeSessions: sf.activeSessionsCount,
+            closedSessions: sf.closedSessionsCount,
+            pax: sf.totalParticipants,
+            units: sf.totalUnits,
+            closingPct: sf.sessionClosingPct,
+            target: targetInfo.targetSessions,
+            prorata: targetInfo.prorataSessions,
+            pct,
+            prorataPct,
+            status
+          };
+        });
+
+        const optimalStores = storeStats.filter(s => s.status === 'Target Tercapai');
+        const runningStores = storeStats.filter(s => s.status === 'Berjalan');
+        const zeroStores = storeStats.filter(s => s.status === 'Belum Jalan');
+        const activeStoresCount = optimalStores.length + runningStores.length;
+        const participationPct = totalMasterStores ? Math.round((activeStoresCount / totalMasterStores) * 100) : 0;
+
+        // Analisa per Trainer HO
+        const trainerNames = [
+          'Novi Riyanto & Frandy Putra',
+          'Dharma Wangga & Nentri Firmadoni',
+          'Putra Riza Zaliana'
+        ];
+        const trainerSet = new Set([...trainerNames, ...storeStats.map(s => s.trainer).filter(Boolean)]);
+        const trainerStats = Array.from(trainerSet).map(tr => {
+          const trStores = storeStats.filter(s => s.trainer === tr);
+          const trLogs = data.filter(r => r.trainer === tr);
+          const tf = computeFairMetrics(trLogs);
+          const activeCnt = trStores.filter(s => s.sessions > 0).length;
+          return {
+            trainer: tr,
+            totalStores: trStores.length,
+            activeStores: activeCnt,
+            sessions: tf.totalSessions,
+            pax: tf.totalParticipants,
+            units: tf.totalUnits,
+            unitsPerSession: tf.totalSessions ? (tf.totalUnits / tf.totalSessions).toFixed(2) : '0.00',
+            closingPct: tf.sessionClosingPct
+          };
+        }).sort((a, b) => b.sessions - a.sessions);
+
+        // Analisa per Area Manager (AM)
+        const amSet = new Set(storeStats.map(s => s.am).filter(Boolean));
+        const amStats = Array.from(amSet).map(am => {
+          const amStores = storeStats.filter(s => s.am === am);
+          const amLogs = data.filter(r => r.am === am);
+          const af = computeFairMetrics(amLogs);
+          const activeCnt = amStores.filter(s => s.sessions > 0).length;
+          const unitSharePct = fair.totalUnits ? ((af.totalUnits / fair.totalUnits) * 100).toFixed(1) : '0.0';
+          return {
+            am,
+            totalStores: amStores.length,
+            activeStores: activeCnt,
+            sessions: af.totalSessions,
+            pax: af.totalParticipants,
+            units: af.totalUnits,
+            unitSharePct
+          };
+        }).sort((a, b) => b.units - a.units || b.sessions - a.sessions);
+
+        // Analisa per Topik OPS
+        const topicOrder = Array.from(new Set([...TNC_TOPICS, ...data.map(r => r.topic).filter(Boolean)]));
+        const topicStats = topicOrder.map(tp => {
+          const logs = data.filter(r => r.topic === tp);
+          const tf = computeFairMetrics(logs);
+          const avg = tf.totalSessions ? (tf.totalParticipants / tf.totalSessions).toFixed(1) : '0.0';
+          return {
+            topic: tp,
+            sessions: tf.totalSessions,
+            activeSessions: tf.activeSessionsCount,
+            pax: tf.totalParticipants,
+            avgPax: avg,
+            closingPct: tf.sessionClosingPct,
+            units: tf.totalUnits
+          };
+        });
+
+        // Analisa per Produk
+        const productOrder = ['iPhone', 'iPad', 'Mac', 'Apple Watch', 'AirPods', 'Accessories', 'Just Practice'];
+        const productStats = productOrder.map(prod => {
+          const matchedLogs = data.filter(r => String(r.interestedProducts || '').toLowerCase().includes(prod.toLowerCase()));
+          const sessions = matchedLogs.length;
+          const pax = matchedLogs.reduce((s, r) => s + (Number(r.totalParticipants) || 0), 0);
+          const units = matchedLogs.reduce((s, r) => s + (Number(r.unitsSold) || 0), 0);
+          return { product: prod, sessions, pax, units };
+        });
+        const uncategorizedLogs = data.filter(r => {
+          const raw = String(r.interestedProducts || '').trim().toLowerCase();
+          return !raw || !productOrder.some(p => raw.includes(p.toLowerCase()));
+        });
+        if (uncategorizedLogs.length > 0) {
+          productStats.push({
+            product: 'Lainnya / Belum Tercatat',
+            sessions: uncategorizedLogs.length,
+            pax: uncategorizedLogs.reduce((s, r) => s + (Number(r.totalParticipants) || 0), 0),
+            units: uncategorizedLogs.reduce((s, r) => s + (Number(r.unitsSold) || 0), 0)
+          });
+        }
+
+        // Hall of Fame: Top 5 Store & Top 5 Presenter
+        const top5Stores = [...storeStats]
+          .filter(s => s.sessions > 0)
+          .sort((a, b) => b.units - a.units || b.pax - a.pax || b.sessions - a.sessions)
+          .slice(0, 5);
+
+        const presMap = new Map();
+        data.forEach(r => {
+          const name = r.presenterName || 'Tanpa Nama';
+          if (!presMap.has(name)) {
+            presMap.set(name, { name, store: r.store || '-', logs: [] });
+          }
+          presMap.get(name).logs.push(r);
+        });
+        const top5Presenters = Array.from(presMap.values()).map(p => {
+          const pf = computeFairMetrics(p.logs);
+          return {
+            name: p.name,
+            store: p.store,
+            sessions: pf.totalSessions,
+            pax: pf.totalParticipants,
+            units: pf.totalUnits,
+            closingPct: pf.sessionClosingPct
+          };
+        }).sort((a, b) => b.units - a.units || b.pax - a.pax || b.sessions - a.sessions).slice(0, 5);
+
+        // Focus Area & Follow-Up (Prioritas: Belum Jalan 0 sesi dulu, lalu belum mencapai 100% target)
+        const focusStores = [...storeStats]
+          .filter(s => s.status === 'Belum Jalan' || s.status === 'Berjalan')
+          .sort((a, b) => a.sessions - b.sessions || a.store.localeCompare(b.store));
+
+        // Inisialisasi PptxGenJS Widescreen 16:9 (13.333 x 7.5 in)
+        const pptx = new PptxGenJS();
+        pptx.layout = 'LAYOUT_WIDE';
+        pptx.author = 'Novi Riyanto';
+        pptx.company = 'MAPTECH — Experience & Training (Digimap)';
+        pptx.subject = `OPS Executive Report — ${periodLabel}`;
+        pptx.title = `OPS Hub Report — ${periodLabel}`;
+
+        const C = {
+          bg: 'FFF9F5',
+          white: 'FFFFFF',
+          navy: '0F172A',
+          slate: '334155',
+          muted: '64748B',
+          crimson: 'DC2626',
+          crimsonDark: '991B1B',
+          crimsonSoft: 'FEF2F2',
+          gold: 'D97706',
+          goldBright: 'F59E0B',
+          goldSoft: 'FFFBEB',
+          sky: '0284C7',
+          skySoft: 'F0F9FF',
+          emerald: '059669',
+          emeraldSoft: 'ECFDF5',
+          border: 'FCD34D',
+          rowAlt: 'FFFDF9'
+        };
+
+        const FONT = 'Calibri';
+
+        function addSlideChrome(slide, slideNum, badgeText, titleText, subtitleText) {
+          slide.background = { color: C.bg };
+
+          // Top Iron-Man Gradient Accent Bar (Crimson -> Gold -> Sky Blue)
+          slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 5.5, h: 0.09, fill: { color: C.crimson }, line: { type: 'none' } });
+          slide.addShape(pptx.ShapeType.rect, { x: 5.5, y: 0, w: 4.3, h: 0.09, fill: { color: C.goldBright }, line: { type: 'none' } });
+          slide.addShape(pptx.ShapeType.rect, { x: 9.8, y: 0, w: 3.533, h: 0.09, fill: { color: C.sky }, line: { type: 'none' } });
+
+          // Badge Pill
+          slide.addShape(pptx.ShapeType.roundRect, {
+            x: 0.55, y: 0.25, w: 2.8, h: 0.28, rectRadius: 0.14,
+            fill: { color: C.crimsonSoft }, line: { color: C.goldBright, pt: 1 }
+          });
+          slide.addText(badgeText.toUpperCase(), {
+            x: 0.55, y: 0.25, w: 2.8, h: 0.28,
+            fontFace: FONT, fontSize: 9, bold: true, color: C.crimsonDark, align: 'center', valign: 'middle'
+          });
+
+          // Period Pill Right
+          slide.addShape(pptx.ShapeType.roundRect, {
+            x: 9.85, y: 0.25, w: 2.93, h: 0.28, rectRadius: 0.14,
+            fill: { color: C.goldSoft }, line: { color: C.goldBright, pt: 1 }
+          });
+          slide.addText(`Periode: ${periodLabel}`, {
+            x: 9.85, y: 0.25, w: 2.93, h: 0.28,
+            fontFace: FONT, fontSize: 9, bold: true, color: C.navy, align: 'center', valign: 'middle'
+          });
+
+          // Title & Subtitle
+          slide.addText(titleText, {
+            x: 0.55, y: 0.58, w: 12.2, h: 0.42,
+            fontFace: FONT, fontSize: 21, bold: true, color: C.navy
+          });
+          slide.addText(subtitleText, {
+            x: 0.55, y: 1.00, w: 12.2, h: 0.26,
+            fontFace: FONT, fontSize: 10.5, color: C.slate
+          });
+
+          // Footer
+          slide.addShape(pptx.ShapeType.line, {
+            x: 0.55, y: 7.05, w: 12.23, h: 0,
+            line: { color: 'E2E8F0', pt: 0.75 }
+          });
+          slide.addText('OPS Hub • Open Studio Experience & Training | Concept & Curation by Novi Riyanto', {
+            x: 0.55, y: 7.10, w: 10.5, h: 0.25,
+            fontFace: FONT, fontSize: 8.5, color: C.muted
+          });
+          slide.addText(`Slide ${slideNum} / 8`, {
+            x: 11.2, y: 7.10, w: 1.58, h: 0.25,
+            fontFace: FONT, fontSize: 8.5, bold: true, color: C.crimsonDark, align: 'right'
+          });
+        }
+
+        function addKpiBox(slide, x, y, w, h, label, value, sub, accentColor, bgTint) {
+          slide.addShape(pptx.ShapeType.roundRect, {
+            x, y, w, h, rectRadius: 0.10,
+            fill: { color: bgTint || C.white },
+            line: { color: accentColor, pt: 1.2 }
+          });
+          slide.addShape(pptx.ShapeType.rect, {
+            x: x + 0.14, y: y + 0.12, w: 0.42, h: 0.06,
+            fill: { color: accentColor }, line: { type: 'none' }
+          });
+          slide.addText(label, {
+            x: x + 0.14, y: y + 0.22, w: w - 0.28, h: 0.24,
+            fontFace: FONT, fontSize: 10, bold: true, color: C.slate
+          });
+          slide.addText(String(value), {
+            x: x + 0.14, y: y + 0.48, w: w - 0.28, h: 0.46,
+            fontFace: FONT, fontSize: 24, bold: true, color: C.navy
+          });
+          slide.addText(sub, {
+            x: x + 0.14, y: y + 0.98, w: w - 0.28, h: 0.34,
+            fontFace: FONT, fontSize: 9.2, bold: true, color: accentColor
+          });
+        }
+
+        const tblHeaderStyle = {
+          fill: { color: C.crimsonDark },
+          color: C.white,
+          bold: true,
+          fontFace: FONT,
+          fontSize: 9.5,
+          valign: 'middle'
+        };
+
+        // =====================================================================
+        // SLIDE 1: EXECUTIVE SUMMARY
+        // =====================================================================
+        {
+          const s1 = pptx.addSlide();
+          addSlideChrome(
+            s1, 1,
+            'Slide 01 • Executive Summary',
+            'OPS Hub — Ringkasan Eksekutif Open Studio',
+            `Filter Aktif: ${filterSummary}`
+          );
+
+          // 4 Kartu KPI Utama
+          const kpiW = 2.92;
+          const kpiGap = 0.18;
+          addKpiBox(
+            s1, 0.55, 1.42, kpiW, 1.42,
+            'TOTAL SESI OPS BERJALAN',
+            fair.totalSessions,
+            `Target Bulan: ${targetAchPct}% (${fair.totalSessions}/${totalTargetNetwork}) • Prorata: ${prorataAchPct}%`,
+            C.crimson, C.white
+          );
+          addKpiBox(
+            s1, 0.55 + (kpiW + kpiGap), 1.42, kpiW, 1.42,
+            'TOTAL PESERTA (PAX)',
+            fair.totalParticipants,
+            `Rata-rata ${avgPart} pax/sesi • Capture ${fair.audienceCapturePct}%`,
+            C.gold, C.white
+          );
+          addKpiBox(
+            s1, 0.55 + (kpiW + kpiGap) * 2, 1.42, kpiW, 1.42,
+            'UNIT TERJUAL',
+            fair.totalUnits,
+            `Closing ${fair.sessionClosingPct}% (sesi) • Conv. ${fair.participantConvPct}% (unit/pax)`,
+            C.sky, C.white
+          );
+          addKpiBox(
+            s1, 0.55 + (kpiW + kpiGap) * 3, 1.42, kpiW, 1.42,
+            'PARTISIPASI STORE',
+            `${activeStoresCount} / ${totalMasterStores}`,
+            `${participationPct}% Store Aktif • ${zeroStores.length} Belum Jalan`,
+            C.emerald, C.white
+          );
+
+          // 3 Panel Ringkasan Bawah: Status Store, Skema Penjualan, Distribusi Hari
+          const boxY = 3.05;
+          const boxH = 3.75;
+          const boxW = 3.94;
+          const boxGap = 0.20;
+
+          // Panel A: Status Store
+          s1.addShape(pptx.ShapeType.roundRect, {
+            x: 0.55, y: boxY, w: boxW, h: boxH, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
+          });
+          s1.addText(isPeriodComplete ? '1. RINGKASAN STATUS STORE' : '1. RINGKASAN AKTIVITAS STORE', {
+            x: 0.75, y: boxY + 0.16, w: boxW - 0.4, h: 0.30,
+            fontFace: FONT, fontSize: 11.5, bold: true, color: C.crimsonDark
+          });
+          const storeSummaryRows = [
+            [
+              { text: isPeriodComplete ? 'Kategori Status' : 'Kategori Aktivitas', options: tblHeaderStyle },
+              { text: 'Store', options: { ...tblHeaderStyle, align: 'right' } },
+              { text: 'Porsi', options: { ...tblHeaderStyle, align: 'right' } }
+            ]
+          ];
+          if (isPeriodComplete) {
+            storeSummaryRows.push([
+              { text: 'Target Tercapai (≥100% Target)', options: { fontFace: FONT, fontSize: 9.5, bold: true, color: C.emerald } },
+              { text: String(optimalStores.length), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right' } },
+              { text: `${totalMasterStores ? Math.round((optimalStores.length / totalMasterStores) * 100) : 0}%`, options: { fontFace: FONT, fontSize: 9.5, align: 'right' } }
+            ]);
+            storeSummaryRows.push([
+              { text: 'Berjalan (<100% Target)', options: { fontFace: FONT, fontSize: 9.5, bold: true, color: C.gold } },
+              { text: String(runningStores.length), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right' } },
+              { text: `${totalMasterStores ? Math.round((runningStores.length / totalMasterStores) * 100) : 0}%`, options: { fontFace: FONT, fontSize: 9.5, align: 'right' } }
+            ]);
+          } else {
+            storeSummaryRows.push([
+              { text: 'Sudah Ada Sesi', options: { fontFace: FONT, fontSize: 9.5, bold: true, color: C.emerald } },
+              { text: String(activeStoresCount), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right' } },
+              { text: `${totalMasterStores ? Math.round((activeStoresCount / totalMasterStores) * 100) : 0}%`, options: { fontFace: FONT, fontSize: 9.5, align: 'right' } }
+            ]);
+          }
+          storeSummaryRows.push([
+            { text: isPeriodComplete ? 'Belum Jalan (0 Sesi)' : 'Belum Ada Sesi', options: { fontFace: FONT, fontSize: 9.5, bold: true, color: C.crimson } },
+            { text: String(zeroStores.length), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right' } },
+            { text: `${totalMasterStores ? Math.round((zeroStores.length / totalMasterStores) * 100) : 0}%`, options: { fontFace: FONT, fontSize: 9.5, align: 'right' } }
+          ]);
+          storeSummaryRows.push([
+            { text: 'Total Master Store', options: { fontFace: FONT, fontSize: 9.5, bold: true, fill: { color: C.goldSoft } } },
+            { text: String(totalMasterStores), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: '100%', options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } }
+          ]);
+          s1.addTable(storeSummaryRows, {
+            x: 0.72, y: boxY + 0.56, w: boxW - 0.34,
+            rowH: isPeriodComplete ? 0.44 : 0.52,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+          s1.addText(
+            `Target Bulanan: ${targetInfo.targetSessions} sesi/store\nTarget Berjalan: ${targetInfo.prorataSessions} sesi/store`,
+            {
+              x: 0.75, y: boxY + 2.92, w: boxW - 0.4, h: 0.62,
+              fontFace: FONT, fontSize: 8.8, color: C.muted
+            }
+          );
+
+          // Panel B: Skema Penjualan (Direct vs Ecosystem)
+          const xB = 0.55 + boxW + boxGap;
+          const directShare = fair.totalUnits ? Math.round((fair.directUnits / fair.totalUnits) * 100) : 0;
+          const crossShare = fair.totalUnits ? Math.round((fair.crossSellUnits / fair.totalUnits) * 100) : 0;
+          s1.addShape(pptx.ShapeType.roundRect, {
+            x: xB, y: boxY, w: boxW, h: boxH, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
+          });
+          s1.addText('2. SKEMA PENJUALAN & KONVERSI', {
+            x: xB + 0.20, y: boxY + 0.16, w: boxW - 0.4, h: 0.30,
+            fontFace: FONT, fontSize: 11.5, bold: true, color: C.crimsonDark
+          });
+          s1.addTable([
+            [
+              { text: 'Skema Penjualan', options: tblHeaderStyle },
+              { text: 'Unit', options: { ...tblHeaderStyle, align: 'right' } },
+              { text: 'Share', options: { ...tblHeaderStyle, align: 'right' } }
+            ],
+            [
+              { text: 'Direct (Sesuai Topik)', options: { fontFace: FONT, fontSize: 9.5, bold: true, color: C.crimsonDark } },
+              { text: String(fair.directUnits), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right' } },
+              { text: `${directShare}%`, options: { fontFace: FONT, fontSize: 9.5, align: 'right' } }
+            ],
+            [
+              { text: 'Ecosystem / Cross-Sell', options: { fontFace: FONT, fontSize: 9.5, bold: true, color: C.sky } },
+              { text: String(fair.crossSellUnits), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right' } },
+              { text: `${crossShare}%`, options: { fontFace: FONT, fontSize: 9.5, align: 'right' } }
+            ],
+            [
+              { text: 'Units / Active Session', options: { fontFace: FONT, fontSize: 9.5, color: C.slate } },
+              { text: fair.unitsPerActiveSession, options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right' } },
+              { text: 'unit/sesi', options: { fontFace: FONT, fontSize: 8.8, align: 'right', color: C.muted } }
+            ],
+            [
+              { text: 'Total Unit Terjual', options: { fontFace: FONT, fontSize: 9.5, bold: true, fill: { color: C.goldSoft } } },
+              { text: String(fair.totalUnits), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+              { text: fair.totalUnits ? '100%' : '0%', options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } }
+            ]
+          ], {
+            x: xB + 0.17, y: boxY + 0.56, w: boxW - 0.34, rowH: 0.44,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+          s1.addText(`Sesi Berpeserta: ${fair.activeSessionsCount} sesi | Sesi Closing (≥1 unit): ${fair.closedSessionsCount} sesi`, {
+            x: xB + 0.20, y: boxY + 3.05, w: boxW - 0.4, h: 0.5,
+            fontFace: FONT, fontSize: 8.8, color: C.muted
+          });
+
+          // Panel C: Distribusi Hari (Weekdays vs Weekend)
+          const xC = 0.55 + (boxW + boxGap) * 2;
+          const wdSessionShare = fair.totalSessions ? Math.round((fair.wdSessions / fair.totalSessions) * 100) : 0;
+          const weSessionShare = fair.totalSessions ? Math.round((fair.weSessions / fair.totalSessions) * 100) : 0;
+          s1.addShape(pptx.ShapeType.roundRect, {
+            x: xC, y: boxY, w: boxW, h: boxH, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
+          });
+          s1.addText('3. DISTRIBUSI HARI OPERASIONAL', {
+            x: xC + 0.20, y: boxY + 0.16, w: boxW - 0.4, h: 0.30,
+            fontFace: FONT, fontSize: 11.5, bold: true, color: C.crimsonDark
+          });
+          s1.addTable([
+            [
+              { text: 'Tipe Hari', options: tblHeaderStyle },
+              { text: 'Sesi', options: { ...tblHeaderStyle, align: 'right' } },
+              { text: 'Pax', options: { ...tblHeaderStyle, align: 'right' } },
+              { text: 'Unit', options: { ...tblHeaderStyle, align: 'right' } }
+            ],
+            [
+              { text: `Weekdays (${wdSessionShare}%)`, options: { fontFace: FONT, fontSize: 9.5, bold: true, color: C.navy } },
+              { text: String(fair.wdSessions), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right' } },
+              { text: String(fair.wdPax), options: { fontFace: FONT, fontSize: 9.5, align: 'right' } },
+              { text: String(fair.wdUnits), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', color: C.gold } }
+            ],
+            [
+              { text: `Weekend (${weSessionShare}%)`, options: { fontFace: FONT, fontSize: 9.5, bold: true, color: C.sky } },
+              { text: String(fair.weSessions), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right' } },
+              { text: String(fair.wePax), options: { fontFace: FONT, fontSize: 9.5, align: 'right' } },
+              { text: String(fair.weUnits), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', color: C.gold } }
+            ],
+            [
+              { text: 'Total Sesi', options: { fontFace: FONT, fontSize: 9.5, bold: true, fill: { color: C.goldSoft } } },
+              { text: String(fair.totalSessions), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+              { text: String(fair.totalParticipants), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+              { text: String(fair.totalUnits), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } }
+            ]
+          ], {
+            x: xC + 0.17, y: boxY + 0.56, w: boxW - 0.34, rowH: 0.50,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+          s1.addText('Aturan Jadwal: Weekdays 3 sesi/hari (13.00, 15.00, 18.00) • Weekend 2 sesi/hari (13.00 & 18.00).', {
+            x: xC + 0.20, y: boxY + 3.05, w: boxW - 0.4, h: 0.5,
+            fontFace: FONT, fontSize: 8.8, color: C.muted
+          });
+
+          s1.addNotes(
+            `[SLIDE 1 — EXECUTIVE SUMMARY | Periode: ${periodLabel}]\n` +
+            `Filter Aktif: ${filterSummary}\n\n` +
+            `Poin Utama yang Disampaikan:\n` +
+            `• Hingga periode ini tercatat ${fair.totalSessions} sesi OPS berjalan dengan total ${fair.totalParticipants} peserta (rata-rata ${avgPart} pax/sesi) dan ${fair.totalUnits} unit terjual.\n` +
+            `• Pencapaian terhadap target periode berada di ${targetAchPct}% (${fair.totalSessions}/${totalTargetNetwork} sesi) dan pencapaian terhadap target prorata periode berada di ${prorataAchPct}% (${fair.totalSessions}/${totalProrataNetwork} sesi).\n` +
+            `• Partisipasi store aktif mencapai ${activeStoresCount} dari ${totalMasterStores} store (${participationPct}%), menyisakan ${zeroStores.length} store yang belum menjalankan sesi sama sekali.\n` +
+            `• Dari sisi penjualan, unit Direct menyumbang ${fair.directUnits} unit (${directShare}%) dan Ecosystem/Cross-Sell menyumbang ${fair.crossSellUnits} unit (${crossShare}%), dengan Session Closing Rate ${fair.sessionClosingPct}%.\n` +
+            `• Secara distribusi hari, Weekdays menyumbang ${fair.wdSessions} sesi (${wdSessionShare}%, ${fair.wdUnits} unit) dan Weekend menyumbang ${fair.weSessions} sesi (${weSessionShare}%, ${fair.weUnits} unit).`
+          );
+        }
+
+        // =====================================================================
+        // SLIDE 2: KEPATUHAN & AKTIVITAS STORE
+        // =====================================================================
+        {
+          const s2 = pptx.addSlide();
+          addSlideChrome(
+            s2, 2,
+            'Slide 02 • Kepatuhan & Aktivitas Store',
+            'Kepatuhan Jadwal & Aktivitas Store OPS',
+            `Cakupan ${totalMasterStores} Master Store • Target ${targetInfo.targetSessions} sesi/store untuk ${periodLabel} (Prorata periode: ${targetInfo.prorataSessions} sesi)`
+          );
+
+          // Left Column: Ringkasan Kepatuhan & Rasio Hari
+          if (isPeriodComplete) {
+            addKpiBox(s2, 0.55, 1.42, 4.15, 1.25, 'TARGET TERCAPAI (≥100% TARGET)', `${optimalStores.length} Store`, `${totalMasterStores ? Math.round((optimalStores.length / totalMasterStores) * 100) : 0}% dari total store cakupan`, C.emerald, C.emeraldSoft);
+            addKpiBox(s2, 0.55, 2.78, 4.15, 1.25, 'BERJALAN (<100% TARGET)', `${runningStores.length} Store`, `${totalMasterStores ? Math.round((runningStores.length / totalMasterStores) * 100) : 0}% dalam tahap akselerasi sesi`, C.gold, C.goldSoft);
+            addKpiBox(s2, 0.55, 4.14, 4.15, 1.25, 'BELUM JALAN (0 SESI)', `${zeroStores.length} Store`, `${totalMasterStores ? Math.round((zeroStores.length / totalMasterStores) * 100) : 0}% butuh tindak lanjut segera`, C.crimson, C.crimsonSoft);
+          } else {
+            addKpiBox(s2, 0.55, 1.42, 4.15, 1.25, 'PROGRES TARGET BERJALAN', `${fair.totalSessions} / ${totalProrataNetwork} Sesi`, `${prorataAchPct}% dari target berjalan jaringan`, C.sky, C.skySoft);
+            addKpiBox(s2, 0.55, 2.78, 4.15, 1.25, 'STORE SUDAH AKTIF', `${activeStoresCount} Store`, `${totalMasterStores ? Math.round((activeStoresCount / totalMasterStores) * 100) : 0}% sudah menjalankan sesi OPS`, C.emerald, C.emeraldSoft);
+            addKpiBox(s2, 0.55, 4.14, 4.15, 1.25, 'BELUM ADA AKTIVITAS', `${zeroStores.length} Store`, `${totalMasterStores ? Math.round((zeroStores.length / totalMasterStores) * 100) : 0}% perlu tindak lanjut`, C.crimson, C.crimsonSoft);
+          }
+
+          s2.addShape(pptx.ShapeType.roundRect, {
+            x: 0.55, y: 5.50, w: 4.15, h: 1.32, rectRadius: 0.10,
+            fill: { color: C.skySoft }, line: { color: C.sky, pt: 1.2 }
+          });
+          s2.addText('RASIO WEEKDAYS VS WEEKEND', {
+            x: 0.72, y: 5.60, w: 3.8, h: 0.24,
+            fontFace: FONT, fontSize: 10, bold: true, color: C.sky
+          });
+          s2.addText(`Weekdays: ${fair.wdSessions} sesi (${fair.wdPax} pax, ${fair.wdUnits} unit)
+Weekend: ${fair.weSessions} sesi (${fair.wePax} pax, ${fair.weUnits} unit)`, {
+            x: 0.72, y: 5.90, w: 3.8, h: 0.78,
+            fontFace: FONT, fontSize: 10, bold: true, color: C.navy
+          });
+
+          // Right Column: Tabel Top 10 Store Teraktif
+          s2.addShape(pptx.ShapeType.roundRect, {
+            x: 4.92, y: 1.42, w: 7.86, h: 5.40, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
+          });
+          s2.addText('PERINGKAT 10 STORE TERAKTIF (BERDASARKAN REALISASI SESI)', {
+            x: 5.12, y: 1.56, w: 7.45, h: 0.30,
+            fontFace: FONT, fontSize: 11.5, bold: true, color: C.crimsonDark
+          });
+
+          const topActive10 = [...storeStats]
+            .sort((a, b) => b.sessions - a.sessions || b.pax - a.pax || b.units - a.units)
+            .slice(0, 10);
+
+          const s2Rows = [[
+            { text: '#', options: { ...tblHeaderStyle, align: 'center' } },
+            { text: 'Store', options: tblHeaderStyle },
+            { text: 'Sesi / Target', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Ach %', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Pax', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Unit', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Status', options: { ...tblHeaderStyle, align: 'center' } }
+          ]];
+
+          topActive10.forEach((st, i) => {
+            const fill = i % 2 === 1 ? { color: C.rowAlt } : { color: C.white };
+            const stColor = st.status === 'Target Tercapai' ? C.emerald : (st.status === 'Berjalan' ? C.gold : C.crimson);
+            s2Rows.push([
+              { text: String(i + 1), options: { fontFace: FONT, fontSize: 9, align: 'center', fill } },
+              { text: st.store, options: { fontFace: FONT, fontSize: 9, bold: true, color: C.navy, fill } },
+              { text: `${st.sessions}/${st.target}`, options: { fontFace: FONT, fontSize: 9, bold: true, align: 'right', fill } },
+              { text: `${st.pct.toFixed(0)}%`, options: { fontFace: FONT, fontSize: 9, align: 'right', fill } },
+              { text: String(st.pax), options: { fontFace: FONT, fontSize: 9, align: 'right', fill } },
+              { text: String(st.units), options: { fontFace: FONT, fontSize: 9, bold: true, align: 'right', color: C.gold, fill } },
+              { text: st.status, options: { fontFace: FONT, fontSize: 8.8, bold: true, align: 'center', color: stColor, fill } }
+            ]);
+          });
+
+          s2.addTable(s2Rows, {
+            x: 5.10, y: 1.96, w: 7.50,
+            colW: [0.42, 3.18, 0.95, 0.68, 0.65, 0.62, 1.00],
+            rowH: 0.42,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+
+          const topStoreLead2 = topActive10[0];
+          const topStoreLead2Text = topStoreLead2
+            ? `${topStoreLead2.store} memimpin dengan ${topStoreLead2.sessions} sesi (${(isPeriodComplete ? topStoreLead2.pct : topStoreLead2.prorataPct).toFixed(0)}% ${isPeriodComplete ? 'target periode' : 'target berjalan'}, ${topStoreLead2.pax} pax, ${topStoreLead2.units} unit).`
+            : 'Belum ada store aktif pada filter ini.';
+
+          s2.addNotes(
+            `[SLIDE 2 — KEPATUHAN & AKTIVITAS STORE | Periode: ${periodLabel}]\n` +
+            `Target Periode: ${targetInfo.targetSessions} sesi/store | Target prorata periode: ${targetInfo.prorataSessions} sesi/store.\n\n` +
+            `Poin Utama yang Disampaikan:\n` +
+            (isPeriodComplete
+              ? `• Dari ${totalMasterStores} store cakupan, ${optimalStores.length} store Target Tercapai, ${runningStores.length} store Berjalan, dan ${zeroStores.length} store Belum Jalan.\n`
+              : `• Dari ${totalMasterStores} store cakupan, ${activeStoresCount} store sudah menjalankan sesi OPS dan ${zeroStores.length} store belum memiliki aktivitas. Progres terhadap target berjalan jaringan: ${prorataAchPct}%.\n`) +
+            `• ${topStoreLead2Text}\n` +
+            `• Perbandingan hari menunjukkan Weekdays mencatat ${fair.wdSessions} sesi (${fair.wdPax} pax, ${fair.wdUnits} unit) dibanding Weekend sebanyak ${fair.weSessions} sesi (${fair.wePax} pax, ${fair.weUnits} unit).\n` +
+            (isPeriodComplete
+              ? `• Tekankan kepada store kategori Berjalan dan Belum Jalan agar disiplin menjalankan 3 sesi di weekdays dan 2 sesi di weekend.`
+              : `• Prioritaskan pendampingan untuk store yang belum memiliki aktivitas, sambil menjaga konsistensi jadwal 3 sesi pada weekdays dan 2 sesi pada weekend.`)
+          );
+        }
+
+        // =====================================================================
+        // SLIDE 3: PERFORMA PER TRAINER HO
+        // =====================================================================
+        {
+          const s3 = pptx.addSlide();
+          addSlideChrome(
+            s3, 3,
+            'Slide 03 • Performa Regional Trainer HO',
+            'Perbandingan Performa per Trainer Head Office',
+            'Evaluasi cakupan store aktif, volume sesi OPS, jumlah peserta, unit terjual, dan rata-rata unit per sesi'
+          );
+
+          // 3 Kartu Ringkasan Trainer HO di atas
+          const top3Trainers = trainerStats.slice(0, 3);
+          const cardW3 = 3.94;
+          top3Trainers.forEach((tr, idx) => {
+            const xPos = 0.55 + idx * (cardW3 + 0.20);
+            const accent = idx === 0 ? C.crimson : (idx === 1 ? C.gold : C.sky);
+            const activeStorePct = tr.totalStores ? Math.round((tr.activeStores / tr.totalStores) * 100) : 0;
+            addKpiBox(
+              s3, xPos, 1.45, cardW3, 1.48,
+              tr.trainer.toUpperCase(),
+              `${tr.sessions} Sesi • ${tr.units} Unit`,
+              `Store Aktif: ${tr.activeStores}/${tr.totalStores} (${activeStorePct}%) • Avg ${tr.unitsPerSession} unit/sesi`,
+              accent, C.white
+            );
+          });
+
+          // Tabel Perbandingan Lengkap Trainer HO
+          s3.addShape(pptx.ShapeType.roundRect, {
+            x: 0.55, y: 3.15, w: 12.23, h: 3.65, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
+          });
+          s3.addText('MATRIKS KINERJA WILAYAH TRAINER HO', {
+            x: 0.78, y: 3.30, w: 11.8, h: 0.30,
+            fontFace: FONT, fontSize: 11.5, bold: true, color: C.crimsonDark
+          });
+
+          const tRows = [[
+            { text: 'Trainer Head Office', options: tblHeaderStyle },
+            { text: 'Cakupan Store', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Store Aktif', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Partisipasi', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Total Sesi', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Total Peserta', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Unit Terjual', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Closing Rate', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Avg Unit/Sesi', options: { ...tblHeaderStyle, align: 'right' } }
+          ]];
+
+          trainerStats.forEach((tr, i) => {
+            const fill = i % 2 === 1 ? { color: C.rowAlt } : { color: C.white };
+            const partPct = tr.totalStores ? Math.round((tr.activeStores / tr.totalStores) * 100) : 0;
+            tRows.push([
+              { text: tr.trainer, options: { fontFace: FONT, fontSize: 10, bold: true, color: C.navy, fill } },
+              { text: `${tr.totalStores} Store`, options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: `${tr.activeStores} Store`, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.emerald, fill } },
+              { text: `${partPct}%`, options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: String(tr.sessions), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill } },
+              { text: String(tr.pax), options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: String(tr.units), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.gold, fill } },
+              { text: `${tr.closingPct}%`, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.crimson, fill } },
+              { text: tr.unitsPerSession, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.sky, fill } }
+            ]);
+          });
+
+          tRows.push([
+            { text: 'TOTAL (FILTER AKTIF)', options: { fontFace: FONT, fontSize: 10, bold: true, fill: { color: C.goldSoft } } },
+            { text: `${totalMasterStores} Store`, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: `${activeStoresCount} Store`, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: `${participationPct}%`, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(fair.totalSessions), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(fair.totalParticipants), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(fair.totalUnits), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: `${fair.sessionClosingPct}%`, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: fair.totalSessions ? (fair.totalUnits / fair.totalSessions).toFixed(2) : '0.00', options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } }
+          ]);
+
+          s3.addTable(tRows, {
+            x: 0.75, y: 3.72, w: 11.83,
+            colW: [3.23, 1.15, 1.10, 0.95, 1.00, 1.15, 1.10, 1.05, 1.10],
+            rowH: 0.52,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+
+          const trainerSummaryLines = trainerStats.map(tr => {
+            const pPct = tr.totalStores ? Math.round((tr.activeStores / tr.totalStores) * 100) : 0;
+            return `• ${tr.trainer}: ${tr.activeStores}/${tr.totalStores} store aktif (${pPct}%), ${tr.sessions} sesi, ${tr.pax} pax, ${tr.units} unit (Closing ${tr.closingPct}%, avg ${tr.unitsPerSession} unit/sesi).`;
+          }).join('\n');
+
+          s3.addNotes(
+            `[SLIDE 3 — PERFORMA PER TRAINER HO | Periode: ${periodLabel}]\n\n` +
+            `Poin Utama yang Disampaikan:\n` +
+            `${trainerSummaryLines}\n\n` +
+            `• Gunakan slide ini untuk menyelaraskan coaching dan pendampingan wilayah antar Trainer HO, khususnya pada store di masing-masing region yang masih rendah partisipasi atau konversi unitnya.`
+          );
+        }
+
+        // =====================================================================
+        // SLIDE 4: PERFORMA PER AREA MANAGER (AM)
+        // =====================================================================
+        {
+          const s4 = pptx.addSlide();
+          addSlideChrome(
+            s4, 4,
+            'Slide 04 • Performa Area Manager (AM)',
+            'Kontribusi & Performa per Area Manager (AM)',
+            'Peringkat kontribusi store aktif, total sesi OPS, peserta, unit terjual, dan share unit (%) per Area Manager'
+          );
+
+          s4.addShape(pptx.ShapeType.roundRect, {
+            x: 0.55, y: 1.42, w: 12.23, h: 5.40, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
+          });
+
+          const amRows = [[
+            { text: 'No', options: { ...tblHeaderStyle, align: 'center' } },
+            { text: 'Area Manager (AM)', options: tblHeaderStyle },
+            { text: 'Total Store', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Store Aktif', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Total Sesi', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Total Peserta', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Unit Terjual', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Share Unit (%)', options: { ...tblHeaderStyle, align: 'right' } }
+          ]];
+
+          const shownAMs = amStats.slice(0, 10);
+          shownAMs.forEach((item, idx) => {
+            const fill = idx % 2 === 1 ? { color: C.rowAlt } : { color: C.white };
+            const actPct = item.totalStores ? Math.round((item.activeStores / item.totalStores) * 100) : 0;
+            amRows.push([
+              { text: String(idx + 1), options: { fontFace: FONT, fontSize: 9.5, align: 'center', fill } },
+              { text: item.am, options: { fontFace: FONT, fontSize: 9.8, bold: true, color: C.navy, fill } },
+              { text: `${item.totalStores} Store`, options: { fontFace: FONT, fontSize: 9.5, align: 'right', fill } },
+              { text: `${item.activeStores} (${actPct}%)`, options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', color: C.emerald, fill } },
+              { text: String(item.sessions), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill } },
+              { text: String(item.pax), options: { fontFace: FONT, fontSize: 9.5, align: 'right', fill } },
+              { text: String(item.units), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', color: C.gold, fill } },
+              { text: `${item.unitSharePct}%`, options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', color: C.crimson, fill } }
+            ]);
+          });
+
+          amRows.push([
+            { text: '-', options: { fontFace: FONT, fontSize: 9.5, align: 'center', fill: { color: C.goldSoft } } },
+            { text: `TOTAL FILTER AKTIF (${amStats.length} AM)`, options: { fontFace: FONT, fontSize: 9.8, bold: true, fill: { color: C.goldSoft } } },
+            { text: `${totalMasterStores} Store`, options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: `${activeStoresCount} (${participationPct}%)`, options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(fair.totalSessions), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(fair.totalParticipants), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(fair.totalUnits), options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: fair.totalUnits ? '100.0%' : '0.0%', options: { fontFace: FONT, fontSize: 9.5, bold: true, align: 'right', fill: { color: C.goldSoft } } }
+          ]);
+
+          s4.addTable(amRows, {
+            x: 0.78, y: 1.62, w: 11.77,
+            colW: [0.55, 3.32, 1.30, 1.45, 1.25, 1.30, 1.25, 1.35],
+            rowH: 0.42,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+
+          const topAM = amStats[0];
+          const topAMText = topAM
+            ? `Kontributor unit tertinggi saat ini adalah ${topAM.am} dengan ${topAM.units} unit (${topAM.unitSharePct}% share) dari ${topAM.sessions} sesi dan ${topAM.activeStores}/${topAM.totalStores} store aktif.`
+            : 'Belum ada data Area Manager aktif pada filter ini.';
+
+          s4.addNotes(
+            `[SLIDE 4 — PERFORMA PER AREA MANAGER (AM) | Periode: ${periodLabel}]\n\n` +
+            `Poin Utama yang Disampaikan:\n` +
+            `• ${topAMText}\n` +
+            `• Bandingkan rasio store aktif terhadap total store di tiap AM untuk melihat apakah pertumbuhan sesi dan unit merata di seluruh cabang atau masih terpusat di beberapa store unggulan.\n` +
+            `• Ajak AM melakukan review mingguan bersama Store Leader agar setiap store aktif memiliki jadwal rutin dan target konversi yang jelas.`
+          );
+        }
+
+        // =====================================================================
+        // SLIDE 5: EFEKTIVITAS MATERI / TOPIK OPS
+        // =====================================================================
+        {
+          const s5 = pptx.addSlide();
+          addSlideChrome(
+            s5, 5,
+            'Slide 05 • Efektivitas Materi / Topik OPS',
+            'Performa & Efektivitas per Topik Materi OPS',
+            'Perbandingan jumlah sesi, peserta, rata-rata peserta/sesi, session closing rate, dan unit terjual per topik'
+          );
+
+          // 4 Kartu Topik Utama di atas
+          const top4Topics = topicStats.slice(0, 4);
+          const tCardW = 2.92;
+          const tAccents = [C.crimson, C.sky, C.gold, C.emerald];
+          top4Topics.forEach((tp, idx) => {
+            const xPos = 0.55 + idx * (tCardW + 0.18);
+            const shortName = tp.topic.split('—')[0].trim();
+            addKpiBox(
+              s5, xPos, 1.42, tCardW, 1.40,
+              tp.topic.toUpperCase(),
+              `${tp.sessions} Sesi • ${tp.units} Unit`,
+              `${tp.pax} Pax (Avg ${tp.avgPax}) • Closing ${tp.closingPct}%`,
+              tAccents[idx % tAccents.length], C.white
+            );
+          });
+
+          // Tabel Rincian Topik OPS
+          s5.addShape(pptx.ShapeType.roundRect, {
+            x: 0.55, y: 3.04, w: 12.23, h: 3.76, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
+          });
+          s5.addText('TABEL EFEKTIVITAS & KONVERSI MATERI OPS', {
+            x: 0.78, y: 3.18, w: 11.8, h: 0.28,
+            fontFace: FONT, fontSize: 11.5, bold: true, color: C.crimsonDark
+          });
+
+          const tpRows = [[
+            { text: 'Topik Materi OPS', options: tblHeaderStyle },
+            { text: 'Total Sesi', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Sesi Berpeserta', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Total Peserta', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Avg Pax / Sesi', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Closing Rate', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Unit Terjual', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Share Unit', options: { ...tblHeaderStyle, align: 'right' } }
+          ]];
+
+          topicStats.forEach((tp, i) => {
+            const fill = i % 2 === 1 ? { color: C.rowAlt } : { color: C.white };
+            const uShare = fair.totalUnits ? ((tp.units / fair.totalUnits) * 100).toFixed(1) : '0.0';
+            tpRows.push([
+              { text: tp.topic, options: { fontFace: FONT, fontSize: 10, bold: true, color: C.navy, fill } },
+              { text: String(tp.sessions), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill } },
+              { text: String(tp.activeSessions), options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: String(tp.pax), options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: tp.avgPax, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.sky, fill } },
+              { text: `${tp.closingPct}%`, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.crimson, fill } },
+              { text: String(tp.units), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.gold, fill } },
+              { text: `${uShare}%`, options: { fontFace: FONT, fontSize: 10, align: 'right', fill } }
+            ]);
+          });
+
+          tpRows.push([
+            { text: 'TOTAL KESELURUHAN', options: { fontFace: FONT, fontSize: 10, bold: true, fill: { color: C.goldSoft } } },
+            { text: String(fair.totalSessions), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(fair.activeSessionsCount), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(fair.totalParticipants), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: avgPart, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: `${fair.sessionClosingPct}%`, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(fair.totalUnits), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: fair.totalUnits ? '100.0%' : '0.0%', options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } }
+          ]);
+
+          s5.addTable(tpRows, {
+            x: 0.75, y: 3.56, w: 11.83,
+            colW: [3.43, 1.15, 1.35, 1.25, 1.25, 1.20, 1.15, 1.05],
+            rowH: 0.48,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+
+          const bySessionsTop = [...topicStats].sort((a, b) => b.sessions - a.sessions)[0];
+          const byUnitsTop = [...topicStats].sort((a, b) => b.units - a.units)[0];
+          const topicNotesLines = topicStats.map(tp =>
+            `• ${tp.topic}: ${tp.sessions} sesi, ${tp.pax} pax (avg ${tp.avgPax}/sesi), ${tp.units} unit, closing rate ${tp.closingPct}%.`
+          ).join('\n');
+
+          s5.addText(
+            '*Catatan: Closing Rate dihitung berbasis sesi berpeserta yang closing, sedangkan Unit Terjual menghitung total unit (1 sesi dapat >1 unit). Total Share Unit tetap 100.0% (rincian per baris hasil pembulatan 1 desimal).',
+            {
+              x: 0.78, y: 6.54, w: 11.77, h: 0.24,
+              fontFace: FONT, fontSize: 8.2, italic: true, color: C.muted
+            }
+          );
+
+          s5.addNotes(
+            `[SLIDE 5 — EFEKTIVITAS MATERI / TOPIK OPS | Periode: ${periodLabel}]\n\n` +
+            `Poin Utama yang Disampaikan:\n` +
+            `${topicNotesLines}\n\n` +
+            `• Volume sesi tertinggi tercatat pada ${bySessionsTop ? bySessionsTop.topic : '-'} (${bySessionsTop ? bySessionsTop.sessions : 0} sesi), sedangkan penyumbang unit terbesar adalah ${byUnitsTop ? byUnitsTop.topic : '-'} (${byUnitsTop ? byUnitsTop.units : 0} unit).\n` +
+            `• Pastikan topik AW — Activity Ring tetap disisipkan 3× seminggu khusus weekdays (Jam 1 atau Jam 3) sesuai panduan tanpa menambah jumlah sesi harian.`
+          );
+        }
+
+        // =====================================================================
+        // SLIDE 6: DIRECT VS ECOSYSTEM (CROSS-SELL)
+        // =====================================================================
+        {
+          const s6 = pptx.addSlide();
+          addSlideChrome(
+            s6, 6,
+            'Slide 06 • Direct vs Ecosystem (Cross-Sell)',
+            'Komposisi Penjualan Direct vs Ecosystem & Minat Produk',
+            'Analisis kontribusi unit sesuai topik materi (Direct) dibanding lintas perangkat (Cross-Sell / Ecosystem)'
+          );
+
+          const directPct = fair.totalUnits ? ((fair.directUnits / fair.totalUnits) * 100).toFixed(1) : '0.0';
+          const crossPct = fair.totalUnits ? ((fair.crossSellUnits / fair.totalUnits) * 100).toFixed(1) : '0.0';
+
+          // Kolom Kiri: 3 Kartu Komposisi Unit
+          addKpiBox(
+            s6, 0.55, 1.42, 4.15, 1.62,
+            'UNIT DIRECT (SESUAI TOPIK)',
+            `${fair.directUnits} Unit`,
+            `Porsi ${directPct}% dari total unit (${fair.directSessions} sesi)`,
+            C.crimson, C.crimsonSoft
+          );
+          addKpiBox(
+            s6, 0.55, 3.22, 4.15, 1.62,
+            'UNIT ECOSYSTEM / CROSS-SELL',
+            `${fair.crossSellUnits} Unit`,
+            `Porsi ${crossPct}% dari total unit (${fair.crossSellSessions} sesi)`,
+            C.sky, C.skySoft
+          );
+          addKpiBox(
+            s6, 0.55, 5.02, 4.15, 1.78,
+            'TOTAL UNIT TERJUAL',
+            `${fair.totalUnits} Unit`,
+            `Participant Conv: ${fair.participantConvPct}% • ${fair.unitsPerActiveSession} unit/sesi aktif`,
+            C.gold, C.goldSoft
+          );
+
+          // Kolom Kanan: Rincian per Kategori Produk
+          s6.addShape(pptx.ShapeType.roundRect, {
+            x: 4.92, y: 1.42, w: 7.86, h: 5.38, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
+          });
+          s6.addText('RINCIAN MINAT PRODUK & UNIT PADA SESI TERKAIT', {
+            x: 5.15, y: 1.58, w: 7.4, h: 0.30,
+            fontFace: FONT, fontSize: 11.5, bold: true, color: C.crimsonDark
+          });
+
+          const totalProductSessions = productStats.reduce((s, p) => s + p.sessions, 0);
+          const prodRows = [[
+            { text: 'Kategori Produk / Aktivitas', options: tblHeaderStyle },
+            { text: 'Sesi Diminati', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Porsi Minat', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Total Peserta', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Unit Terjual', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Share Unit', options: { ...tblHeaderStyle, align: 'right' } }
+          ]];
+
+          productStats.forEach((p, idx) => {
+            const fill = idx % 2 === 1 ? { color: C.rowAlt } : { color: C.white };
+            const minatShare = totalProductSessions ? ((p.sessions / totalProductSessions) * 100).toFixed(1) : '0.0';
+            const unitShare = fair.totalUnits ? ((p.units / fair.totalUnits) * 100).toFixed(1) : '0.0';
+            prodRows.push([
+              { text: p.product, options: { fontFace: FONT, fontSize: 10, bold: true, color: C.navy, fill } },
+              { text: String(p.sessions), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill } },
+              { text: `${minatShare}%`, options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: String(p.pax), options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: String(p.units), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.gold, fill } },
+              { text: `${unitShare}%`, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.crimson, fill } }
+            ]);
+          });
+
+          const totalProductPax = productStats.reduce((s, p) => s + p.pax, 0);
+          const totalProductUnits = productStats.reduce((s, p) => s + p.units, 0);
+
+          prodRows.push([
+            { text: 'TOTAL KESELURUHAN', options: { fontFace: FONT, fontSize: 10, bold: true, fill: { color: C.goldSoft } } },
+            { text: String(totalProductSessions), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: totalProductSessions ? '100.0%' : '0.0%', options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(totalProductPax), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: String(totalProductUnits), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: totalProductUnits ? '100.0%' : '0.0%', options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } }
+          ]);
+
+          s6.addTable(prodRows, {
+            x: 5.12, y: 2.02, w: 7.46,
+            colW: [2.46, 1.05, 1.00, 1.00, 0.98, 0.97],
+            rowH: 0.50,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+
+          const topProdUnit = [...productStats].sort((a, b) => b.units - a.units)[0];
+          const topProdInterest = [...productStats].sort((a, b) => b.sessions - a.sessions)[0];
+
+          s6.addText(
+            '*Catatan: 1 laporan memilih 1 kategori minat produk; kolom Pax & Unit menampilkan metrik sesi yang mencantumkan minat produk tersebut.',
+            {
+              x: 5.15, y: 6.54, w: 7.4, h: 0.22,
+              fontFace: FONT, fontSize: 8.0, italic: true, color: C.muted
+            }
+          );
+
+          s6.addNotes(
+            `[SLIDE 6 — DIRECT VS ECOSYSTEM (CROSS-SELL) | Periode: ${periodLabel}]\n\n` +
+            `Poin Utama yang Disampaikan:\n` +
+            `• Penjualan Direct (sesuai topik materi) menghasilkan ${fair.directUnits} unit (${directPct}% dari total unit), sedangkan Ecosystem / Cross-Sell menghasilkan ${fair.crossSellUnits} unit (${crossPct}% dari total unit).\n` +
+            `• Produk paling diminati peserta adalah ${topProdInterest ? topProdInterest.product : '-'} (${topProdInterest ? topProdInterest.sessions : 0} sesi diminati), dan penyumbang unit tertinggi adalah ${topProdUnit ? topProdUnit.product : '-'} (${topProdUnit ? topProdUnit.units : 0} unit).\n` +
+            `• Porsi cross-sell menunjukkan peserta sering tertarik pada produk ekosistem lain saat sesi berlangsung—dorong presenter untuk mengaitkan skenario penggunaan lintas perangkat secara natural.`
+          );
+        }
+
+        // =====================================================================
+        // SLIDE 7: HALL OF FAME (TOP 5 STORE & TOP 5 PRESENTER)
+        // =====================================================================
+        {
+          const s7 = pptx.addSlide();
+          addSlideChrome(
+            s7, 7,
+            'Slide 07 • Hall of Fame OPS',
+            'Hall of Fame — Top 5 Store & Top 5 Presenter',
+            'Apresiasi performa terbaik berdasarkan kontribusi unit terjual, total peserta, dan konsistensi sesi OPS'
+          );
+
+          // Left Card: Top 5 Store
+          s7.addShape(pptx.ShapeType.roundRect, {
+            x: 0.55, y: 1.45, w: 6.00, h: 5.35, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.goldBright, pt: 1.4 }
+          });
+          s7.addText('TOP 5 STORE OPS', {
+            x: 0.78, y: 1.62, w: 5.5, h: 0.34,
+            fontFace: FONT, fontSize: 13, bold: true, color: C.crimsonDark
+          });
+
+          const topStoreRows = [[
+            { text: 'Rank', options: { ...tblHeaderStyle, align: 'center' } },
+            { text: 'Store', options: tblHeaderStyle },
+            { text: 'Sesi', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Pax', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Unit', options: { ...tblHeaderStyle, align: 'right' } }
+          ]];
+
+          for (let i = 0; i < 5; i++) {
+            const st = top5Stores[i];
+            const fill = i === 0 ? { color: C.goldSoft } : (i % 2 === 1 ? { color: C.rowAlt } : { color: C.white });
+            topStoreRows.push(st ? [
+              { text: `#${i + 1}`, options: { fontFace: FONT, fontSize: 10.5, bold: true, align: 'center', color: C.crimson, fill } },
+              { text: st.store, options: { fontFace: FONT, fontSize: 9.8, bold: true, color: C.navy, fill } },
+              { text: String(st.sessions), options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: String(st.pax), options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: String(st.units), options: { fontFace: FONT, fontSize: 10.5, bold: true, align: 'right', color: C.gold, fill } }
+            ] : [
+              { text: `#${i + 1}`, options: { fontFace: FONT, fontSize: 10, align: 'center', color: C.muted, fill } },
+              { text: 'Belum ada data store aktif', options: { fontFace: FONT, fontSize: 9.5, color: C.muted, fill } },
+              { text: '-', options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: '-', options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: '-', options: { fontFace: FONT, fontSize: 10, align: 'right', fill } }
+            ]);
+          }
+
+          s7.addTable(topStoreRows, {
+            x: 0.75, y: 2.12, w: 5.60,
+            colW: [0.62, 3.18, 0.58, 0.60, 0.62],
+            rowH: 0.72,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+
+          // Right Card: Top 5 Presenter
+          s7.addShape(pptx.ShapeType.roundRect, {
+            x: 6.78, y: 1.45, w: 6.00, h: 5.35, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.sky, pt: 1.4 }
+          });
+          s7.addText('TOP 5 PRESENTER OPS', {
+            x: 7.01, y: 1.62, w: 5.5, h: 0.34,
+            fontFace: FONT, fontSize: 13, bold: true, color: C.sky
+          });
+
+          const topPresRows = [[
+            { text: 'Rank', options: { ...tblHeaderStyle, fill: { color: C.sky }, align: 'center' } },
+            { text: 'Presenter & Store', options: { ...tblHeaderStyle, fill: { color: C.sky } } },
+            { text: 'Sesi', options: { ...tblHeaderStyle, fill: { color: C.sky }, align: 'right' } },
+            { text: 'Pax', options: { ...tblHeaderStyle, fill: { color: C.sky }, align: 'right' } },
+            { text: 'Unit', options: { ...tblHeaderStyle, fill: { color: C.sky }, align: 'right' } }
+          ]];
+
+          for (let i = 0; i < 5; i++) {
+            const pr = top5Presenters[i];
+            const fill = i === 0 ? { color: C.skySoft } : (i % 2 === 1 ? { color: C.rowAlt } : { color: C.white });
+            topPresRows.push(pr ? [
+              { text: `#${i + 1}`, options: { fontFace: FONT, fontSize: 10.5, bold: true, align: 'center', color: C.sky, fill } },
+              { text: `${pr.name}
+(${pr.store})`, options: { fontFace: FONT, fontSize: 9.2, bold: true, color: C.navy, fill } },
+              { text: String(pr.sessions), options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: String(pr.pax), options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: String(pr.units), options: { fontFace: FONT, fontSize: 10.5, bold: true, align: 'right', color: C.crimson, fill } }
+            ] : [
+              { text: `#${i + 1}`, options: { fontFace: FONT, fontSize: 10, align: 'center', color: C.muted, fill } },
+              { text: 'Belum ada data presenter aktif', options: { fontFace: FONT, fontSize: 9.5, color: C.muted, fill } },
+              { text: '-', options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: '-', options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
+              { text: '-', options: { fontFace: FONT, fontSize: 10, align: 'right', fill } }
+            ]);
+          }
+
+          s7.addTable(topPresRows, {
+            x: 6.98, y: 2.12, w: 5.60,
+            colW: [0.62, 3.18, 0.58, 0.60, 0.62],
+            rowH: 0.72,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+
+          const st1 = top5Stores[0];
+          const pr1 = top5Presenters[0];
+          const hofStoreSummary = top5Stores.map((s, i) => `#${i + 1} ${s.store} (${s.units} unit, ${s.pax} pax, ${s.sessions} sesi)`).join('; ') || 'Belum ada data store aktif';
+          const hofPresSummary = top5Presenters.map((p, i) => `#${i + 1} ${p.name} — ${p.store} (${p.units} unit, ${p.pax} pax, ${p.sessions} sesi)`).join('; ') || 'Belum ada data presenter aktif';
+
+          s7.addNotes(
+            `[SLIDE 7 — HALL OF FAME (TOP 5 STORE & TOP 5 PRESENTER) | Periode: ${periodLabel}]\n\n` +
+            `Poin Utama yang Disampaikan:\n` +
+            `• Berikan apresiasi khusus kepada peringkat #1 Store (${st1 ? `${st1.store} — ${st1.units} unit, ${st1.pax} pax` : 'belum ada'}) dan peringkat #1 Presenter (${pr1 ? `${pr1.name} dari ${pr1.store} — ${pr1.units} unit, ${pr1.pax} pax` : 'belum ada'}).\n` +
+            `• Top 5 Store: ${hofStoreSummary}.\n` +
+            `• Top 5 Presenter: ${hofPresSummary}.\n` +
+            `• Jadikan praktik terbaik store & presenter papan atas (pembukaan interaktif, analogi sederhana, dan demo hands-on) sebagai benchmark bagi tim lain.`
+          );
+        }
+
+        // =====================================================================
+        // SLIDE 8: FOCUS AREA & FOLLOW-UP
+        // =====================================================================
+        {
+          const s8 = pptx.addSlide();
+          addSlideChrome(
+            s8, 8,
+            'Slide 08 • Focus Area & Follow-Up',
+            'Focus Area & Action Plan Tindak Lanjut Store',
+            `Total ${focusStores.length} store prioritas (${zeroStores.length} Belum Jalan 0 sesi • ${runningStores.length} Berjalan <100% target)`
+          );
+
+          // Banner Rekomendasi Singkat di atas
+          s8.addShape(pptx.ShapeType.roundRect, {
+            x: 0.55, y: 1.40, w: 12.23, h: 0.72, rectRadius: 0.10,
+            fill: { color: C.crimsonSoft }, line: { color: C.crimson, pt: 1 }
+          });
+          s8.addText(
+            'Rekomendasi Tindak Lanjut: (1) Wajibkan Store Leader & LOB Champion mengaktifkan minimal 3 sesi/hari weekdays & 2 sesi/hari weekend; ' +
+            '(2) Pastikan dokumentasi foto & submit laporan tepat waktu; (3) Sisipkan topik AW Activity Ring 3× seminggu pada hari kerja.',
+            {
+              x: 0.75, y: 1.46, w: 11.83, h: 0.60,
+              fontFace: FONT, fontSize: 9.6, bold: true, color: C.crimsonDark, valign: 'middle'
+            }
+          );
+
+          s8.addShape(pptx.ShapeType.roundRect, {
+            x: 0.55, y: 2.24, w: 12.23, h: 4.62, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
+          });
+
+          const fRows = [[
+            { text: 'No', options: { ...tblHeaderStyle, align: 'center' } },
+            { text: 'Store Prioritas', options: tblHeaderStyle },
+            { text: 'Area Manager', options: tblHeaderStyle },
+            { text: 'Trainer HO', options: tblHeaderStyle },
+            { text: 'Sesi / Target', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Rekomendasi Tindak Lanjut', options: tblHeaderStyle }
+          ]];
+
+          const displayFocus = focusStores.slice(0, 9);
+          if (!displayFocus.length) {
+            fRows.push([
+              { text: '✓', options: { fontFace: FONT, fontSize: 10, align: 'center', color: C.emerald } },
+              { text: 'Seluruh store pada filter aktif telah mencapai ≥100% target!', options: { fontFace: FONT, fontSize: 10, bold: true, color: C.emerald } },
+              { text: '-', options: { fontFace: FONT, fontSize: 10 } },
+              { text: '-', options: { fontFace: FONT, fontSize: 10 } },
+              { text: '≥100%', options: { fontFace: FONT, fontSize: 10, align: 'right' } },
+              { text: 'Pertahankan konsistensi jadwal harian & tingkatkan konversi unit.', options: { fontFace: FONT, fontSize: 10 } }
+            ]);
+          } else {
+            displayFocus.forEach((st, idx) => {
+              const fill = idx % 2 === 1 ? { color: C.rowAlt } : { color: C.white };
+              const actionText = st.sessions === 0
+                ? 'Kick-off segera: jadwalkan 3 sesi weekdays & pastikan LOB Champion submit bukti.'
+                : `Akselerasi frekuensi (${st.pct.toFixed(0)}%): kejar selisih ${Math.max(0, st.target - st.sessions)} sesi pada periode ini.`;
+
+              fRows.push([
+                { text: String(idx + 1), options: { fontFace: FONT, fontSize: 9, align: 'center', fill } },
+                { text: st.store, options: { fontFace: FONT, fontSize: 9, bold: true, color: C.navy, fill } },
+                { text: st.am, options: { fontFace: FONT, fontSize: 8.8, color: C.slate, fill } },
+                { text: st.trainer, options: { fontFace: FONT, fontSize: 8.8, color: C.slate, fill } },
+                {
+                  text: `${st.sessions}/${st.target} (${st.pct.toFixed(0)}%)`,
+                  options: {
+                    fontFace: FONT, fontSize: 9, bold: true, align: 'right',
+                    color: st.sessions === 0 ? C.crimson : C.gold, fill
+                  }
+                },
+                { text: actionText, options: { fontFace: FONT, fontSize: 8.6, color: C.navy, fill } }
+              ]);
+            });
+          }
+
+          s8.addTable(fRows, {
+            x: 0.75, y: 2.38, w: 11.83,
+            colW: [0.45, 2.85, 1.55, 2.25, 1.18, 3.55],
+            rowH: 0.42,
+            border: { pt: 0.5, color: 'E2E8F0' }
+          });
+
+          if (focusStores.length > 9) {
+            s8.addText(
+              `* Menampilkan 9 store prioritas teratas dari total ${focusStores.length} store tindak lanjut (${zeroStores.length} Belum Jalan 0 sesi • ${runningStores.length} Berjalan <100% target). Daftar lengkap tersedia di Excel Matriks Store.`,
+              {
+                x: 0.78, y: 6.56, w: 11.7, h: 0.24,
+                fontFace: FONT, fontSize: 8.2, italic: true, color: C.muted
+              }
+            );
+          }
+
+          const focusTopList = focusStores.slice(0, 5).map(s =>
+            `${s.store} (${s.sessions}/${s.target} sesi, AM: ${s.am}, Trainer: ${s.trainer})`
+          ).join('; ') || 'Tidak ada store prioritas pada filter aktif';
+
+          s8.addNotes(
+            `[SLIDE 8 — FOCUS AREA & FOLLOW-UP | Periode: ${periodLabel}]\n\n` +
+            `Poin Utama yang Disampaikan:\n` +
+            `• Terdapat ${focusStores.length} store prioritas tindak lanjut (${zeroStores.length} store Belum Jalan 0 sesi dan ${runningStores.length} store Berjalan <100% target).\n` +
+            `• Prioritas utama yang perlu dikawal bersama AM dan Trainer HO: ${focusTopList}.\n` +
+            `• Langkah tindak lanjut: (1) Aktifkan jadwal minimal 3 sesi/hari pada weekdays dan 2 sesi/hari pada weekend; (2) Pastikan LOB Champion mendampingi & memvalidasi submit bukti foto harian; (3) Evaluasi progres prorata secara berkala.`
+          );
+        }
+
+        const fileName = `OPS_Executive_Deck_${key}.pptx`;
+        await pptx.writeFile({ fileName });
+        showToast(`Presentasi 8 slide (${fileName}) berhasil diunduh!`);
+      } catch (err) {
+        console.error('Error generating PPTX:', err);
+        showToast('Gagal membuat file PPTX: ' + (err.message || 'Terjadi kesalahan'));
+      } finally {
+        if (headerBtn) headerBtn.disabled = false;
+      }
+    }
+
+
+    /* =========================================================================
+       ENGINE PUSH NOTIFIKASI & PENGINGAT REAL-TIME JAM OPEN STUDIO (T&C 2026)
+       - Weekdays (Senin–Jumat): Jam 1 (13.00), Jam 3 (15.00), Jam 6 (18.00)
+       - Weekend (Sabtu–Minggu): Jam 1 (13.00) & Jam 6 (18.00) — Jam 3 OFF
+       - Pengingat otomatis 5 menit sebelum sesi & tepat saat jam sesi mulai
+    ========================================================================= */
+    const OPS_NOTIF_PREF_KEY = 'ops_hub_push_notif_enabled_v1';
+    const OPS_NOTIF_SENT_KEY = 'ops_hub_push_notif_sent_log_v1';
+    let opsNotifEnabled = localStorage.getItem(OPS_NOTIF_PREF_KEY) === 'true';
+    let opsNotifInterval = null;
+
+    function getTodayOpsSessionsByTnC(dateObj = new Date()) {
+      const dow = dateObj.getDay(); // 0 = Minggu, 6 = Sabtu
+      const isWeekend = (dow === 0 || dow === 6);
+
+      const sessions = [
+        {
+          id: 'jam1',
+          sessionLabel: 'Jam 1 (13.00)',
+          topic: 'Phone — iPhone Photography',
+          note: isWeekend
+            ? 'Sesi 1 Weekend dimulai! Wajib foto dokumentasi & submit laporan.'
+            : 'Sesi 1 Weekdays dimulai! (Bisa disisipkan AW — Activity Ring 3×/minggu).',
+          hour: 13,
+          minute: 0
+        }
+      ];
+
+      if (!isWeekend) {
+        sessions.push({
+          id: 'jam3',
+          sessionLabel: 'Jam 3 (15.00)',
+          topic: 'iPad — Markup with Apple Pencil',
+          note: 'Sesi 3 khusus Weekdays dimulai! (Bisa disisipkan AW — Activity Ring 3×/minggu).',
+          hour: 15,
+          minute: 0
+        });
+      }
+
+      sessions.push({
+        id: 'jam6',
+        sessionLabel: 'Jam 6 (18.00)',
+        topic: 'Mac — Multitasking',
+        note: 'Sesi penutup hari ini dimulai! Jangan lupa foto & submit bukti OPS.',
+        hour: 18,
+        minute: 0
+      });
+
+      return { isWeekend, sessions };
+    }
+
+    function playOpsChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [587.33, 880.00, 1174.66]; // D5 -> A5 -> D6 chime cerah
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.14 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.48);
+        });
+      } catch (e) { /* abaikan jika audio diblokir browser */ }
+    }
+
+    function updateOpsNotifUI() {
+      const btn = document.getElementById('btnOpsNotifToggle');
+      const lblFull = document.getElementById('opsNotifLabelFull');
+      const lblShort = document.getElementById('opsNotifLabelShort');
+      const bannerBtn = document.getElementById('btnBannerEnableNotif');
+
+      const permGranted = ('Notification' in window) && Notification.permission === 'granted';
+      const isActive = opsNotifEnabled && permGranted;
+
+      if (btn) btn.classList.toggle('active', isActive);
+      if (lblFull) lblFull.textContent = isActive ? 'Notif OPS: ON' : 'Notif OPS: OFF';
+      if (lblShort) lblShort.textContent = isActive ? 'ON' : 'Notif';
+      if (bannerBtn) {
+        bannerBtn.textContent = isActive ? '✓ Notif HP Aktif' : 'Aktifkan Notif HP';
+      }
+    }
+
+    async function toggleOpsNotifications() {
+      if (!('Notification' in window)) {
+        showToast('Browser di perangkat ini tidak mendukung Web Notification. Gunakan Chrome/Safari (Add to Home Screen).');
+        return;
+      }
+
+      if (opsNotifEnabled && Notification.permission === 'granted') {
+        opsNotifEnabled = false;
+        localStorage.setItem(OPS_NOTIF_PREF_KEY, 'false');
+        updateOpsNotifUI();
+        showToast('Notifikasi jam Open Studio dinonaktifkan.');
+        return;
+      }
+
+      if (Notification.permission === 'denied') {
+        showToast('Izin notifikasi diblokir browser. Buka Pengaturan Situs / Browser HP lalu izinkan Notifications.');
+        return;
+      }
+
+      const permission = await Notification.requestPermission();
+      if (permission === 'granted') {
+        opsNotifEnabled = true;
+        localStorage.setItem(OPS_NOTIF_PREF_KEY, 'true');
+        updateOpsNotifUI();
+        playOpsChime();
+        dispatchSystemNotification(
+          'OPS Hub — Pengingat Open Studio Aktif!',
+          'Notifikasi otomatis akan muncul 5 menit sebelum & tepat saat Jam 1 (13.00), Jam 3 (15.00 Weekdays), dan Jam 6 (18.00).'
+        );
+        showToast('Notifikasi jam Open Studio aktif di perangkat ini!');
+      } else {
+        opsNotifEnabled = false;
+        localStorage.setItem(OPS_NOTIF_PREF_KEY, 'false');
+        updateOpsNotifUI();
+        showToast('Izin notifikasi belum diberikan.');
+      }
+    }
+
+
+    function dispatchSystemNotification(title, body) {
+      try {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        const notif = new Notification(title, {
+          body,
+          tag: 'ops-hub-reminder-' + Date.now(),
+          requireInteraction: true
+        });
+        notif.onclick = function() {
+          window.focus();
+          switchTab('input');
+          notif.close();
+        };
+      } catch (e) {
+        console.warn('Notification error:', e);
+      }
+    }
+
+    function hasSentNotifKey(uniqueKey) {
+      try {
+        const raw = localStorage.getItem(OPS_NOTIF_SENT_KEY) || '{}';
+        const map = JSON.parse(raw);
+        return Boolean(map[uniqueKey]);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function markSentNotifKey(uniqueKey) {
+      try {
+        const raw = localStorage.getItem(OPS_NOTIF_SENT_KEY) || '{}';
+        const map = JSON.parse(raw);
+        map[uniqueKey] = Date.now();
+        const cutoff = Date.now() - (3 * 24 * 60 * 60 * 1000);
+        Object.keys(map).forEach(k => { if (map[k] < cutoff) delete map[k]; });
+        localStorage.setItem(OPS_NOTIF_SENT_KEY, JSON.stringify(map));
+      } catch (e) { /* abaikan */ }
+    }
+
+    function evaluateOpsScheduleAndNotify() {
+      const now = new Date();
+      const dateIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const { isWeekend, sessions } = getTodayOpsSessionsByTnC(now);
+
+      const bannerInner = document.getElementById('opsLiveBannerInner');
+      const bannerBadge = document.getElementById('opsBannerBadge');
+      const bannerText = document.getElementById('opsBannerText');
+
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+      let activeSession = null;
+      let upcomingSession = null;
+      let minDiff = Infinity;
+
+      sessions.forEach(s => {
+        const startMin = s.hour * 60 + s.minute;
+        const endMin = startMin + 45;
+        if (nowMinutes >= startMin && nowMinutes <= endMin) {
+          activeSession = s;
+        } else if (startMin > nowMinutes && (startMin - nowMinutes) < minDiff) {
+          minDiff = startMin - nowMinutes;
+          upcomingSession = s;
+        }
+
+        if (opsNotifEnabled && ('Notification' in window) && Notification.permission === 'granted') {
+          if (nowMinutes === startMin - 5) {
+            const preKey = `${dateIso}_${s.id}_pre5`;
+            if (!hasSentNotifKey(preKey)) {
+              markSentNotifKey(preKey);
+              playOpsChime();
+              const title = `⏰ 5 Menit Lagi: Open Studio ${s.sessionLabel}`;
+              const body = `Materi: ${s.topic}. Siapkan demo unit & area store sebelum sesi dimulai!`;
+              dispatchSystemNotification(title, body);
+              showToast(`${title} — ${s.topic}`);
+            }
+          }
+          if (nowMinutes === startMin) {
+            const startKey = `${dateIso}_${s.id}_start`;
+            if (!hasSentNotifKey(startKey)) {
+              markSentNotifKey(startKey);
+              playOpsChime();
+              const title = `🚨 Waktunya Open Studio: ${s.sessionLabel}`;
+              const body = `Materi: ${s.topic}. ${s.note}`;
+              dispatchSystemNotification(title, body);
+              showToast(`${title} — ${s.topic}`);
+            }
+          }
+        }
+      });
+
+      if (bannerInner && bannerBadge && bannerText) {
+        const dayModeLabel = isWeekend ? 'Weekend (2 Sesi)' : 'Weekdays (3 Sesi)';
+        if (activeSession) {
+          bannerInner.classList.add('session-now');
+          bannerBadge.textContent = 'SEDANG BERLANGSUNG';
+          bannerText.textContent = `${activeSession.sessionLabel} • ${activeSession.topic} (${dayModeLabel}) — Jangan lupa foto & submit bukti!`;
+        } else if (upcomingSession) {
+          bannerInner.classList.remove('session-now');
+          const hrs = Math.floor(minDiff / 60);
+          const mins = minDiff % 60;
+          const countdownStr = hrs > 0 ? `${hrs} jam ${mins} menit lagi` : `${mins} menit lagi`;
+          bannerBadge.textContent = `NEXT OPS • ${countdownStr.toUpperCase()}`;
+          bannerText.textContent = `${upcomingSession.sessionLabel} • ${upcomingSession.topic} (${dayModeLabel})`;
+        } else {
+          bannerInner.classList.remove('session-now');
+          bannerBadge.textContent = 'SESI HARI INI SELESAI';
+          bannerText.textContent = `Seluruh jadwal OPS ${dayModeLabel} hari ini telah lewat. Pastikan semua laporan & foto sudah tersubmit!`;
+        }
+      }
+    }
+
+    function initOpsReminderEngine() {
+      updateOpsNotifUI();
+      evaluateOpsScheduleAndNotify();
+      if (opsNotifInterval) clearInterval(opsNotifInterval);
+      opsNotifInterval = setInterval(evaluateOpsScheduleAndNotify, 15000);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
+      initOpsReminderEngine();
       bindMobileDockInteractions();
       const now = new Date();
       const localIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
