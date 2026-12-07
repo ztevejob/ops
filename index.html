@@ -12,58 +12,57 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      /* GREEN & ORANGE GRADIENT THEME + BLUE BUTTONS */
-      --bg-base: #f3fdf6;
+      /* BRIGHT IRON MAN ARMOR GRADIENT THEME (50% BRIGHTER: BRIGHT CRIMSON -> WARM GOLD -> SKY CYAN) */
+      --bg-base: #fff5f5;
       --bg-surface: #ffffff;
-      --bg-card: #ffffff;
-      --bg-soft: #f8fef9;
-      --bg-input: #ecfdf5;
-      --border-subtle: #a7f3d0;
-      --border-card: #fed7aa;
-      --text-primary: #052e16;
-      --text-secondary: #1e293b;
-      --text-muted: #4b5563;
+      --bg-card: linear-gradient(155deg, #ffffff 0%, #fffaf2 48%, #fef9e7 76%, #f0f9ff 100%);
+      --bg-soft: linear-gradient(135deg, #fff5f5 0%, #fffbeb 100%);
+      --bg-input: linear-gradient(135deg, #fffaf0 0%, #fef9c3 100%);
+      --border-subtle: #fda4af;
+      --border-card: #fbbf24;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
 
-      /* Aksen Hijau, Orange & Tombol Biru */
-      --sky-bright: #16a34a;
-      --sky-deep: #15803d;
-      --sky-dark: #166534;
-      --sky-light: #dcfce7;
-      --sky-border: #4ade80;
-      --mint-fresh: #10b981;
-      --mint-deep: #059669;
-      --mint-bg: #ecfdf5;
-      --mint-border: #6ee7b7;
-      --orange-bright: #f97316;
-      --orange-deep: #ea580c;
-      --orange-light: #ffedd5;
-      --orange-border: #fdba74;
-      --btn-blue: #2563eb;
-      --btn-blue-light: #3b82f6;
-      --btn-blue-dark: #1d4ed8;
-      --coral-warn: #e11d48;
+      /* Aksen Bright Crimson, Sun Gold & Arc Reactor Sky Blue */
+      --sky-bright: #ef4444;
+      --sky-deep: #dc2626;
+      --sky-dark: #b91c1c;
+      --sky-light: #fee2e2;
+      --sky-border: #fca5a5;
+      --mint-fresh: #f59e0b;
+      --mint-deep: #d97706;
+      --mint-bg: #fefce8;
+      --mint-border: #fde047;
+      --blue-bright: #0ea5e9;
+      --blue-deep: #0284c7;
+      --blue-light: #e0f2fe;
+      --blue-border: #7dd3fc;
+      --coral-warn: #f43f5e;
       --coral-bg: #fff1f2;
       --amber-bg: #fffbeb;
       --amber-text: #b45309;
 
-      --grad-fresh: linear-gradient(135deg, #16a34a 0%, #22c55e 45%, #f97316 100%);
-      --grad-green-orange: linear-gradient(135deg, #15803d 0%, #22c55e 48%, #f97316 100%);
-      --grad-sky: linear-gradient(135deg, #16a34a 0%, #f97316 100%);
-      --grad-mint: linear-gradient(135deg, #059669 0%, #f97316 100%);
-      --grad-blue-btn: linear-gradient(135deg, #1d4ed8 0%, #2563eb 52%, #16a34a 100%);
-      --shadow-card: 0 10px 28px -10px rgba(5, 46, 22, 0.09), 0 2px 10px -2px rgba(249, 115, 22, 0.08);
+      --grad-fresh: linear-gradient(135deg, #dc2626 0%, #ef4444 36%, #f59e0b 66%, #0ea5e9 88%, #38bdf8 100%);
+      --grad-green-blue: linear-gradient(135deg, #dc2626 0%, #ef4444 40%, #f59e0b 70%, #0ea5e9 100%);
+      --grad-sky: linear-gradient(135deg, #b91c1c 0%, #ef4444 44%, #0284c7 80%, #38bdf8 100%);
+      --grad-mint: linear-gradient(135deg, #d97706 0%, #f59e0b 46%, #0ea5e9 84%, #38bdf8 100%);
+      --grad-blue-btn: linear-gradient(135deg, #b91c1c 0%, #ef4444 40%, #0284c7 80%, #38bdf8 100%);
+      --grad-gold-crimson: linear-gradient(135deg, #fff5f5 0%, #fffbeb 48%, #f0f9ff 100%);
+      --grad-arc-blue: linear-gradient(135deg, #0284c7 0%, #0ea5e9 52%, #38bdf8 100%);
+      --shadow-card: 0 12px 28px -8px rgba(239, 68, 68, 0.16), 0 6px 16px -4px rgba(14, 165, 233, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
+      background-color: #fff6f6;
       background-image:
-        linear-gradient(135deg, rgba(220, 252, 231, 0.78) 0%, rgba(240, 253, 244, 0.88) 48%, rgba(255, 237, 213, 0.78) 100%),
-        radial-gradient(circle at 8% 4%, rgba(34, 197, 94, 0.18), transparent 42%),
-        radial-gradient(circle at 92% 6%, rgba(249, 115, 22, 0.16), transparent 42%),
-        radial-gradient(circle at 50% 55%, rgba(251, 146, 60, 0.09), transparent 58%);
+        radial-gradient(circle at 10% 8%, rgba(254, 202, 202, 0.72), transparent 46%),
+        radial-gradient(circle at 88% 10%, rgba(186, 230, 253, 0.75), transparent 48%),
+        radial-gradient(circle at 50% 60%, rgba(254, 240, 138, 0.55), transparent 56%),
+        linear-gradient(160deg, #ffe4e6 0%, #fff7ed 36%, #fefce8 68%, #e0f2fe 100%);
       color: var(--text-primary);
       min-height: 100vh;
       line-height: 1.5;
@@ -76,8 +75,8 @@
       position: sticky;
       top: 0;
       z-index: 95;
-      background: rgba(255, 255, 255, 0.96);
-      border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, #22c55e, #f97316) 1;
+      background: linear-gradient(90deg, rgba(255, 247, 237, 0.98) 0%, rgba(254, 242, 242, 0.98) 45%, rgba(224, 242, 254, 0.98) 100%);
+      border-bottom: 1.5px solid #f59e0b;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
     }
 
@@ -96,7 +95,7 @@
 
     .brand-badge {
       width: 38px; height: 38px; border-radius: 11px; background: var(--grad-fresh);
-      display: grid; place-items: center; box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
+      display: grid; place-items: center; box-shadow: 0 6px 16px rgba(220, 38, 38, 0.38), 0 0 12px rgba(56, 189, 248, 0.25);
       flex-shrink: 0;
     }
 
@@ -104,7 +103,7 @@
 
     .brand-title {
       font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em;
-      background: linear-gradient(90deg, #052e16 0%, #16a34a 52%, #ea580c 100%);
+      background: linear-gradient(90deg, #450a0a 0%, #dc2626 48%, #0284c7 85%, #38bdf8 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
 
@@ -120,8 +119,8 @@
 
     .desktop-nav-pill {
       display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px;
-      border-radius: 999px; background: #f1f5f9;
-      border: 1.5px solid #cbd5e1;
+      border-radius: 999px; background: linear-gradient(90deg, #fef2f2 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
     }
 
     .nav-tab {
@@ -132,12 +131,12 @@
       touch-action: manipulation;
     }
 
-    .nav-tab svg { width: 15px; height: 15px; color: #2563eb; flex-shrink: 0; }
-    .nav-tab:hover:not(.active) { color: #1e3a8a; background: #dbeafe; }
+    .nav-tab svg { width: 15px; height: 15px; color: #dc2626; flex-shrink: 0; }
+    .nav-tab:hover:not(.active) { color: #7f1d1d; background: #fef3c7; }
     .nav-tab.active {
-      background: var(--grad-blue-btn);
+      background: var(--grad-sky);
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.34);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.34);
     }
     .nav-tab.active svg { color: #ffffff; }
 
@@ -145,19 +144,19 @@
 
     .btn-refresh-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
-      border-radius: 999px; border: 1.5px solid #93c5fd;
-      background: #dbeafe;
-      color: #1d4ed8; font-family: inherit;
+      border-radius: 999px; border: 1.5px solid #f59e0b;
+      background: linear-gradient(135deg, #fef2f2, #fef3c7);
+      color: #991b1b; font-family: inherit;
       font-size: 0.79rem; font-weight: 800; cursor: pointer;
       transition: background-color 0.16s ease, color 0.16s ease;
       white-space: nowrap; touch-action: manipulation;
     }
 
-    .btn-refresh-pill svg { color: #2563eb; flex-shrink: 0; }
+    .btn-refresh-pill svg { color: #dc2626; flex-shrink: 0; }
 
     .btn-refresh-pill:hover {
-      border-color: #1d4ed8;
-      background: var(--grad-blue-btn);
+      border-color: #dc2626;
+      background: var(--grad-sky);
       color: #ffffff;
     }
     .btn-refresh-pill:hover svg { color: #ffffff; }
@@ -165,23 +164,23 @@
 
     .btn-xlsx-pill {
       display: inline-flex; align-items: center; gap: 7px; padding: 8px 15px;
-      border-radius: 999px; border: 1.5px solid #60a5fa;
-      background: var(--grad-blue-btn);
+      border-radius: 999px; border: 1.5px solid #fbbf24;
+      background: var(--grad-mint);
       color: #ffffff; font-family: inherit;
       font-size: 0.8rem; font-weight: 800; cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.32);
       white-space: nowrap; touch-action: manipulation;
     }
     .btn-xlsx-pill:hover {
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.38);
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.42);
     }
 
     .status-gauge-pill {
       display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px 4px 6px;
-      border-radius: 999px; border: 1.5px solid #6ee7b7;
-      background: #ecfdf5;
+      border-radius: 999px; border: 1.5px solid #f59e0b;
+      background: linear-gradient(135deg, #fffbeb, #fef2f2);
       white-space: nowrap;
     }
 
@@ -194,9 +193,9 @@
     }
     .gauge-pct { position: absolute; font-size: 0.52rem; font-weight: 800; color: #0f172a; letter-spacing: -0.03em; }
     .status-text-block { display: flex; flex-direction: column; line-height: 1.15; }
-    .status-main { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 800; color: #047857; }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.6); }
-    .status-dot.loading { background: #16a34a; box-shadow: 0 0 6px rgba(2, 132, 199, 0.6); animation: pulse 1s infinite; }
+    .status-main { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 800; color: #991b1b; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 9px rgba(56, 189, 248, 0.95); }
+    .status-dot.loading { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.75); animation: pulse 1s infinite; }
     .status-dot.error { background: #e11d48; box-shadow: 0 0 6px rgba(225, 29, 72, 0.6); }
     .status-sub { font-size: 0.63rem; color: #475569; font-weight: 600; }
 
@@ -204,8 +203,8 @@
 
     /* FILTER GLOBAL */
     .filter-panel {
-      background: #ffffff;
-      border: 1.5px solid #a7f3d0;
+      background: var(--grad-gold-crimson);
+      border: 1.5px solid #f59e0b;
       border-radius: 20px; padding: 14px 16px; margin-bottom: 18px;
       box-shadow: var(--shadow-card);
     }
@@ -216,13 +215,13 @@
     .filter-item label {
       display: flex; align-items: center; gap: 6px; font-size: 0.7rem;
       font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
-      color: #15803d; margin-bottom: 5px;
+      color: #991b1b; margin-bottom: 5px;
     }
 
     .filter-select, .filter-input {
       width: 100%; padding: 9px 12px; border-radius: 12px;
-      border: 1.5px solid #fdba74;
-      background: #f0fdf4;
+      border: 1.5px solid #fbbf24;
+      background: #fffbeb;
       color: #0f172a; font-family: inherit;
       font-size: 0.83rem; font-weight: 600; outline: none;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
@@ -230,18 +229,18 @@
 
     .filter-select::placeholder, .filter-input::placeholder { color: #64748b; }
     .filter-select:focus, .filter-input:focus {
-      border-color: #16a34a; background: #ffffff; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+      border-color: #dc2626; background: #ffffff; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
     }
 
     .btn-reset-filter {
       width: 100%; padding: 9px 14px; border-radius: 12px;
-      border: 1.5px solid #93c5fd; background: #dbeafe;
-      color: #1d4ed8; font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      border: 1.5px solid #f59e0b; background: linear-gradient(135deg, #fef2f2, #fef3c7);
+      color: #991b1b; font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
       transition: background-color 0.16s ease, color 0.16s ease;
       touch-action: manipulation;
     }
 
-    .btn-reset-filter:hover { background: var(--grad-blue-btn); border-color: #1d4ed8; color: #ffffff; }
+    .btn-reset-filter:hover { background: var(--grad-sky); border-color: #dc2626; color: #ffffff; }
 
     /* ISOLASI TAB */
     .tab-view { display: none !important; }
@@ -249,7 +248,7 @@
 
     .card {
       background: var(--bg-card);
-      border: 1.5px solid #fed7aa;
+      border: 1.5px solid #f59e0b;
       border-radius: 22px; padding: 20px; box-shadow: var(--shadow-card);
     }
 
@@ -257,14 +256,14 @@
     .card-title { font-size: 1.02rem; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px; }
     .card-badge {
       font-size: 0.72rem; font-weight: 800; padding: 4px 11px; border-radius: 999px;
-      background: #dcfce7;
-      color: #15803d; border: 1px solid #fdba74;
+      background: linear-gradient(135deg, #fef2f2, #fef3c7);
+      color: #991b1b; border: 1px solid #f59e0b;
     }
 
     /* BANNER & KONFIRMASI ATURAN OPS */
     .tnc-box {
-      background: linear-gradient(135deg, #dcfce7 0%, #f0fdf4 50%, #ffedd5 100%);
-      border: 1.5px solid #fdba74;
+      background: linear-gradient(135deg, #dc2626 0%, #ef4444 42%, #f59e0b 72%, #0284c7 100%);
+      border: 1.5px solid #fbbf24;
       border-radius: 18px;
       padding: 16px 18px;
       margin-bottom: 16px;
@@ -274,7 +273,7 @@
     .tnc-title {
       font-size: 0.88rem;
       font-weight: 800;
-      color: #0f172a;
+      color: #ffffff;
       margin-bottom: 10px;
       display: flex;
       flex-wrap: wrap;
@@ -293,8 +292,8 @@
     .tnc-rule-card {
       padding: 12px 13px;
       border-radius: 14px;
-      background: #ffffff;
-      border: 1px solid #bae6fd;
+      background: linear-gradient(160deg, #ffffff 0%, #fffbeb 65%, #fef3c7 100%);
+      border: 1px solid #fbbf24;
       font-size: 0.77rem;
       color: #334155;
       line-height: 1.48;
@@ -303,7 +302,7 @@
     .tnc-rule-card h4 {
       font-size: 0.75rem;
       font-weight: 800;
-      color: #16a34a;
+      color: #991b1b;
       margin-bottom: 5px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -326,13 +325,13 @@
       padding: 11px 14px;
       border-radius: 13px;
       background: #ffffff;
-      border: 1.5px solid #4ade80;
+      border: 1.5px solid #f59e0b;
       transition: background-color 0.16s ease, border-color 0.16s ease;
     }
 
     .tnc-consent-bar.accepted {
-      background: #ecfdf5;
-      border-color: #10b981;
+      background: #fefce8;
+      border-color: #eab308;
     }
 
     .tnc-checkbox-label {
@@ -351,7 +350,7 @@
       width: 19px;
       height: 19px;
       margin-top: 1px;
-      accent-color: #16a34a;
+      accent-color: #dc2626;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -361,9 +360,9 @@
       font-weight: 800;
       padding: 4px 11px;
       border-radius: 999px;
-      background: #dcfce7;
-      color: #15803d;
-      border: 1px solid #fdba74;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
       white-space: nowrap;
     }
 
@@ -386,13 +385,13 @@
 
     .auto-tag {
       font-size: 0.66rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
-      background: #dcfce7; color: #15803d; border: 1px solid #fdba74;
+      background: linear-gradient(135deg, #fef2f2, #fef3c7); color: #991b1b; border: 1px solid #f59e0b;
       white-space: nowrap;
     }
 
     .blue-input {
       width: 100%; padding: 11px 14px; border-radius: 13px;
-      border: 1.5px solid #4ade80;
+      border: 1.5px solid #f59e0b;
       background: #ecfdf5;
       color: #0f172a; font-family: inherit;
       font-size: 0.88rem; font-weight: 600; outline: none;
@@ -401,12 +400,12 @@
 
     .blue-input::placeholder { color: #64748b; }
     .blue-input:focus {
-      border-color: #16a34a;
+      border-color: #dc2626;
       background: #ffffff;
-      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.22);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.20);
     }
     .blue-input[readonly] {
-      background: #f1f5f9;
+      background: linear-gradient(90deg, #fef2f2 0%, #fef3c7 100%);
       color: #334155;
       border-color: #cbd5e1;
       cursor: not-allowed;
@@ -414,31 +413,31 @@
 
     .autocomplete-list {
       position: absolute; top: calc(100% + 4px); left: 0; right: 0; max-height: 250px;
-      overflow-y: auto; background: #ffffff; border: 1.5px solid #16a34a;
+      overflow-y: auto; background: #ffffff; border: 1.5px solid #dc2626;
       border-radius: 14px; box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16); z-index: 60; display: none;
     }
 
     .autocomplete-list.show { display: block; }
     .ac-item { padding: 10px 14px; cursor: pointer; border-bottom: 1px solid #e2e8f0; }
     .ac-item:last-child { border-bottom: none; }
-    .ac-item:hover { background: #dcfce7; }
+    .ac-item:hover { background: #fef3c7; }
     .ac-name { font-size: 0.88rem; font-weight: 800; color: #0f172a; }
-    .ac-meta { font-size: 0.73rem; color: #15803d; margin-top: 2px; font-weight: 600; }
+    .ac-meta { font-size: 0.73rem; color: #991b1b; margin-top: 2px; font-weight: 600; }
     .ac-empty { padding: 12px 14px; font-size: 0.8rem; color: #475569; }
 
     .blue-stepper {
       display: flex; align-items: center;
       background: #ecfdf5;
-      border: 1.5px solid #4ade80; border-radius: 13px; padding: 4px;
+      border: 1.5px solid #f59e0b; border-radius: 13px; padding: 4px;
     }
 
     .blue-stepper-btn {
-      width: 38px; height: 36px; border-radius: 10px; border: 1px solid #93c5fd;
-      background: #dbeafe; color: #1d4ed8;
+      width: 38px; height: 36px; border-radius: 10px; border: 1px solid #f59e0b;
+      background: #fef3c7; color: #991b1b;
       font-size: 1.15rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
     }
 
-    .blue-stepper-btn:hover { background: var(--grad-blue-btn); color: #ffffff; border-color: #1d4ed8; }
+    .blue-stepper-btn:hover { background: var(--grad-sky); color: #ffffff; border-color: #dc2626; }
 
     .blue-stepper-input {
       flex: 1; text-align: center; background: transparent; border: none;
@@ -446,40 +445,40 @@
     }
 
     .blue-photo-box {
-      border: 1.5px dashed #4ade80; border-radius: 16px;
+      border: 1.5px dashed #f59e0b; border-radius: 16px;
       padding: 16px; text-align: center;
-      background: #f0fdf4;
+      background: linear-gradient(135deg, #fff7ed, #fef2f2);
     }
 
     .mobile-upload-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 8px; }
 
     .btn-blue-action {
       display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px;
-      border-radius: 12px; border: 1.5px solid #1d4ed8;
-      background: var(--grad-blue-btn); color: #ffffff; font-family: inherit;
+      border-radius: 12px; border: 1.5px solid #991b1b;
+      background: var(--grad-sky); color: #ffffff; font-family: inherit;
       font-size: 0.8rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28); touch-action: manipulation;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28); touch-action: manipulation;
     }
 
     .btn-blue-outline {
       display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px;
-      border-radius: 12px; border: 1.5px solid #60a5fa;
-      background: #ecfdf5; color: #1d4ed8; font-family: inherit;
+      border-radius: 12px; border: 1.5px solid #f59e0b;
+      background: #ffffff; color: #991b1b; font-family: inherit;
       font-size: 0.8rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
     }
 
-    .btn-blue-outline:hover { background: #dbeafe; }
+    .btn-blue-outline:hover { background: #fef3c7; }
 
-    .photo-preview { max-height: 180px; border-radius: 12px; margin-top: 10px; display: none; object-fit: cover; border: 1.5px solid #4ade80; }
+    .photo-preview { max-height: 180px; border-radius: 12px; margin-top: 10px; display: none; object-fit: cover; border: 1.5px solid #f59e0b; }
 
     .validation-hint {
-      font-size: 0.76rem; font-weight: 700; color: #15803d;
-      background: #dcfce7; border: 1.5px solid #fdba74;
+      font-size: 0.76rem; font-weight: 700; color: #991b1b;
+      background: #fef2f2; border: 1.5px solid #fca5a5;
       padding: 9px 12px; border-radius: 11px; margin-top: 4px;
       line-height: 1.45;
     }
     .validation-hint.ready {
-      color: #065f46; background: #ecfdf5; border-color: #6ee7b7;
+      color: #7f1d1d; background: #fef3c7; border-color: #f59e0b;
     }
     .validation-hint.duplicate {
       color: #9f1239; background: #fff1f2; border-color: #fda4af;
@@ -487,9 +486,9 @@
 
     .btn-submit {
       width: 100%; padding: 14px 20px; border-radius: 14px; border: none;
-      background: var(--grad-blue-btn); color: #ffffff; font-family: inherit;
+      background: var(--grad-fresh); color: #ffffff; font-family: inherit;
       font-size: 0.95rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.30); margin-top: 6px;
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.34); margin-top: 6px;
       transition: opacity 0.16s ease, transform 0.14s ease; touch-action: manipulation;
     }
 
@@ -499,8 +498,8 @@
 
     /* KALENDER BULANAN BUKTI SUBMIT */
     .proof-cal-card {
-      background: #ffffff;
-      border: 1.5px solid #a7f3d0; border-radius: 22px; padding: 20px;
+      background: var(--bg-card);
+      border: 1.5px solid #f59e0b; border-radius: 22px; padding: 20px;
       box-shadow: var(--shadow-card);
     }
 
@@ -508,7 +507,7 @@
 
     .cal-weekdays {
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px;
-      text-align: center; font-size: 0.71rem; font-weight: 800; color: #16a34a;
+      text-align: center; font-size: 0.71rem; font-weight: 800; color: #991b1b;
       margin-bottom: 8px;
     }
 
@@ -523,8 +522,8 @@
 
     .cal-day-cell.empty { background: transparent; border-color: transparent; }
     .cal-day-cell.has-submit {
-      background: linear-gradient(145deg, #dcfce7, #ffedd5);
-      border-color: #fb923c;
+      background: linear-gradient(145deg, #fef2f2, #fef3c7);
+      border-color: #f59e0b;
     }
 
     .cal-day-num { font-weight: 800; color: #0f172a; line-height: 1; }
@@ -534,16 +533,16 @@
     }
 
     .btn-lihat-proof {
-      margin-top: 3px; padding: 2px 7px; border-radius: 6px; border: 1px solid #60a5fa;
-      background: #ecfdf5; color: #1d4ed8;
+      margin-top: 3px; padding: 2px 7px; border-radius: 6px; border: 1px solid #4ade80;
+      background: #ffffff; color: #991b1b;
       font-family: inherit; font-size: 0.62rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
     }
 
-    .btn-lihat-proof:hover { background: var(--grad-blue-btn); color: #ffffff; border-color: #1d4ed8; }
+    .btn-lihat-proof:hover { background: var(--grad-sky); color: #ffffff; border-color: #dc2626; }
 
     .proof-detail-box {
       margin-top: 14px; padding: 14px; border-radius: 16px;
-      background: #f8fafc; border: 1.5px solid #a7f3d0;
+      background: #f8fafc; border: 1.5px solid #f59e0b;
     }
 
     /* KEDISIPLINAN */
@@ -555,20 +554,20 @@
     .disc-pill-info {
       display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
       padding: 6px 13px; border-radius: 999px;
-      background: #dcfce7;
-      border: 1px solid #fdba74;
-      font-size: 0.78rem; font-weight: 700; color: #15803d;
+      background: linear-gradient(135deg, #fef2f2, #fef3c7);
+      border: 1px solid #f59e0b;
+      font-size: 0.78rem; font-weight: 700; color: #991b1b;
     }
 
     .btn-copy-wa {
       display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px;
-      border-radius: 12px; border: 1.5px solid #60a5fa;
-      background: #dbeafe; color: #1d4ed8;
+      border-radius: 12px; border: 1.5px solid #f59e0b;
+      background: #dcfce7; color: #15803d;
       font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
       white-space: nowrap; touch-action: manipulation;
     }
 
-    .btn-copy-wa:hover { background: var(--grad-blue-btn); color: #ffffff; border-color: #1d4ed8; }
+    .btn-copy-wa:hover { background: var(--grad-sky); color: #ffffff; border-color: #dc2626; }
 
     .disc-filter-grid {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
@@ -578,8 +577,8 @@
 
     .disc-stat-card {
       border-radius: 18px; padding: 16px 18px;
-      background: #f8fafc;
-      border: 1.5px solid #a7f3d0;
+      background: linear-gradient(145deg, #fffbeb 0%, #fef2f2 100%);
+      border: 1.5px solid #f59e0b;
       position: relative; overflow: hidden;
     }
     .disc-stat-card::before {
@@ -617,19 +616,19 @@
     .dash-6kpi { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
 
     .kpi-card {
-      background: #f8fafc;
-      border: 1.5px solid #a7f3d0;
+      background: linear-gradient(150deg, #fffdf7 0%, #fef2f2 60%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
       border-radius: 18px; padding: 15px; position: relative; overflow: hidden;
     }
     .kpi-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: var(--grad-fresh); }
 
     .kpi-label { font-size: 0.72rem; font-weight: 700; color: #475569; margin-bottom: 5px; }
     .kpi-value { font-size: 1.52rem; font-weight: 800; letter-spacing: -0.02em; color: #0f172a; }
-    .kpi-sub { font-size: 0.71rem; color: #15803d; margin-top: 3px; font-weight: 700; }
+    .kpi-sub { font-size: 0.71rem; color: #991b1b; margin-top: 3px; font-weight: 700; }
 
     .fair-table-card {
-      background: #f8fafc;
-      border: 1.5px solid #a7f3d0;
+      background: linear-gradient(150deg, #fffdf7 0%, #fff7ed 55%, #fef2f2 100%);
+      border: 1.5px solid #f59e0b;
       border-radius: 18px;
       padding: 16px;
       margin-bottom: 16px;
@@ -647,42 +646,42 @@
     /* MATRIKS & RIWAYAT */
     .subtab-pills { display: inline-flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .subtab-btn {
-      padding: 8px 16px; border-radius: 999px; border: 1.5px solid #93c5fd;
-      background: #ecfdf5; color: #1d4ed8; font-family: inherit;
+      padding: 8px 16px; border-radius: 999px; border: 1.5px solid #fbbf24;
+      background: #fffbeb; color: #15803d; font-family: inherit;
       font-size: 0.8rem; font-weight: 800; cursor: pointer; touch-action: manipulation;
     }
-    .subtab-btn.active { background: var(--grad-blue-btn); color: #ffffff; border-color: #1d4ed8; }
+    .subtab-btn.active { background: var(--grad-sky); color: #ffffff; border-color: #dc2626; }
 
     .progress-mini-wrap { width: 120px; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-top: 4px; }
     .progress-mini-bar { height: 100%; background: var(--grad-fresh); border-radius: 999px; }
 
     .table-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .search-input {
-      padding: 9px 14px; border-radius: 12px; border: 1.5px solid #fdba74;
-      background: #f0fdf4; color: #0f172a; font-family: inherit; font-size: 0.84rem; font-weight: 600; min-width: 260px; outline: none;
+      padding: 9px 14px; border-radius: 12px; border: 1.5px solid #fbbf24;
+      background: #fffbeb; color: #0f172a; font-family: inherit; font-size: 0.84rem; font-weight: 600; min-width: 260px; outline: none;
     }
     .search-input::placeholder { color: #64748b; }
-    .search-input:focus { background: #ffffff; border-color: #16a34a; }
+    .search-input:focus { background: #ffffff; border-color: #dc2626; }
 
     .table-wrap {
       overflow-x: auto;
       border-radius: 14px;
-      border: 1.5px solid #a7f3d0;
+      border: 1.5px solid #f59e0b;
       background: #ffffff;
       -webkit-overflow-scrolling: touch;
     }
     table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
     th {
-      background: linear-gradient(90deg, #dcfce7 0%, #ffedd5 100%);
-      color: #052e16; font-weight: 800;
+      background: linear-gradient(180deg, #fef2f2, #fef3c7);
+      color: #991b1b; font-weight: 800;
       text-transform: uppercase; font-size: 0.69rem; letter-spacing: 0.04em;
-      padding: 11px 12px; text-align: left; border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, #22c55e, #f97316) 1; white-space: nowrap;
+      padding: 11px 12px; text-align: left; border-bottom: 1.5px solid #f59e0b; white-space: nowrap;
     }
     td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; color: #1e293b; vertical-align: middle; white-space: nowrap; }
-    tr:hover td { background: #f0fdf4; }
+    tr:hover td { background: #fffbeb; }
     tr.total-row td {
-      background: linear-gradient(90deg, #dcfce7, #ffedd5);
-      border-top: 2px solid #f97316;
+      background: linear-gradient(90deg, #fef2f2, #fef3c7);
+      border-top: 2px solid #f59e0b;
       font-weight: 800;
       color: #0f172a;
     }
@@ -693,7 +692,7 @@
     .pill-miss { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-    .gallery-card { background: #ffffff; border: 1.5px solid #a7f3d0; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
+    .gallery-card { background: linear-gradient(160deg, #ffffff 0%, #fff7ed 60%, #fef3c7 100%); border: 1.5px solid #f59e0b; border-radius: 18px; overflow: hidden; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
     .gallery-thumb-wrap { position: relative; overflow: hidden; cursor: zoom-in; background: #e2e8f0; }
     .gallery-thumb { width: 100%; height: 185px; background: #e2e8f0; object-fit: cover; display: block; transition: transform 0.22s ease; }
     .gallery-thumb-wrap:hover .gallery-thumb { transform: scale(1.04); }
@@ -717,7 +716,7 @@
     .lightbox-overlay.show { display: flex; animation: fadeIn 0.16s ease; }
     .lightbox-dialog {
       position: relative; max-width: 960px; width: 100%; max-height: 92vh;
-      background: #0f172a; border: 1.5px solid #4ade80; border-radius: 20px;
+      background: #0f172a; border: 1.5px solid #f59e0b; border-radius: 20px;
       overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       display: flex; flex-direction: column;
     }
@@ -730,7 +729,7 @@
     .lightbox-sub { font-size: 0.74rem; color: #94a3b8; font-weight: 600; }
     .lightbox-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .lightbox-btn-drive {
-      padding: 6px 12px; border-radius: 999px; background: var(--grad-blue-btn);
+      padding: 6px 12px; border-radius: 999px; background: var(--grad-sky);
       color: #ffffff; font-size: 0.74rem; font-weight: 800; text-decoration: none;
     }
     .lightbox-btn-close {
@@ -753,21 +752,21 @@
     .gallery-body { padding: 13px 15px; }
     .gallery-store { font-size: 0.86rem; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
     .gallery-meta { font-size: 0.75rem; color: #475569; margin-bottom: 8px; font-weight: 600; }
-    .gallery-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 800; color: #16a34a; text-decoration: none; }
-    .gallery-link:hover { color: #15803d; text-decoration: underline; }
+    .gallery-link { display: inline-flex; align-items: center; gap: 5px; font-size: 0.76rem; font-weight: 800; color: #b91c1c; text-decoration: none; }
+    .gallery-link:hover { color: #7f1d1d; text-decoration: underline; }
 
     /* IPHONE / MOBILE FLOATING BOTTOM DOCK */
     .iphone-bottom-dock { display: none; }
 
     .toast {
       position: fixed; bottom: 22px; right: 22px; padding: 13px 18px; border-radius: 14px;
-      background: #0f172a; border: 1.5px solid #4ade80; color: #ffffff;
+      background: #0f172a; border: 1.5px solid #f59e0b; color: #ffffff;
       font-size: 0.85rem; font-weight: 700; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.25);
       transform: translateY(150%); opacity: 0; transition: transform 0.24s ease, opacity 0.24s ease; z-index: 120;
     }
     .toast.show { transform: translateY(0); opacity: 1; }
 
-    .footer-credit { text-align: center; margin-top: 28px; font-size: 0.76rem; color: #475569; font-weight: 600; }
+    .footer-credit { text-align: center; margin-top: 28px; font-size: 0.78rem; color: #7f1d1d; font-weight: 700; }
 
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
@@ -816,8 +815,8 @@
         padding: 5px;
         border-radius: 20px;
         background: #ffffff;
-        border: 1.5px solid #fdba74;
-        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+        border: 1.5px solid #f59e0b;
+        box-shadow: 0 10px 26px rgba(69, 10, 10, 0.35);
         z-index: 999;
         touch-action: manipulation;
         pointer-events: auto;
@@ -852,7 +851,7 @@
       }
 
       .dock-btn:active {
-        background: #dbeafe;
+        background: #fef3c7;
       }
 
       .dock-btn svg,
@@ -867,14 +866,14 @@
         display: block;
         width: 20px;
         height: 20px;
-        color: #2563eb;
+        color: #dc2626;
         flex-shrink: 0;
       }
 
       .dock-btn.active {
-        background: var(--grad-blue-btn);
+        background: var(--grad-sky);
         color: #ffffff;
-        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.32);
+        box-shadow: 0 4px 10px rgba(220, 38, 38, 0.35);
       }
 
       .dock-btn.active svg {
@@ -972,9 +971,9 @@
               <svg viewBox="0 0 32 32">
                 <defs>
                   <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#16a34a" />
-                    <stop offset="55%" stop-color="#84cc16" />
-                    <stop offset="100%" stop-color="#f97316" />
+                    <stop offset="0%" stop-color="#991b1b" />
+                    <stop offset="55%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#38bdf8" />
                   </linearGradient>
                 </defs>
                 <circle class="gauge-track" cx="16" cy="16" r="12"></circle>
@@ -1230,7 +1229,7 @@
                     </button>
                   </div>
 
-                  <div id="photoPrompt" style="font-size:0.78rem; color:#15803d; font-weight:600;">
+                  <div id="photoPrompt" style="font-size:0.78rem; color:#991b1b; font-weight:600;">
                     Pilih <strong>Ambil Kamera</strong> untuk memotret langsung atau <strong>Pilih File / Galeri</strong>.
                   </div>
                   <img id="photoPreview" class="photo-preview" alt="Preview Foto OPS" />
@@ -1255,13 +1254,13 @@
 
           <div class="cal-filter-row">
             <div>
-              <label style="font-size:0.68rem;font-weight:800;color:#15803d;display:block;margin-bottom:4px;">BULAN AKTIF</label>
+              <label style="font-size:0.68rem;font-weight:800;color:#991b1b;display:block;margin-bottom:4px;">BULAN AKTIF</label>
               <select id="calMonthFilter" class="filter-select" onchange="renderSubmitProofCalendar()"></select>
             </div>
           </div>
 
           <p style="font-size:0.75rem; color:var(--text-secondary); margin-bottom:10px;">
-            Tanggal berarsir hijau memiliki bukti submit OPS berdasarkan email aktif. Klik <strong>Lihat</strong> untuk memeriksa detail.
+            Tanggal berarsir merah-emas memiliki bukti submit OPS berdasarkan email aktif. Klik <strong>Lihat</strong> untuk memeriksa detail.
           </p>
 
           <div class="cal-weekdays">
@@ -1334,7 +1333,7 @@
 
         <div class="fair-table-card">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;">
-            <span style="font-size:0.84rem; font-weight:800; color:#15803d; text-transform:uppercase; letter-spacing:0.04em;">
+            <span style="font-size:0.84rem; font-weight:800; color:#991b1b; text-transform:uppercase; letter-spacing:0.04em;">
               Konversi &amp; Unit Terjual per Topik OPS
             </span>
             <span style="font-size:0.73rem; color:var(--text-secondary);">Conv. Rate, Closing Rate &amp; Kontribusi Unit per Topik</span>
@@ -1363,7 +1362,7 @@
 
         <div class="fair-table-card" style="margin-bottom:0;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-            <span style="font-size:0.84rem; font-weight:800; color:#15803d; text-transform:uppercase; letter-spacing:0.04em;">
+            <span style="font-size:0.84rem; font-weight:800; color:#991b1b; text-transform:uppercase; letter-spacing:0.04em;">
               Metrik Konversi Objektif OPS
             </span>
             <span style="font-size:0.73rem; color:var(--text-secondary);">Evaluasi performa sesi berpenonton secara adil</span>
@@ -1386,7 +1385,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div style="font-size:0.7rem; font-weight:800; color:#16a34a; text-transform:uppercase;">Minat Materi OPS</div>
+              <div style="font-size:0.7rem; font-weight:800; color:#dc2626; text-transform:uppercase;">Minat Materi OPS</div>
               <h3 class="card-title">Proporsi Topik OPS (%)</h3>
             </div>
             <span class="card-badge" id="dashTotalSessionsBadge">0 Sesi</span>
@@ -1397,7 +1396,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div style="font-size:0.7rem; font-weight:800; color:#16a34a; text-transform:uppercase;">Daya Tarik Materi</div>
+              <div style="font-size:0.7rem; font-weight:800; color:#dc2626; text-transform:uppercase;">Daya Tarik Materi</div>
               <h3 class="card-title">Rata-rata Peserta per Topik OPS</h3>
             </div>
             <span class="card-badge">Avg Pax / Sesi</span>
@@ -1408,7 +1407,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div style="font-size:0.7rem; font-weight:800; color:#16a34a; text-transform:uppercase;">Preferensi Produk</div>
+              <div style="font-size:0.7rem; font-weight:800; color:#dc2626; text-transform:uppercase;">Preferensi Produk</div>
               <h3 class="card-title">Porsi Produk yang Diminati</h3>
             </div>
             <span class="card-badge" id="dashProductsBadge">0 Minat</span>
@@ -1419,7 +1418,7 @@
         <div class="card">
           <div class="card-header">
             <div>
-              <div style="font-size:0.7rem; font-weight:800; color:#16a34a; text-transform:uppercase;">Peringkat Store</div>
+              <div style="font-size:0.7rem; font-weight:800; color:#dc2626; text-transform:uppercase;">Peringkat Store</div>
               <h3 class="card-title">Top Store OPS (Total Peserta)</h3>
             </div>
             <span class="card-badge">Top 7 Store</span>
@@ -1446,7 +1445,7 @@
           </div>
 
           <div style="display:flex; flex-wrap:wrap; gap:10px; font-size:0.74rem; color:#334155; font-weight:700;">
-            <span style="color:#059669;">● Optimal (≥50% Target)</span>
+            <span style="color:#b45309;">● Optimal (≥50% Target)</span>
             <span style="color:#d97706;">● Berjalan (&lt;50% Target)</span>
             <span style="color:#e11d48;">● Belum Jalan (0 Sesi)</span>
           </div>
@@ -1456,12 +1455,12 @@
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
             <input type="text" id="logSearchInput" class="search-input" placeholder="Cari store, presenter, atau topik OPS..." oninput="renderMatrixAndLog()" />
             <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.82rem; font-weight:700; color:#0f172a; cursor:pointer;">
-              <input type="checkbox" id="onlyZeroSessionCheck" onchange="renderMatrixAndLog()" style="accent-color:#16a34a;" />
+              <input type="checkbox" id="onlyZeroSessionCheck" onchange="renderMatrixAndLog()" style="accent-color:#dc2626;" />
               <span>Hanya Store Belum Jalan (0 Sesi)</span>
             </label>
           </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
-            <span id="matrixShownCount" style="font-size:0.78rem; font-weight:800; color:#15803d;">Menampilkan 0 data</span>
+            <span id="matrixShownCount" style="font-size:0.78rem; font-weight:800; color:#991b1b;">Menampilkan 0 data</span>
             <button type="button" class="btn-xlsx-pill" onclick="exportWorkbookXLSX()">Export Excel (.xlsx)</button>
           </div>
         </div>
@@ -1577,7 +1576,7 @@
             <span class="legend-dot"><span class="day-cell-badge day-cell-warn">1-2</span> Berjalan Sebagian</span>
             <span class="legend-dot"><span class="day-cell-badge day-cell-miss">0</span> Belum Jalan (0 Sesi)</span>
           </div>
-          <span id="discShownSummary" style="font-weight:800; color:#15803d;">Menampilkan 106 store • 0 sesi</span>
+          <span id="discShownSummary" style="font-weight:800; color:#991b1b;">Menampilkan 106 store • 0 sesi</span>
         </div>
 
         <div class="mobile-scroll-hint" aria-hidden="true">
@@ -2651,16 +2650,16 @@
 
       box.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span style="font-size:0.8rem; font-weight:800; color:#15803d;">Bukti Submit ${escapeHtml(activeEmailKey)} • ${escapeHtml(isoDate)}</span>
+          <span style="font-size:0.8rem; font-weight:800; color:#991b1b;">Bukti Submit ${escapeHtml(activeEmailKey)} • ${escapeHtml(isoDate)}</span>
           <span class="card-badge">${items.length} Laporan</span>
         </div>
         <div style="display:grid; gap:8px; max-height:220px; overflow-y:auto;">
           ${items.map(it => `
-            <div style="padding:9px 11px; border-radius:11px; background:#ffffff; border:1px solid #bae6fd; font-size:0.76rem;">
+            <div style="padding:9px 11px; border-radius:11px; background:#ffffff; border:1px solid #f59e0b; font-size:0.76rem;">
               <div style="font-weight:800; color:#0f172a;">${escapeHtml(it.store)} — ${escapeHtml(it.presenterName)}</div>
               <div style="color:#475569; margin:2px 0; font-weight:600;">${escapeHtml(it.session)} • ${escapeHtml(it.topic)}</div>
               <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-                <span style="color:#059669; font-weight:800;">${it.totalParticipants} Pax • ${it.unitsSold} Unit • ${escapeHtml(it.interestedProducts || '-')}</span>
+                <span style="color:#b45309; font-weight:800;">${it.totalParticipants} Pax • ${it.unitsSold} Unit • ${escapeHtml(it.interestedProducts || '-')}</span>
                 ${it.photoUrl
                   ? `<a href="${escapeAttr(it.photoUrl)}" target="_blank" rel="noopener" class="gallery-link">Buka Bukti Foto ↗</a>`
                   : `<span style="color:#64748b;">Tanpa foto</span>`}
@@ -2734,8 +2733,8 @@
         </div>
         <div class="disc-stat-card done">
           <div class="kpi-label">✓ Sudah Jalan OPS</div>
-          <div class="kpi-value" style="color:#065f46;">${doneStoresCount} Store (${donePct}%)</div>
-          <div class="kpi-sub" style="color:#047857;">Minimal 1 sesi OPS tercatat</div>
+          <div class="kpi-value" style="color:#7f1d1d;">${doneStoresCount} Store (${donePct}%)</div>
+          <div class="kpi-sub" style="color:#991b1b;">Minimal 1 sesi OPS tercatat</div>
         </div>
         <div class="disc-stat-card pending">
           <div class="kpi-label">✕ Belum Jalan OPS (0 Sesi)</div>
@@ -2788,8 +2787,8 @@
           let cells = `
             <td style="font-weight:700;color:#64748b;">${idx + 1}</td>
             <td style="font-weight:800;color:#0f172a;">${escapeHtml(p.name)}</td>
-            <td style="font-weight:700;color:#15803d;">${escapeHtml(p.store)}</td>
-            <td style="font-weight:800;color:#059669;">${p.logs.length}</td>
+            <td style="font-weight:700;color:#991b1b;">${escapeHtml(p.store)}</td>
+            <td style="font-weight:800;color:#b45309;">${p.logs.length}</td>
           `;
           for (let d = 1; d <= daysInMonth; d++) {
             const cnt = p.dayCounts[d] || 0;
@@ -2828,7 +2827,7 @@
         let cells = `
           <td style="font-weight:700;color:#64748b;">${idx + 1}</td>
           <td style="font-weight:800;color:#0f172a;">${escapeHtml(row.store)}</td>
-          <td style="font-weight:800;color:#059669;">${row.totalSessions}</td>
+          <td style="font-weight:800;color:#b45309;">${row.totalSessions}</td>
         `;
 
         for (let d = 1; d <= daysInMonth; d++) {
@@ -2917,12 +2916,12 @@
         <tr>
           <td style="font-weight:800;color:#0f172a;">${escapeHtml(r.topic)}</td>
           <td style="text-align:right;font-weight:700;">${r.totalSessions}</td>
-          <td style="text-align:right;color:#15803d;font-weight:700;">${r.activeSessions}</td>
+          <td style="text-align:right;color:#991b1b;font-weight:700;">${r.activeSessions}</td>
           <td style="text-align:right;font-weight:700;">${r.totalPax}</td>
-          <td style="text-align:right;font-weight:800;color:#059669;">${r.totalUnits}</td>
+          <td style="text-align:right;font-weight:800;color:#b45309;">${r.totalUnits}</td>
           <td style="text-align:right;font-weight:700;color:#0f172a;">${r.convRatePct}%</td>
-          <td style="text-align:right;font-weight:700;color:#16a34a;">${r.closingRatePct}% <span style="font-size:0.68rem;color:#64748b;">(${r.closedActiveSessions}/${r.activeSessions})</span></td>
-          <td style="text-align:right;font-weight:800;color:#059669;">${r.contribPct}%</td>
+          <td style="text-align:right;font-weight:700;color:#dc2626;">${r.closingRatePct}% <span style="font-size:0.68rem;color:#64748b;">(${r.closedActiveSessions}/${r.activeSessions})</span></td>
+          <td style="text-align:right;font-weight:800;color:#b45309;">${r.contribPct}%</td>
         </tr>
       `).join('');
 
@@ -2932,10 +2931,10 @@
           <td style="text-align:right;">${grandTotalSessions}</td>
           <td style="text-align:right;">${grandActiveSessions}</td>
           <td style="text-align:right;">${grandPax}</td>
-          <td style="text-align:right;color:#059669;">${grandUnits}</td>
+          <td style="text-align:right;color:#b45309;">${grandUnits}</td>
           <td style="text-align:right;">${grandConvPct}%</td>
-          <td style="text-align:right;color:#15803d;">${grandClosingPct}% (${grandClosedSessions}/${grandActiveSessions})</td>
-          <td style="text-align:right;color:#059669;">${grandContribPct}%</td>
+          <td style="text-align:right;color:#991b1b;">${grandClosingPct}% (${grandClosedSessions}/${grandActiveSessions})</td>
+          <td style="text-align:right;color:#b45309;">${grandContribPct}%</td>
         </tr>
       `;
 
@@ -2984,7 +2983,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Realisasi Prorata (s.d. Tgl ${targetInfo.elapsedDayLimit})</div>
-          <div class="kpi-value" style="color:#059669;">${prorataAchPct}%</div>
+          <div class="kpi-value" style="color:#b45309;">${prorataAchPct}%</div>
           <div class="kpi-sub">${fair.totalSessions} / ${totalProrataSessions} sesi (${prorataPerStore}/store)</div>
         </div>
         <div class="kpi-card">
@@ -3009,19 +3008,19 @@
       document.getElementById('dashboardFairTableBody').innerHTML = `
         <tr>
           <td style="font-weight:800;color:#0f172a;">1. Session Closing Rate <span class="pill-status pill-ok" style="margin-left:6px;">Utama</span></td>
-          <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#16a34a;">${fair.sessionClosingPct}% <span style="font-size:0.74rem;font-weight:600;color:#475569;">(${fair.closedSessionsCount}/${fair.activeSessionsCount} sesi)</span></td>
+          <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#dc2626;">${fair.sessionClosingPct}% <span style="font-size:0.74rem;font-weight:600;color:#475569;">(${fair.closedSessionsCount}/${fair.activeSessionsCount} sesi)</span></td>
         </tr>
         <tr>
           <td style="font-weight:800;color:#0f172a;">2. Audience Capture Rate</td>
-          <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#059669;">${fair.audienceCapturePct}% <span style="font-size:0.74rem;font-weight:600;color:#475569;">(${fair.activeSessionsCount}/${fair.totalSessions} sesi)</span></td>
+          <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#b45309;">${fair.audienceCapturePct}% <span style="font-size:0.74rem;font-weight:600;color:#475569;">(${fair.activeSessionsCount}/${fair.totalSessions} sesi)</span></td>
         </tr>
         <tr>
           <td style="font-weight:800;color:#0f172a;">3. Participant Conversion Rate</td>
-          <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#15803d;">${fair.participantConvPct}% <span style="font-size:0.74rem;font-weight:600;color:#475569;">(${fair.totalUnits}/${fair.totalParticipants} pax)</span></td>
+          <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#991b1b;">${fair.participantConvPct}% <span style="font-size:0.74rem;font-weight:600;color:#475569;">(${fair.totalUnits}/${fair.totalParticipants} pax)</span></td>
         </tr>
         <tr>
           <td style="font-weight:800;color:#0f172a;">4. Units per Active Session</td>
-          <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#ea580c;">${fair.unitsPerActiveSession} unit/sesi</td>
+          <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#0284c7;">${fair.unitsPerActiveSession} unit/sesi</td>
         </tr>
       `;
 
@@ -3039,9 +3038,10 @@
       const baseGrid = { color: '#e2e8f0' };
       const baseTicks = { color: '#1e293b', font: { size: 11, weight: '600', family: 'Plus Jakarta Sans' } };
 
-      const vibrantTopics = ['#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#8b5cf6', '#06b6d4'];
-      const vibrantProducts = ['#3b82f6', '#10b981', '#f97316', '#ec4899', '#8b5cf6', '#14b8a6', '#64748b'];
-      const vibrantStores = ['#0284c7', '#10b981', '#f59e0b', '#e11d48', '#7c3aed', '#06b6d4', '#f97316'];
+      // Palet High-Contrast & Mudah Dibaca: Crimson Red, Arc Sky Blue, Warm Amber Gold, Emerald Teal, Royal Indigo, Coral Orange, Violet
+      const vibrantTopics = ['#ef4444', '#0284c7', '#f59e0b', '#10b981', '#6366f1', '#f97316'];
+      const vibrantProducts = ['#ef4444', '#0284c7', '#f59e0b', '#10b981', '#8b5cf6', '#f97316', '#06b6d4'];
+      const vibrantStores = ['#ef4444', '#0284c7', '#f59e0b', '#10b981', '#6366f1', '#f97316', '#0ea5e9'];
 
       const byTopicCount = {};
       const byTopicPax = {};
@@ -3069,8 +3069,10 @@
             legend: { position: 'right', labels: { color: '#0f172a', boxWidth: 12, font: { size: 11, weight: '700' } } },
             datalabels: {
               color: '#ffffff',
-              textShadowColor: 'rgba(15,23,42,0.55)',
-              textShadowBlur: 4,
+              textStrokeColor: '#0f172a',
+              textStrokeWidth: 2.5,
+              textShadowColor: 'rgba(15,23,42,0.45)',
+              textShadowBlur: 3,
               font: { weight: 'bold', size: 11 },
               formatter: (value, ctx) => {
                 const sum = ctx.dataset.data.reduce((a, b) => a + b, 0);
@@ -3105,8 +3107,10 @@
             legend: { display: false },
             datalabels: {
               color: '#ffffff',
-              textShadowColor: 'rgba(15,23,42,0.55)',
-              textShadowBlur: 3,
+              textStrokeColor: '#0f172a',
+              textStrokeWidth: 2.2,
+              textShadowColor: 'rgba(15,23,42,0.4)',
+              textShadowBlur: 2,
               anchor: 'center',
               align: 'center',
               font: { weight: 'bold', size: 11 },
@@ -3161,8 +3165,10 @@
             },
             datalabels: {
               color: '#ffffff',
-              textShadowColor: 'rgba(15,23,42,0.6)',
-              textShadowBlur: 4,
+              textStrokeColor: '#0f172a',
+              textStrokeWidth: 2.5,
+              textShadowColor: 'rgba(15,23,42,0.45)',
+              textShadowBlur: 3,
               font: { weight: 'bold', size: 10.5 },
               formatter: (value) => {
                 if (!value || !productSum) return '';
@@ -3195,8 +3201,10 @@
             legend: { display: false },
             datalabels: {
               color: '#ffffff',
-              textShadowColor: 'rgba(15,23,42,0.55)',
-              textShadowBlur: 3,
+              textStrokeColor: '#0f172a',
+              textStrokeWidth: 2.2,
+              textShadowColor: 'rgba(15,23,42,0.4)',
+              textShadowBlur: 2,
               anchor: 'center',
               align: 'center',
               font: { weight: 'bold', size: 11 },
@@ -3290,13 +3298,13 @@
               <tr>
                 <td style="font-weight:800;color:#0f172a;">${escapeHtml(m.store)}</td>
                 <td>
-                  <div style="font-weight:700;">${m.done} / ${m.target} sesi <span style="color:#059669;">(${m.pct}%)</span></div>
+                  <div style="font-weight:700;">${m.done} / ${m.target} sesi <span style="color:#b45309;">(${m.pct}%)</span></div>
                   <div style="font-size:0.69rem;color:#64748b;">Sisa ${lack} sesi</div>
                   <div class="progress-mini-wrap"><div class="progress-mini-bar" style="width:${m.pct}%"></div></div>
                 </td>
-                <td style="font-weight:800;color:#059669;">${m.pax}</td>
+                <td style="font-weight:800;color:#b45309;">${m.pax}</td>
                 <td>${m.units}</td>
-                <td style="font-weight:700;color:#16a34a;">${m.sessionClosingPct}% <span style="font-size:0.68rem;color:#64748b;">(${m.closedSessions}/${m.activeSessions})</span></td>
+                <td style="font-weight:700;color:#dc2626;">${m.sessionClosingPct}% <span style="font-size:0.68rem;color:#64748b;">(${m.closedSessions}/${m.activeSessions})</span></td>
                 <td>${m.photos}/${m.done} Foto</td>
                 <td>${badge}</td>
               </tr>
@@ -3333,11 +3341,11 @@
             <tr>
               <td style="font-weight:800;color:#0f172a;">${escapeHtml(p.name)}</td>
               <td>${escapeHtml(p.store)}</td>
-              <td style="font-weight:800;color:#059669;">${p.sessions}</td>
+              <td style="font-weight:800;color:#b45309;">${p.sessions}</td>
               <td>${p.activeSessions}</td>
               <td>${p.pax}</td>
               <td>${p.units}</td>
-              <td style="font-weight:700;color:#16a34a;">${p.sessionClosingPct}%</td>
+              <td style="font-weight:700;color:#dc2626;">${p.sessionClosingPct}%</td>
               <td>${(p.pax / p.sessions).toFixed(1)}</td>
             </tr>
           `).join('')
@@ -3361,7 +3369,7 @@
               <td>${escapeHtml(r.store)}</td>
               <td>${escapeHtml(r.session)}</td>
               <td>${escapeHtml(r.topic)}</td>
-              <td style="font-weight:800;color:#059669;">${r.totalParticipants}</td>
+              <td style="font-weight:800;color:#b45309;">${r.totalParticipants}</td>
               <td>${r.unitsSold}</td>
               <td>${escapeHtml(r.interestedProducts)}</td>
               <td>${r.photoUrl ? `<a href="${escapeAttr(r.photoUrl)}" target="_blank" rel="noopener" class="gallery-link">Lihat Foto</a>` : `-`}</td>
@@ -3536,15 +3544,14 @@
         return `
           <article class="gallery-card">
             <div class="gallery-thumb-wrap" data-idx="${idx}" onclick="openGalleryByIndex(${idx})" title="Klik untuk memperbesar foto">
-              <img class="gallery-thumb" src="${escapeAttr(thumb)}" alt="${escapeAttr(r.store)}" loading="lazy" onerror="this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=OPS+Dokumentasi'" />
+              <img class="gallery-thumb" src="${escapeAttr(thumb)}" alt="${escapeAttr(r.store)}" loading="lazy" onerror="this.src='https://placehold.co/600x400/fef3c7/991b1b?text=OPS+Dokumentasi'" />
               <span class="gallery-zoom-badge">🔍 Perbesar</span>
             </div>
             <div class="gallery-body">
               <div class="gallery-store">${escapeHtml(r.store)}</div>
               <div class="gallery-meta">${escapeHtml(r.presenterName)} • ${escapeHtml(r.sessionDate)}</div>
-              <div style="font-size:0.75rem;color:#15803d;font-weight:700;margin-bottom:8px;">${escapeHtml(r.topic)} (${r.totalParticipants} pax • ${escapeHtml(r.interestedProducts || '-')})</div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <button type="button" class="btn-lihat-proof" style="font-size:0.73rem;padding:4px 10px;" onclick="openGalleryByIndex(${idx})">🔍 Perbesar Foto</button>
+              <div style="font-size:0.75rem;color:#991b1b;font-weight:700;margin-bottom:10px;">${escapeHtml(r.topic)} (${r.totalParticipants} pax • ${escapeHtml(r.interestedProducts || '-')})</div>
+              <div style="display:flex;align-items:center;justify-content:flex-end;">
                 <a href="${escapeAttr(r.photoUrl)}" target="_blank" rel="noopener" class="gallery-link">Google Drive ↗</a>
               </div>
             </div>
