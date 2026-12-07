@@ -1061,7 +1061,10 @@
           </svg>
         </div>
         <div style="min-width:0;">
-          <h1 class="brand-title">OPS Hub</h1>
+          <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
+            <h1 class="brand-title" style="margin:0;">OPS Hub</h1>
+            <button type="button" id="btnAdminAccess" class="btn-refresh-pill" onclick="toggleAdminAccess()" style="padding:5px 10px; font-size:0.68rem;">Admin</button>
+          </div>
           <div class="brand-sub">
             <span>Open Studio • Experience &amp; Training</span>
             <span>•</span>
@@ -1130,7 +1133,7 @@
             <span class="notif-label-short" id="opsNotifLabelShort" style="display:none;">Notif</span>
           </button>
 
-          <button type="button" id="btnExportPptHeader" class="btn-pptx-pill" onclick="exportDashboardPPTX()" title="Export 8 Slide Presentasi OPS (.pptx)">
+          <button type="button" id="btnExportPptHeader" class="btn-pptx-pill" style="display:none;" onclick="exportDashboardPPTX()" title="Export 8 Slide Presentasi OPS (.pptx)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
               <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -1488,7 +1491,7 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="btn-refresh-pill" onclick="copyDashboardSummaryWA()">Salin Laporan WA</button>
-            <button type="button" class="btn-pptx-pill" onclick="exportDashboardPPTX()">Export PPT (.pptx)</button>
+            <button type="button" id="btnExportPptDashboard" class="btn-pptx-pill" style="display:none;" onclick="exportDashboardPPTX()">Export PPT (.pptx)</button>
             <button type="button" class="btn-xlsx-pill" onclick="exportDashboardXLSX()">Export Dashboard (.xlsx)</button>
           </div>
         </div>
@@ -4316,7 +4319,44 @@
       return getActiveFilterSummaryText(includeDashboardFilters);
     };
 
+    // Akses Export PPT dibatasi melalui mode Admin.
+    // Catatan: PIN sisi-klien hanya menyembunyikan fitur dari UI, bukan keamanan server.
+    window.opsAdminUnlocked = false;
+
+    function setAdminAccess(unlocked) {
+      window.opsAdminUnlocked = !!unlocked;
+      ['btnExportPptHeader', 'btnExportPptDashboard'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.style.display = window.opsAdminUnlocked ? '' : 'none';
+      });
+      const adminBtn = document.getElementById('btnAdminAccess');
+      if (adminBtn) {
+        adminBtn.textContent = window.opsAdminUnlocked ? 'Admin • Keluar' : 'Admin';
+        adminBtn.title = window.opsAdminUnlocked ? 'Kunci kembali akses Admin' : 'Masuk sebagai Admin';
+      }
+    }
+
+    function toggleAdminAccess() {
+      if (window.opsAdminUnlocked) {
+        setAdminAccess(false);
+        showToast('Mode Admin dikunci kembali.');
+        return;
+      }
+      const pin = window.prompt('Masukkan PIN Admin untuk membuka Export PPT:');
+      if (pin === null) return;
+      if (pin === '3333') {
+        setAdminAccess(true);
+        showToast('Akses Admin berhasil dibuka.');
+      } else {
+        showToast('PIN Admin tidak sesuai.');
+      }
+    }
+
     async function exportDashboardPPTX() {
+      if (!window.opsAdminUnlocked) {
+        showToast('Fitur Export PPT hanya tersedia untuk Admin.');
+        return;
+      }
       if (typeof PptxGenJS === 'undefined') {
         showToast('Library PptxGenJS sedang dimuat, silakan coba beberapa detik lagi.');
         return;
@@ -5249,113 +5289,149 @@ Weekend: ${fair.weSessions} sesi (${fair.wePax} pax, ${fair.weUnits} unit)`, {
         }
 
         // =====================================================================
-        // SLIDE 6: DIRECT VS ECOSYSTEM (CROSS-SELL)
+        // SLIDE 6: KOMPOSISI PENJUALAN & EFEKTIVITAS SESI
         // =====================================================================
         {
           const s6 = pptx.addSlide();
           addSlideChrome(
             s6, 6,
-            'Slide 06 • Direct vs Ecosystem (Cross-Sell)',
-            'Komposisi Penjualan Direct vs Ecosystem & Minat Produk',
-            'Analisis kontribusi unit sesuai topik materi (Direct) dibanding lintas perangkat (Cross-Sell / Ecosystem)'
+            'Slide 06 • Skema Penjualan & Efektivitas Sesi',
+            'Skema Penjualan & Efektivitas Sesi OPS',
+            'Memisahkan komposisi unit terjual dari efektivitas sesi yang memiliki peserta'
           );
 
           const directPct = fair.totalUnits ? ((fair.directUnits / fair.totalUnits) * 100).toFixed(1) : '0.0';
           const crossPct = fair.totalUnits ? ((fair.crossSellUnits / fair.totalUnits) * 100).toFixed(1) : '0.0';
+          const practicePct = fair.totalUnits ? ((fair.practiceUnits / fair.totalUnits) * 100).toFixed(1) : '0.0';
+          const unrecordedPct = fair.totalUnits ? ((fair.unrecordedUnits / fair.totalUnits) * 100).toFixed(1) : '0.0';
 
-          // Kolom Kiri: 3 Kartu Komposisi Unit
-          addKpiBox(
-            s6, 0.55, 1.42, 4.15, 1.62,
-            'UNIT DIRECT (SESUAI TOPIK)',
-            `${fair.directUnits} Unit`,
-            `Porsi ${directPct}% dari total unit (${fair.directSessions} sesi)`,
-            C.crimson, C.crimsonSoft
-          );
-          addKpiBox(
-            s6, 0.55, 3.22, 4.15, 1.62,
-            'UNIT ECOSYSTEM / CROSS-SELL',
-            `${fair.crossSellUnits} Unit`,
-            `Porsi ${crossPct}% dari total unit (${fair.crossSellSessions} sesi)`,
-            C.sky, C.skySoft
-          );
-          addKpiBox(
-            s6, 0.55, 5.02, 4.15, 1.78,
-            'TOTAL UNIT TERJUAL',
-            `${fair.totalUnits} Unit`,
-            `Participant Conv: ${fair.participantConvPct}% • ${fair.unitsPerActiveSession} unit/sesi aktif`,
-            C.gold, C.goldSoft
-          );
-
-          // Kolom Kanan: Rincian per Kategori Produk
+          // Panel A: Komposisi Unit Terjual
           s6.addShape(pptx.ShapeType.roundRect, {
-            x: 4.92, y: 1.42, w: 7.86, h: 5.38, rectRadius: 0.12,
+            x: 0.55, y: 1.42, w: 6.05, h: 5.38, rectRadius: 0.12,
             fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
           });
-          s6.addText('RINCIAN MINAT PRODUK & UNIT PADA SESI TERKAIT', {
-            x: 5.15, y: 1.58, w: 7.4, h: 0.30,
-            fontFace: FONT, fontSize: 11.5, bold: true, color: C.crimsonDark
+          s6.addText('A. KOMPOSISI UNIT TERJUAL', {
+            x: 0.82, y: 1.68, w: 5.5, h: 0.32,
+            fontFace: FONT, fontSize: 12.2, bold: true, color: C.crimsonDark
+          });
+          s6.addText('Kategori penjualan berdasarkan kesesuaian topik sesi dengan produk yang diminati', {
+            x: 0.82, y: 2.05, w: 5.45, h: 0.42,
+            fontFace: FONT, fontSize: 8.6, color: C.muted, breakLine: false
           });
 
-          const totalProductSessions = productStats.reduce((s, p) => s + p.sessions, 0);
-          const prodRows = [[
-            { text: 'Kategori Produk / Aktivitas', options: tblHeaderStyle },
-            { text: 'Sesi Diminati', options: { ...tblHeaderStyle, align: 'right' } },
-            { text: 'Porsi Minat', options: { ...tblHeaderStyle, align: 'right' } },
-            { text: 'Total Peserta', options: { ...tblHeaderStyle, align: 'right' } },
-            { text: 'Unit Terjual', options: { ...tblHeaderStyle, align: 'right' } },
-            { text: 'Share Unit', options: { ...tblHeaderStyle, align: 'right' } }
+          const salesRows = [[
+            { text: 'Kategori Penjualan', options: tblHeaderStyle },
+            { text: 'Unit', options: { ...tblHeaderStyle, align: 'right' } },
+            { text: 'Share', options: { ...tblHeaderStyle, align: 'right' } }
+          ],
+          [
+            { text: 'Direct', options: { fontFace: FONT, fontSize: 10.2, bold: true, color: C.crimsonDark } },
+            { text: String(fair.directUnits), options: { fontFace: FONT, fontSize: 10.2, bold: true, align: 'right' } },
+            { text: `${directPct}%`, options: { fontFace: FONT, fontSize: 10.2, align: 'right' } }
+          ],
+          [
+            { text: 'Ecosystem / Cross-Sell', options: { fontFace: FONT, fontSize: 10.2, bold: true, color: C.sky } },
+            { text: String(fair.crossSellUnits), options: { fontFace: FONT, fontSize: 10.2, bold: true, align: 'right' } },
+            { text: `${crossPct}%`, options: { fontFace: FONT, fontSize: 10.2, align: 'right' } }
           ]];
 
-          productStats.forEach((p, idx) => {
-            const fill = idx % 2 === 1 ? { color: C.rowAlt } : { color: C.white };
-            const minatShare = totalProductSessions ? ((p.sessions / totalProductSessions) * 100).toFixed(1) : '0.0';
-            const unitShare = fair.totalUnits ? ((p.units / fair.totalUnits) * 100).toFixed(1) : '0.0';
-            prodRows.push([
-              { text: p.product, options: { fontFace: FONT, fontSize: 10, bold: true, color: C.navy, fill } },
-              { text: String(p.sessions), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill } },
-              { text: `${minatShare}%`, options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
-              { text: String(p.pax), options: { fontFace: FONT, fontSize: 10, align: 'right', fill } },
-              { text: String(p.units), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.gold, fill } },
-              { text: `${unitShare}%`, options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', color: C.crimson, fill } }
+          // Tampilkan kategori tambahan hanya jika ada unit, agar total selalu dapat direkonsiliasi.
+          if (fair.practiceUnits > 0) {
+            salesRows.push([
+              { text: 'Just Practice / Non-Produk', options: { fontFace: FONT, fontSize: 9.4, color: C.slate } },
+              { text: String(fair.practiceUnits), options: { fontFace: FONT, fontSize: 9.8, align: 'right' } },
+              { text: `${practicePct}%`, options: { fontFace: FONT, fontSize: 9.8, align: 'right' } }
             ]);
-          });
-
-          const totalProductPax = productStats.reduce((s, p) => s + p.pax, 0);
-          const totalProductUnits = productStats.reduce((s, p) => s + p.units, 0);
-
-          prodRows.push([
-            { text: 'TOTAL KESELURUHAN', options: { fontFace: FONT, fontSize: 10, bold: true, fill: { color: C.goldSoft } } },
-            { text: String(totalProductSessions), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
-            { text: totalProductSessions ? '100.0%' : '0.0%', options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
-            { text: String(totalProductPax), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
-            { text: String(totalProductUnits), options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } },
-            { text: totalProductUnits ? '100.0%' : '0.0%', options: { fontFace: FONT, fontSize: 10, bold: true, align: 'right', fill: { color: C.goldSoft } } }
+          }
+          if (fair.unrecordedUnits > 0) {
+            salesRows.push([
+              { text: 'Belum Tercatat Kategorinya', options: { fontFace: FONT, fontSize: 9.4, color: C.slate } },
+              { text: String(fair.unrecordedUnits), options: { fontFace: FONT, fontSize: 9.8, align: 'right' } },
+              { text: `${unrecordedPct}%`, options: { fontFace: FONT, fontSize: 9.8, align: 'right' } }
+            ]);
+          }
+          salesRows.push([
+            { text: 'TOTAL UNIT TERJUAL', options: { fontFace: FONT, fontSize: 10.2, bold: true, fill: { color: C.goldSoft } } },
+            { text: String(fair.totalUnits), options: { fontFace: FONT, fontSize: 10.2, bold: true, align: 'right', fill: { color: C.goldSoft } } },
+            { text: fair.totalUnits ? '100.0%' : '0.0%', options: { fontFace: FONT, fontSize: 10.2, bold: true, align: 'right', fill: { color: C.goldSoft } } }
           ]);
 
-          s6.addTable(prodRows, {
-            x: 5.12, y: 2.02, w: 7.46,
-            colW: [2.46, 1.05, 1.00, 1.00, 0.98, 0.97],
-            rowH: 0.50,
+          s6.addTable(salesRows, {
+            x: 0.82, y: 2.62, w: 5.50,
+            colW: [3.10, 1.15, 1.25],
+            rowH: 0.48,
             border: { pt: 0.5, color: 'E2E8F0' }
           });
 
-          const topProdUnit = [...productStats].sort((a, b) => b.units - a.units)[0];
-          const topProdInterest = [...productStats].sort((a, b) => b.sessions - a.sessions)[0];
+          s6.addText(
+            'Direct: produk yang diminati sesuai kategori topik sesi.\\nEcosystem / Cross-Sell: produk yang diminati berbeda dari kategori topik sesi.\\nAngka Unit menunjukkan jumlah unit terjual, bukan jumlah sesi.',
+            {
+              x: 0.84, y: 5.72, w: 5.48, h: 0.82,
+              fontFace: FONT, fontSize: 8.2, color: C.muted,
+              breakLine: false, valign: 'mid', margin: 0.04
+            }
+          );
+
+          // Panel B: Efektivitas Sesi
+          s6.addShape(pptx.ShapeType.roundRect, {
+            x: 6.82, y: 1.42, w: 5.96, h: 5.38, rectRadius: 0.12,
+            fill: { color: C.white }, line: { color: C.border, pt: 1.2 }
+          });
+          s6.addText('B. EFEKTIVITAS SESI', {
+            x: 7.10, y: 1.68, w: 5.4, h: 0.32,
+            fontFace: FONT, fontSize: 12.2, bold: true, color: C.crimsonDark
+          });
+          s6.addText('Mengukur sesi yang berhasil menarik peserta dan menghasilkan penjualan', {
+            x: 7.10, y: 2.05, w: 5.35, h: 0.42,
+            fontFace: FONT, fontSize: 8.6, color: C.muted
+          });
+
+          const metricCards = [
+            { x: 7.10, y: 2.72, w: 2.48, h: 1.35, label: 'SESI BERPESERTA', value: String(fair.activeSessionsCount), sub: 'Minimal 1 peserta', color: C.sky, soft: C.skySoft },
+            { x: 10.02, y: 2.72, w: 2.48, h: 1.35, label: 'SESI CLOSING', value: String(fair.closedSessionsCount), sub: 'Minimal 1 unit terjual', color: C.crimson, soft: C.crimsonSoft },
+            { x: 7.10, y: 4.32, w: 2.48, h: 1.35, label: 'CLOSING RATE', value: `${fair.sessionClosingPct}%`, sub: `${fair.closedSessionsCount} dari ${fair.activeSessionsCount} sesi`, color: C.gold, soft: C.goldSoft },
+            { x: 10.02, y: 4.32, w: 2.48, h: 1.35, label: 'UNIT PER SESI BERPESERTA', value: fair.unitsPerActiveSession, sub: 'Rata-rata unit terjual/sesi', color: C.sky, soft: C.skySoft }
+          ];
+
+          metricCards.forEach(m => {
+            s6.addShape(pptx.ShapeType.roundRect, {
+              x: m.x, y: m.y, w: m.w, h: m.h, rectRadius: 0.10,
+              fill: { color: m.soft }, line: { color: m.color, pt: 1.1 }
+            });
+            s6.addText(m.label, {
+              x: m.x + 0.14, y: m.y + 0.14, w: m.w - 0.28, h: 0.24,
+              fontFace: FONT, fontSize: 8.1, bold: true, color: C.slate,
+              align: 'center', fit: 'shrink'
+            });
+            s6.addText(m.value, {
+              x: m.x + 0.12, y: m.y + 0.43, w: m.w - 0.24, h: 0.48,
+              fontFace: FONT, fontSize: 23, bold: true, color: m.color,
+              align: 'center', valign: 'mid', fit: 'shrink'
+            });
+            s6.addText(m.sub, {
+              x: m.x + 0.12, y: m.y + 0.98, w: m.w - 0.24, h: 0.22,
+              fontFace: FONT, fontSize: 7.6, color: C.muted,
+              align: 'center', fit: 'shrink'
+            });
+          });
 
           s6.addText(
-            '*Catatan: 1 laporan memilih 1 kategori minat produk; kolom Pax & Unit menampilkan metrik sesi yang mencantumkan minat produk tersebut.',
+            'Catatan: Sesi Closing adalah sesi berpeserta yang menghasilkan minimal 1 unit penjualan. Closing Rate = Sesi Closing ÷ Sesi Berpeserta.',
             {
-              x: 5.15, y: 6.54, w: 7.4, h: 0.22,
-              fontFace: FONT, fontSize: 8.0, italic: true, color: C.muted
+              x: 7.10, y: 5.92, w: 5.36, h: 0.54,
+              fontFace: FONT, fontSize: 8.0, italic: true, color: C.muted,
+              valign: 'mid', margin: 0.04, fit: 'shrink'
             }
           );
 
           s6.addNotes(
-            `[SLIDE 6 — DIRECT VS ECOSYSTEM (CROSS-SELL) | Periode: ${periodLabel}]\n\n` +
+            `[SLIDE 6 — SKEMA PENJUALAN & EFEKTIVITAS SESI | Periode: ${periodLabel}]\n\n` +
             `Poin Utama yang Disampaikan:\n` +
-            `• Penjualan Direct (sesuai topik materi) menghasilkan ${fair.directUnits} unit (${directPct}% dari total unit), sedangkan Ecosystem / Cross-Sell menghasilkan ${fair.crossSellUnits} unit (${crossPct}% dari total unit).\n` +
-            `• Produk paling diminati peserta adalah ${topProdInterest ? topProdInterest.product : '-'} (${topProdInterest ? topProdInterest.sessions : 0} sesi diminati), dan penyumbang unit tertinggi adalah ${topProdUnit ? topProdUnit.product : '-'} (${topProdUnit ? topProdUnit.units : 0} unit).\n` +
-            `• Porsi cross-sell menunjukkan peserta sering tertarik pada produk ekosistem lain saat sesi berlangsung—dorong presenter untuk mengaitkan skenario penggunaan lintas perangkat secara natural.`
+            `• Komposisi unit terjual terdiri dari ${fair.directUnits} unit Direct (${directPct}%) dan ${fair.crossSellUnits} unit Ecosystem / Cross-Sell (${crossPct}%).` +
+            `${fair.practiceUnits ? ` Terdapat ${fair.practiceUnits} unit Just Practice / Non-Produk.` : ''}` +
+            `${fair.unrecordedUnits ? ` Terdapat ${fair.unrecordedUnits} unit yang kategorinya belum tercatat.` : ''}\n` +
+            `• Dari ${fair.activeSessionsCount} sesi berpeserta, ${fair.closedSessionsCount} sesi menghasilkan minimal 1 unit penjualan. Closing Rate sebesar ${fair.sessionClosingPct}%.\n` +
+            `• Rata-rata unit terjual adalah ${fair.unitsPerActiveSession} unit untuk setiap sesi berpeserta.`
           );
         }
 
