@@ -1290,7 +1290,7 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="btn-refresh-pill" onclick="copyDashboardSummaryWA()">Salin Laporan WA</button>
-            <button type="button" class="btn-xlsx-pill" onclick="exportWorkbookXLSX()">Export Excel (.xlsx)</button>
+            <button type="button" class="btn-xlsx-pill" onclick="exportDashboardXLSX()">Export Dashboard (.xlsx)</button>
           </div>
         </div>
 
@@ -1461,7 +1461,7 @@
           </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
             <span id="matrixShownCount" style="font-size:0.78rem; font-weight:800; color:#991b1b;">Menampilkan 0 data</span>
-            <button type="button" class="btn-xlsx-pill" onclick="exportWorkbookXLSX()">Export Excel (.xlsx)</button>
+            <button type="button" class="btn-xlsx-pill" onclick="exportMatrixXLSX()">Export Matriks &amp; Riwayat (.xlsx)</button>
           </div>
         </div>
 
@@ -3383,7 +3383,57 @@
       document.getElementById('matrixShownCount').textContent = `Menampilkan ${shownLen} data`;
     }
 
-    function exportWorkbookXLSX() {
+    function getActiveFilterSummaryText(includeDashboardFilters = false) {
+      const fMonthSel = document.getElementById('filterMonth');
+      const fStoreSel = document.getElementById('filterStore');
+      const fTrainerSel = document.getElementById('filterTrainer');
+      const fAMSel = document.getElementById('filterAM');
+
+      const parts = [
+        `Bulan: ${fMonthSel.options[fMonthSel.selectedIndex]?.text || fMonthSel.value}`,
+        `Store: ${fStoreSel.options[fStoreSel.selectedIndex]?.text || fStoreSel.value}`,
+        `Trainer HO: ${fTrainerSel.options[fTrainerSel.selectedIndex]?.text || fTrainerSel.value}`,
+        `AM: ${fAMSel.options[fAMSel.selectedIndex]?.text || fAMSel.value}`
+      ];
+
+      if (includeDashboardFilters) {
+        const dTopic = document.getElementById('dashTopicFilter');
+        const dSess = document.getElementById('dashSessionFilter');
+        const dProd = document.getElementById('dashProductFilter');
+        parts.push(
+          `Topik: ${dTopic.options[dTopic.selectedIndex]?.text || dTopic.value}`,
+          `Sesi: ${dSess.options[dSess.selectedIndex]?.text || dSess.value}`,
+          `Produk: ${dProd.options[dProd.selectedIndex]?.text || dProd.value}`
+        );
+      } else {
+        const q = (document.getElementById('logSearchInput').value || '').trim();
+        const onlyZero = document.getElementById('onlyZeroSessionCheck').checked;
+        if (q) parts.push(`Pencarian: "${q}"`);
+        if (onlyZero) parts.push('Filter Store: Hanya Belum Jalan (0 Sesi)');
+      }
+      return parts.join(' | ');
+    }
+
+    function getScopedMasterStores() {
+      const storeSet = new Set(MASTER_106_STORES);
+      masterEmployees.forEach(e => { if (e.store) storeSet.add(e.store); });
+      filteredReports.forEach(r => { if (r.store) storeSet.add(r.store); });
+
+      const fTrainer = document.getElementById('filterTrainer').value;
+      const fAM = document.getElementById('filterAM').value;
+      const fStore = document.getElementById('filterStore').value;
+
+      return Array.from(storeSet).filter(store => {
+        const org = resolveOrgMapping(store, masterEmployees.find(e => e.store === store));
+        if (fStore !== 'ALL' && store !== fStore) return false;
+        if (fTrainer !== 'ALL' && org.trainer !== fTrainer) return false;
+        if (fAM !== 'ALL' && org.am !== fAM) return false;
+        return true;
+      });
+    }
+
+    /* EXPORT EXCEL 1: KHUSUS MENU DASHBOARD OPS (EXECUTIVE SUMMARY & KONVERSI TOPIK) */
+    function exportDashboardXLSX() {
       if (typeof XLSX === 'undefined') {
         showToast('Library Excel sedang dimuat, silakan coba beberapa detik lagi.');
         return;
@@ -3393,110 +3443,304 @@
       const targetInfo = getMonthlyStoreTargetInfo(year, month);
       const data = getDashboardScopedReports();
       const fair = computeFairMetrics(data);
-
-      const storeSet = new Set(MASTER_106_STORES);
-      masterEmployees.forEach(e => { if (e.store) storeSet.add(e.store); });
-      filteredReports.forEach(r => { if (r.store) storeSet.add(r.store); });
-
-      const fTrainer = document.getElementById('filterTrainer').value;
-      const fAM = document.getElementById('filterAM').value;
-      const fStore = document.getElementById('filterStore').value;
-
-      const scopedStores = Array.from(storeSet).filter(store => {
-        const org = resolveOrgMapping(store, masterEmployees.find(e => e.store === store));
-        if (fStore !== 'ALL' && store !== fStore) return false;
-        if (fTrainer !== 'ALL' && org.trainer !== fTrainer) return false;
-        if (fAM !== 'ALL' && org.am !== fAM) return false;
-        return true;
-      });
+      const scopedStores = getScopedMasterStores();
+      const filterSummary = getActiveFilterSummaryText(true);
 
       const wb = XLSX.utils.book_new();
 
       const totalTargetNetwork = scopedStores.length * targetInfo.targetSessions;
       const totalProrataNetwork = scopedStores.length * targetInfo.prorataSessions;
       const activeStoresCount = new Set(data.map(r => r.store).filter(Boolean)).size;
+      const avgPart = fair.totalSessions ? Number((fair.totalParticipants / fair.totalSessions).toFixed(1)) : 0;
 
+      // Sheet 1: Ringkasan Eksekutif & KPI
       const summaryRows = [
-        ['LAPORAN RINGKASAN EKSEKUTIF — OPS HUB (OPEN STUDIO)'],
-        ['Periode Laporan', `${MONTHS_ID[month - 1]} ${year} (${key})`, 'Tanggal Export', new Date().toLocaleString('id-ID')],
-        ['Target Bulanan / Store', `${targetInfo.targetSessions} Sesi (${targetInfo.weekdaysCount} WD×3 + ${targetInfo.weekendsCount} WE×2)`, 'Target Prorata s.d. Tgl ' + targetInfo.elapsedDayLimit, `${targetInfo.prorataSessions} Sesi / Store`],
+        ['DASHBOARD OPS — RINGKASAN EKSEKUTIF (OPEN STUDIO)'],
+        ['Filter Aktif', filterSummary],
+        ['Periode Kalender', `${MONTHS_ID[month - 1]} ${year} (${key})`, 'Waktu Export', new Date().toLocaleString('id-ID')],
+        ['Target Bulanan / Store', `${targetInfo.targetSessions} Sesi (${targetInfo.weekdaysCount} WD×3 + ${targetInfo.weekendsCount} WE×2)`, `Target Prorata s.d. Tgl ${targetInfo.elapsedDayLimit}`, `${targetInfo.prorataSessions} Sesi / Store`],
         [],
-        ['RINGKASAN KPI UTAMA & METRIK KONVERSI OPS', 'NILAI', 'KETERANGAN'],
-        ['Total Sesi OPS Berjalan', fair.totalSessions, 'Seluruh sesi OPS yang terlaksana dan dilaporkan'],
-        ['Sesi Berpeserta (≥1 Pax)', fair.activeSessionsCount, 'Sesi yang berhasil menarik minimal 1 pengunjung'],
-        ['Sesi Kosong Penonton (0 Pax)', fair.zeroAudienceCount, 'Sesi berjalan sesuai jadwal tanpa peserta'],
-        ['Sesi Berbuah Transaksi (Closing ≥1 Unit)', fair.closedSessionsCount, 'Jumlah sesi berpeserta dengan penjualan minimal 1 unit'],
-        ['Total Peserta (Participants)', fair.totalParticipants, 'Akumulasi peserta dari seluruh sesi OPS'],
-        ['Total Unit Terjual (Units Sold)', fair.totalUnits, `Direct: ${fair.directUnits} unit | Ecosystem: ${fair.crossSellUnits} unit`],
-        ['Target Sesi Jaringan (Bulan Penuh)', totalTargetNetwork, `${scopedStores.length} store × ${targetInfo.targetSessions} sesi (Realisasi: ${totalTargetNetwork ? ((fair.totalSessions / totalTargetNetwork) * 100).toFixed(1) : '0.0'}%)`],
-        ['Target Sesi Prorata (s.d. Hari Ini)', totalProrataNetwork, `${scopedStores.length} store × ${targetInfo.prorataSessions} sesi (Realisasi: ${totalProrataNetwork ? ((fair.totalSessions / totalProrataNetwork) * 100).toFixed(1) : '0.0'}%)`],
-        ['Partisipasi Store Aktif', `${activeStoresCount} / ${scopedStores.length} Store`, `${scopedStores.length ? Math.round((activeStoresCount / scopedStores.length) * 100) : 0}% store aktif menjalankan OPS`]
+        ['KPI UTAMA & METRIK KONVERSI OBJEKTIF', 'NILAI', 'KETERANGAN'],
+        ['Total Sesi OPS Berjalan', fair.totalSessions, `${new Set(data.map(r => r.presenterName).filter(Boolean)).size} presenter aktif (${fair.zeroAudienceCount} sesi 0 pax)`],
+        ['Realisasi / Target Bulan (%)', totalTargetNetwork ? `${((fair.totalSessions / totalTargetNetwork) * 100).toFixed(1)}%` : '0.0%', `${fair.totalSessions} / ${totalTargetNetwork} sesi (${scopedStores.length} store × ${targetInfo.targetSessions} sesi)`],
+        ['Realisasi Prorata s.d. Hari Ini (%)', totalProrataNetwork ? `${((fair.totalSessions / totalProrataNetwork) * 100).toFixed(1)}%` : '0.0%', `${fair.totalSessions} / ${totalProrataNetwork} sesi (${scopedStores.length} store × ${targetInfo.prorataSessions} sesi)`],
+        ['Total Peserta (Participants)', fair.totalParticipants, `Rata-rata ${avgPart} peserta per sesi`],
+        ['Total Unit Terjual (Units Sold)', fair.totalUnits, `Direct (Sesuai Topik): ${fair.directUnits} unit | Ecosystem / Cross-Sell: ${fair.crossSellUnits} unit`],
+        ['Partisipasi Store Aktif', `${activeStoresCount} / ${scopedStores.length} Store (${scopedStores.length ? Math.round((activeStoresCount / scopedStores.length) * 100) : 0}%)`, `${Math.max(0, scopedStores.length - activeStoresCount)} store belum menjalankan OPS`],
+        ['1. Session Closing Rate (Utama)', `${fair.sessionClosingPct}%`, `${fair.closedSessionsCount} sesi closing dari ${fair.activeSessionsCount} sesi berpeserta`],
+        ['2. Audience Capture Rate', `${fair.audienceCapturePct}%`, `${fair.activeSessionsCount} sesi berpeserta dari ${fair.totalSessions} total sesi`],
+        ['3. Participant Conversion Rate', `${fair.participantConvPct}%`, `${fair.totalUnits} unit terjual dari ${fair.totalParticipants} total peserta`],
+        ['4. Units per Active Session', `${fair.unitsPerActiveSession} unit/sesi`, 'Rata-rata unit terjual pada sesi yang memiliki peserta']
       ];
 
       const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
-      wsSummary['!cols'] = [{ wch: 44 }, { wch: 24 }, { wch: 62 }, { wch: 26 }];
+      wsSummary['!cols'] = [{ wch: 42 }, { wch: 30 }, { wch: 62 }, { wch: 24 }];
       XLSX.utils.book_append_sheet(wb, wsSummary, 'Executive Summary');
 
-      const storeSheetRows = scopedStores.map((store, idx) => {
+      // Sheet 2: Konversi & Unit Terjual per Topik OPS
+      const topicOrder = Array.from(new Set([...TNC_TOPICS, ...data.map(r => r.topic).filter(Boolean)]));
+      const topicSheetRows = [
+        ['KONVERSI & UNIT TERJUAL PER TOPIK OPS'],
+        ['Filter Aktif', filterSummary],
+        [],
+        ['Topik OPS', 'Total Sesi', 'Sesi Berpeserta', 'Sesi Closing (>=1 Unit)', 'Total Peserta', 'Avg Peserta / Sesi', 'Unit Terjual', 'Conv. Rate (%)', 'Closing Rate (%)', 'Kontribusi Unit (%)']
+      ];
+
+      topicOrder.forEach(topic => {
+        const items = data.filter(r => r.topic === topic);
+        const tSessions = items.length;
+        const activeItems = items.filter(r => (Number(r.totalParticipants) || 0) >= 1);
+        const aSessions = activeItems.length;
+        const cSessions = activeItems.filter(r => (Number(r.unitsSold) || 0) >= 1).length;
+        const tPax = items.reduce((s, r) => s + (Number(r.totalParticipants) || 0), 0);
+        const tUnits = items.reduce((s, r) => s + (Number(r.unitsSold) || 0), 0);
+
+        topicSheetRows.push([
+          topic,
+          tSessions,
+          aSessions,
+          cSessions,
+          tPax,
+          tSessions ? Number((tPax / tSessions).toFixed(1)) : 0,
+          tUnits,
+          tPax ? Number(((tUnits / tPax) * 100).toFixed(1)) : 0,
+          aSessions ? Number(((cSessions / aSessions) * 100).toFixed(1)) : 0,
+          fair.totalUnits ? Number(((tUnits / fair.totalUnits) * 100).toFixed(1)) : 0
+        ]);
+      });
+
+      topicSheetRows.push([
+        'TOTAL KESELURUHAN',
+        fair.totalSessions,
+        fair.activeSessionsCount,
+        fair.closedSessionsCount,
+        fair.totalParticipants,
+        avgPart,
+        fair.totalUnits,
+        Number(fair.participantConvPct),
+        Number(fair.sessionClosingPct),
+        fair.totalUnits ? 100.0 : 0.0
+      ]);
+
+      const wsTopic = XLSX.utils.aoa_to_sheet(topicSheetRows);
+      wsTopic['!cols'] = [
+        { wch: 32 }, { wch: 12 }, { wch: 16 }, { wch: 22 }, { wch: 14 },
+        { wch: 18 }, { wch: 13 }, { wch: 15 }, { wch: 16 }, { wch: 19 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsTopic, 'Konversi per Topik');
+
+      // Sheet 3: Porsi Produk yang Diminati
+      const productOrder = ['iPhone', 'iPad', 'Mac', 'Apple Watch', 'AirPods', 'Accessories', 'Just Practice'];
+      const byProduct = {};
+      productOrder.forEach(p => { byProduct[p] = 0; });
+      data.forEach(r => {
+        const rawP = String(r.interestedProducts || '').trim();
+        if (!rawP) return;
+        const matched = productOrder.find(p => rawP.toLowerCase().includes(p.toLowerCase())) || rawP;
+        byProduct[matched] = (byProduct[matched] || 0) + 1;
+      });
+      const totalMinat = Object.values(byProduct).reduce((a, b) => a + b, 0);
+
+      const productRows = [
+        ['PORSI PRODUK YANG DIMINATI PESERTA OPS'],
+        ['Filter Aktif', filterSummary],
+        [],
+        ['Produk / Kategori', 'Jumlah Sesi Diminati', 'Porsi (%)']
+      ];
+      Object.entries(byProduct).forEach(([prod, cnt]) => {
+        productRows.push([prod, cnt, totalMinat ? Number(((cnt / totalMinat) * 100).toFixed(1)) : 0]);
+      });
+      productRows.push(['TOTAL', totalMinat, totalMinat ? 100.0 : 0.0]);
+
+      const wsProd = XLSX.utils.aoa_to_sheet(productRows);
+      wsProd['!cols'] = [{ wch: 26 }, { wch: 22 }, { wch: 14 }];
+      XLSX.utils.book_append_sheet(wb, wsProd, 'Minat Produk');
+
+      XLSX.writeFile(wb, `OPS_Executive_Dashboard_${key}.xlsx`);
+      showToast(`File OPS_Executive_Dashboard_${key}.xlsx berhasil diunduh!`);
+    }
+
+    /* EXPORT EXCEL 2: KHUSUS MENU MATRIKS & RIWAYAT (AUDIT STORE, PRESENTER & LOG LENGKAP) */
+    function exportMatrixXLSX() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Library Excel sedang dimuat, silakan coba beberapa detik lagi.');
+        return;
+      }
+
+      const { year, month, key } = getActiveMonthYear();
+      const targetInfo = getMonthlyStoreTargetInfo(year, month);
+      const scopedStores = getScopedMasterStores();
+      const q = (document.getElementById('logSearchInput').value || '').trim().toLowerCase();
+      const onlyZeroSession = document.getElementById('onlyZeroSessionCheck').checked;
+      const filterSummary = getActiveFilterSummaryText(false);
+
+      const wb = XLSX.utils.book_new();
+
+      // Siapkan data Store Matrix sesuai filter aktif di tab Matriks & Riwayat
+      let storeMatrix = scopedStores.map(store => {
+        const org = resolveOrgMapping(store, masterEmployees.find(e => e.store === store));
         const logs = filteredReports.filter(r => r.store === store);
         const fStoreMetrics = computeFairMetrics(logs);
         const photos = logs.filter(r => r.photoUrl && r.photoUrl.trim()).length;
         const achPct = targetInfo.targetSessions ? Number(((fStoreMetrics.totalSessions / targetInfo.targetSessions) * 100).toFixed(1)) : 0;
+        const prorataPct = targetInfo.prorataSessions ? Number(((fStoreMetrics.totalSessions / targetInfo.prorataSessions) * 100).toFixed(1)) : 0;
 
         return {
-          'No': idx + 1,
-          'Store': store,
-          'Target Bulan': targetInfo.targetSessions,
-          'Target Prorata': targetInfo.prorataSessions,
-          'Total Sesi': fStoreMetrics.totalSessions,
-          'Realisasi Bulan (%)': achPct,
-          'Sesi Berpeserta (>=1 Pax)': fStoreMetrics.activeSessionsCount,
-          'Sesi Closing (>=1 Unit)': fStoreMetrics.closedSessionsCount,
-          'Total Peserta': fStoreMetrics.totalParticipants,
-          'Unit Terjual': fStoreMetrics.totalUnits,
-          'Session Closing Rate (%)': Number(fStoreMetrics.sessionClosingPct),
-          'Audience Capture Rate (%)': Number(fStoreMetrics.audienceCapturePct),
-          'Participant Conv (%)': Number(fStoreMetrics.participantConvPct),
-          'Bukti Foto': photos,
-          'Status': fStoreMetrics.totalSessions === 0 ? 'Belum Jalan' : (achPct >= 50 ? 'Optimal' : 'Berjalan')
+          store,
+          trainer: org.trainer,
+          am: org.am,
+          done: fStoreMetrics.totalSessions,
+          target: targetInfo.targetSessions,
+          prorataTarget: targetInfo.prorataSessions,
+          lack: Math.max(0, targetInfo.targetSessions - fStoreMetrics.totalSessions),
+          achPct,
+          prorataPct,
+          activeSessions: fStoreMetrics.activeSessionsCount,
+          closedSessions: fStoreMetrics.closedSessionsCount,
+          pax: fStoreMetrics.totalParticipants,
+          units: fStoreMetrics.totalUnits,
+          sessionClosingPct: Number(fStoreMetrics.sessionClosingPct),
+          photos,
+          status: fStoreMetrics.totalSessions === 0 ? 'Belum Jalan' : (achPct >= 50 ? 'Optimal' : 'Berjalan')
         };
       });
-      const wsStore = XLSX.utils.json_to_sheet(storeSheetRows);
-      wsStore['!cols'] = [
-        { wch: 5 }, { wch: 36 }, { wch: 13 }, { wch: 14 },
-        { wch: 11 }, { wch: 18 }, { wch: 21 }, { wch: 20 },
-        { wch: 14 }, { wch: 13 }, { wch: 21 }, { wch: 21 }, { wch: 18 }, { wch: 12 }, { wch: 14 }
-      ];
-      XLSX.utils.book_append_sheet(wb, wsStore, 'Rekap Store OPS');
 
-      const logSheetRows = data.map((r, idx) => ({
-        'No': idx + 1,
-        'Tanggal Sesi': r.sessionDate,
-        'Hari': (() => {
-          const m = String(r.sessionDate || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
-          if (!m) return '-';
-          return isWeekendDay(Number(m[1]), Number(m[2]), Number(m[3])) ? 'Weekend' : 'Weekdays';
-        })(),
-        'Store': r.store,
-        'Nama Presenter': r.presenterName,
-        'Email': r.email,
-        'Sesi OPS': r.session,
-        'Topik OPS': r.topic,
-        'Total Peserta': Number(r.totalParticipants) || 0,
-        'Unit Terjual': Number(r.unitsSold) || 0,
-        'Produk Diminati': r.interestedProducts || '-',
-        'Link Bukti Foto': r.photoUrl || '-'
-      }));
-      const wsLog = XLSX.utils.json_to_sheet(logSheetRows.length ? logSheetRows : [{ Info: 'Belum ada data laporan OPS pada filter terpilih' }]);
+      if (onlyZeroSession) storeMatrix = storeMatrix.filter(m => m.done === 0);
+      if (q) storeMatrix = storeMatrix.filter(m => m.store.toLowerCase().includes(q));
+
+      // Sheet 1: Matriks Store OPS (dengan header ringkasan filter)
+      const storeAoA = [
+        ['MATRIKS PENCAPAIAN & KELENGKAPAN STORE OPS'],
+        ['Filter Aktif', filterSummary],
+        ['Periode', `${MONTHS_ID[month - 1]} ${year} (${key})`, 'Jumlah Store Ditampilkan', `${storeMatrix.length} Store`],
+        [],
+        [
+          'No', 'Store', 'Area Manager (AM)', 'Trainer HO', 'Target Bulan', 'Target Prorata',
+          'Realisasi Sesi', 'Sisa Target', 'Realisasi Bulan (%)', 'Realisasi Prorata (%)',
+          'Sesi Berpeserta', 'Sesi Closing', 'Total Peserta', 'Unit Terjual',
+          'Closing Rate (%)', 'Bukti Foto', 'Status'
+        ]
+      ];
+
+      storeMatrix.forEach((m, idx) => {
+        storeAoA.push([
+          idx + 1, m.store, m.am, m.trainer, m.target, m.prorataTarget,
+          m.done, m.lack, m.achPct, m.prorataPct,
+          m.activeSessions, m.closedSessions, m.pax, m.units,
+          m.sessionClosingPct, `${m.photos}/${m.done}`, m.status
+        ]);
+      });
+
+      const wsStore = XLSX.utils.aoa_to_sheet(storeAoA);
+      wsStore['!cols'] = [
+        { wch: 5 }, { wch: 36 }, { wch: 20 }, { wch: 28 }, { wch: 13 }, { wch: 14 },
+        { wch: 14 }, { wch: 12 }, { wch: 18 }, { wch: 19 },
+        { wch: 15 }, { wch: 13 }, { wch: 14 }, { wch: 13 },
+        { wch: 16 }, { wch: 13 }, { wch: 14 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsStore, 'Matriks Store OPS');
+
+      // Sheet 2: Matriks Presenter OPS
+      const presenterMap = new Map();
+      filteredReports.forEach(r => {
+        const name = r.presenterName || 'Tanpa Nama';
+        if (!presenterMap.has(name)) {
+          presenterMap.set(name, { name, email: r.email || '-', store: r.store || '-', logs: [] });
+        }
+        presenterMap.get(name).logs.push(r);
+      });
+
+      let presenterList = Array.from(presenterMap.values()).map(p => {
+        const fair = computeFairMetrics(p.logs);
+        return {
+          name: p.name,
+          email: p.email,
+          store: p.store,
+          sessions: fair.totalSessions,
+          activeSessions: fair.activeSessionsCount,
+          closedSessions: fair.closedSessionsCount,
+          pax: fair.totalParticipants,
+          units: fair.totalUnits,
+          closingPct: Number(fair.sessionClosingPct),
+          avgPax: fair.totalSessions ? Number((fair.totalParticipants / fair.totalSessions).toFixed(1)) : 0
+        };
+      }).sort((a, b) => b.sessions - a.sessions);
+
+      if (q) presenterList = presenterList.filter(p => p.name.toLowerCase().includes(q) || p.store.toLowerCase().includes(q));
+
+      const presAoA = [
+        ['MATRIKS AKTIVITAS PRESENTER OPS'],
+        ['Filter Aktif', filterSummary],
+        ['Total Presenter Aktif', `${presenterList.length} Presenter`],
+        [],
+        ['No', 'Nama Presenter', 'Email', 'Store', 'Total Sesi', 'Sesi Berpeserta', 'Sesi Closing', 'Total Peserta', 'Unit Terjual', 'Closing Rate (%)', 'Avg Peserta / Sesi']
+      ];
+
+      presenterList.forEach((p, idx) => {
+        presAoA.push([
+          idx + 1, p.name, p.email, p.store, p.sessions, p.activeSessions,
+          p.closedSessions, p.pax, p.units, p.closingPct, p.avgPax
+        ]);
+      });
+
+      const wsPres = XLSX.utils.aoa_to_sheet(presAoA);
+      wsPres['!cols'] = [
+        { wch: 5 }, { wch: 26 }, { wch: 28 }, { wch: 36 }, { wch: 11 },
+        { wch: 16 }, { wch: 13 }, { wch: 14 }, { wch: 13 }, { wch: 16 }, { wch: 18 }
+      ];
+      XLSX.utils.book_append_sheet(wb, wsPres, 'Matriks Presenter OPS');
+
+      // Sheet 3: Riwayat Laporan Lengkap
+      let logRows = filteredReports;
+      if (q) {
+        logRows = logRows.filter(r =>
+          r.presenterName.toLowerCase().includes(q) ||
+          r.store.toLowerCase().includes(q) ||
+          r.topic.toLowerCase().includes(q) ||
+          r.interestedProducts.toLowerCase().includes(q)
+        );
+      }
+
+      const logAoA = [
+        ['RIWAYAT LAPORAN DETAIL SESI OPS'],
+        ['Filter Aktif', filterSummary],
+        ['Total Baris Laporan', `${logRows.length} Laporan`],
+        [],
+        ['No', 'Tanggal Sesi', 'Hari', 'Store', 'Area Manager', 'Trainer HO', 'Nama Presenter', 'Email', 'Sesi OPS', 'Topik OPS', 'Total Peserta', 'Unit Terjual', 'Produk Diminati', 'Jenis Konversi', 'Link Bukti Foto']
+      ];
+
+      logRows.forEach((r, idx) => {
+        const m = String(r.sessionDate || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+        const dayType = m ? (isWeekendDay(Number(m[1]), Number(m[2]), Number(m[3])) ? 'Weekend' : 'Weekdays') : '-';
+        logAoA.push([
+          idx + 1,
+          r.sessionDate,
+          dayType,
+          r.store,
+          r.am || '-',
+          r.trainer || '-',
+          r.presenterName,
+          r.email || '-',
+          r.session,
+          r.topic,
+          Number(r.totalParticipants) || 0,
+          Number(r.unitsSold) || 0,
+          r.interestedProducts || '-',
+          classifyConversionType(r.topic, r.interestedProducts),
+          r.photoUrl || '-'
+        ]);
+      });
+
+      const wsLog = XLSX.utils.aoa_to_sheet(logAoA);
       wsLog['!cols'] = [
-        { wch: 5 }, { wch: 13 }, { wch: 11 }, { wch: 36 },
+        { wch: 5 }, { wch: 13 }, { wch: 11 }, { wch: 36 }, { wch: 18 }, { wch: 28 },
         { wch: 24 }, { wch: 28 }, { wch: 16 }, { wch: 28 }, { wch: 13 }, { wch: 13 },
-        { wch: 18 }, { wch: 42 }
+        { wch: 18 }, { wch: 22 }, { wch: 44 }
       ];
       XLSX.utils.book_append_sheet(wb, wsLog, 'Riwayat Laporan OPS');
 
-      XLSX.writeFile(wb, `OPS_Hub_Report_${key}.xlsx`);
-      showToast(`File Excel OPS_Hub_Report_${key}.xlsx berhasil diunduh!`);
+      XLSX.writeFile(wb, `OPS_Matrix_&_Riwayat_${key}.xlsx`);
+      showToast(`File OPS_Matrix_&_Riwayat_${key}.xlsx berhasil diunduh!`);
     }
 
     function driveUrlToThumb(url, size = 'w800') {
