@@ -153,6 +153,33 @@
 
     .action-pills { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
+    /* STATUS KONEKSI LIVE — responsif desktop, tablet, dan mobile */
+    .connection-status {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 42px;
+      padding: 7px 11px; border: 1.5px solid #86efac; border-radius: 13px;
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5); color: #166534;
+      box-shadow: 0 2px 8px rgba(22, 163, 74, .09); min-width: 0;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .connection-status .connection-dot {
+      width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%;
+      background: #16a34a; box-shadow: 0 0 0 3px rgba(22,163,74,.13);
+    }
+    .connection-status .connection-copy { display:flex; flex-direction:column; gap:2px; min-width:0; line-height:1.1; }
+    .connection-status strong { font-size:.69rem; font-weight:900; letter-spacing:.035em; white-space:nowrap; }
+    .connection-status small { font-size:.57rem; font-weight:700; color:#4b5563; white-space:nowrap; }
+    .connection-status[data-state="checking"], .connection-status[data-state="reconnecting"] {
+      background:linear-gradient(135deg,#fffbeb,#fef3c7); border-color:#fbbf24; color:#92400e;
+    }
+    .connection-status[data-state="checking"] .connection-dot, .connection-status[data-state="reconnecting"] .connection-dot {
+      background:#f59e0b; box-shadow:0 0 0 3px rgba(245,158,11,.14); animation:connectionPulse 1.2s ease-in-out infinite;
+    }
+    .connection-status[data-state="offline"] {
+      background:linear-gradient(135deg,#fff1f2,#ffe4e6); border-color:#fda4af; color:#9f1239;
+    }
+    .connection-status[data-state="offline"] .connection-dot { background:#e11d48; box-shadow:0 0 0 3px rgba(225,29,72,.13); }
+    @keyframes connectionPulse { 50% { opacity:.45; transform:scale(.82); } }
+
     /* Tombol aksi umum dengan border biru muda */
     .btn-refresh-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px;
@@ -980,6 +1007,13 @@
     .slideshow-progress span { display:block; height:100%; width:0; background:#38bdf8; transition:width .2s; }
     @media(max-width:650px){ .slideshow-kpis{grid-template-columns:1fr 1fr}.slideshow-slide{min-height:70vh}.slideshow-topbar{padding:10px 14px} }
 
+    @media (max-width: 390px) {
+      .connection-status { padding: 6px 7px; gap: 5px; }
+      .connection-status small { display:none; }
+      .connection-status strong { font-size:.59rem; }
+      #btnRefresh { width:76px; min-width:76px; max-width:76px; }
+    }
+
     .toast {
       position: fixed; bottom: 22px; right: 22px; padding: 13px 18px; border-radius: 14px;
       background: #0f172a; border: 2px solid var(--border-light-blue); color: #ffffff;
@@ -1246,6 +1280,10 @@
 
       .nav-and-status-cluster { margin-left: auto; flex-shrink: 0; gap: 5px; }
       .action-pills { gap: 5px; }
+      .connection-status { min-height: 40px; padding: 6px 8px; gap: 6px; border-radius: 11px; }
+      .connection-status .connection-dot { width: 8px; height: 8px; flex-basis: 8px; }
+      .connection-status strong { font-size: .62rem; }
+      .connection-status small { font-size: .51rem; }
       .app-shell { padding: 12px 12px 0; }
 
       /* Perbaikan UI Kolom Submit pada Mobile */
@@ -1484,6 +1522,13 @@
         </nav>
 
         <div class="action-pills">
+          <div id="connectionStatus" class="connection-status" data-state="checking" role="status" aria-live="polite" aria-label="Memeriksa koneksi internet dan server OPS">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span class="connection-copy">
+              <strong id="connectionLabel">MEMERIKSA</strong>
+              <small id="connectionDetail">Menghubungi server OPS</small>
+            </span>
+          </div>
           <button type="button" id="btnRefresh" class="btn-refresh-pill" onclick="fetchAllData(false)" title="Klik untuk memperbarui data OPS" aria-label="Refresh dan status sinkronisasi data">
             <span class="refresh-icon-wrap" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1890,7 +1935,7 @@
                   <th style="text-align:right;">Total Peserta</th>
                   <th style="text-align:right;">Unit Terjual</th>
                   <th style="text-align:right;" title="Persentase rasio Total Unit Terjual dibagi Total Peserta (1 peserta bisa membeli lebih dari 1 unit; angka pada topik dengan peserta kecil perlu dibaca proporsional).">Conv. Rate <span class="th-info-tip">?</span></th>
-                  <th style="text-align:right;" title="Persentase Sesi Berpeserta yang menghasilkan minimal 1 unit closing (berbasis jumlah sesi berpeserta, bukan jumlah unit terjual karena satu sesi/closing bisa menghasilkan >1 unit).">Closing Rate <span class="th-info-tip">?</span></th>
+                  <th style="text-align:right;" title="Persentase Sesi Berpeserta yang menghasilkan minimal 1 unit closing (berbasis jumlah sesi berpeserta, bukan jumlah unit terjual karena satu sesi/closing bisa menghasilkan >1 unit).">Closing Rate <span class="th-info-tip" title="Format: jumlah sesi closing dibagi sesi berpeserta. Contoh total: 383/1.382 = 27,7%.">?</span><span style="display:block;font-size:0.59rem;font-weight:600;text-transform:none;letter-spacing:0;color:#64748b;">Sesi Closing / Sesi Berpeserta</span></th>
                   <th style="text-align:right;" title="Proporsi unit terjual per topik terhadap total unit keseluruhan. Total baris tetap 100.0%, sedangkan rincian per baris adalah hasil pembulatan satu desimal.">Kontribusi Unit <span class="th-info-tip">?</span></th>
                 </tr>
               </thead>
@@ -2716,6 +2761,8 @@
       const sessionClosingPct = activeSessionsCount ? ((closedSessionsCount / activeSessionsCount) * 100).toFixed(1) : '0.0';
       const audienceCapturePct = totalSessions ? ((activeSessionsCount / totalSessions) * 100).toFixed(1) : '0.0';
       const unitsPerActiveSession = activeSessionsCount ? (totalUnits / activeSessionsCount).toFixed(2) : '0.00';
+      // More intuitive executive wording: express the ratio as units per 100 attended sessions.
+      const unitsPer100ActiveSessions = activeSessionsCount ? Math.round((totalUnits / activeSessionsCount) * 100) : 0;
 
       let directUnits = 0, crossSellUnits = 0, practiceUnits = 0, unrecordedUnits = 0;
       let directSessions = 0, crossSellSessions = 0, practiceSessions = 0, unrecordedSessions = 0;
@@ -2756,6 +2803,7 @@
         sessionClosingPct,
         audienceCapturePct,
         unitsPerActiveSession,
+        unitsPer100ActiveSessions,
         directSessions, directUnits,
         crossSellSessions, crossSellUnits,
         practiceSessions, practiceUnits,
@@ -2828,6 +2876,71 @@
       }
     }
 
+    let connectionCheckInProgress = false;
+    let lastServerSuccessAt = null;
+
+    function setConnectionState(state, detail) {
+      const box = document.getElementById('connectionStatus');
+      const label = document.getElementById('connectionLabel');
+      const sub = document.getElementById('connectionDetail');
+      if (!box || !label || !sub) return;
+      const config = {
+        online: ['ONLINE', 'Server OPS terhubung'],
+        offline: ['OFFLINE', 'Server tidak dapat dijangkau'],
+        reconnecting: ['RECONNECTING', 'Mencoba menyambungkan kembali'],
+        checking: ['MEMERIKSA', 'Memeriksa koneksi server']
+      };
+      const chosen = config[state] || config.checking;
+      box.dataset.state = state;
+      label.textContent = chosen[0];
+      sub.textContent = detail || chosen[1];
+      box.setAttribute('aria-label', `${chosen[0]} — ${detail || chosen[1]}`);
+      box.title = lastServerSuccessAt && state !== 'online'
+        ? `Terakhir berhasil terhubung: ${lastServerSuccessAt.toLocaleString('id-ID')}`
+        : chosen[1];
+    }
+
+    async function checkOpsConnection() {
+      if (connectionCheckInProgress) return;
+      if (!navigator.onLine) {
+        setConnectionState('offline', 'Internet perangkat terputus');
+        return;
+      }
+      connectionCheckInProgress = true;
+      setConnectionState('checking');
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 9000);
+      try {
+        // Menguji endpoint data OPS yang memang digunakan dashboard, bukan hanya navigator.onLine.
+        const response = await fetch(`${GAS_URL}?action=recent&limit=1&_health=${Date.now()}`, {
+          method: 'GET', cache: 'no-store', signal: controller.signal
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload = await response.json();
+        if (!payload || payload.status !== 'ok' || !Array.isArray(payload.data)) {
+          throw new Error('Respons server tidak valid');
+        }
+        lastServerSuccessAt = new Date();
+        setConnectionState('online', `Server aktif • ${lastServerSuccessAt.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit', second:'2-digit'})}`);
+      } catch (error) {
+        console.warn('Pemeriksaan koneksi OPS gagal:', error);
+        setConnectionState(navigator.onLine ? 'offline' : 'offline', navigator.onLine ? 'Internet ada, server OPS tidak merespons' : 'Internet perangkat terputus');
+      } finally {
+        clearTimeout(timeoutId);
+        connectionCheckInProgress = false;
+      }
+    }
+
+    function startOpsConnectionMonitor() {
+      checkOpsConnection();
+      window.setInterval(checkOpsConnection, 30000);
+      window.addEventListener('online', () => {
+        setConnectionState('reconnecting');
+        checkOpsConnection();
+      });
+      window.addEventListener('offline', () => setConnectionState('offline', 'Internet perangkat terputus'));
+    }
+
     async function fetchAllData(resetToLatestMonth = true) {
       const btnRefresh = document.getElementById('btnRefresh');
       if (btnRefresh) btnRefresh.disabled = true;
@@ -2848,6 +2961,10 @@
 
         const recentRes = await fetch(`${GAS_URL}?action=recent&limit=5000&_t=${Date.now()}`);
         const recentJson = await readJsonResponse(recentRes, 'Gagal mengambil Laporan OPS');
+        if (recentJson && recentJson.status === 'ok') {
+          lastServerSuccessAt = new Date();
+          setConnectionState('online', `Server aktif • ${lastServerSuccessAt.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit', second:'2-digit'})}`);
+        }
         setPowerGauge(85, 'loading', `Mengambil ${Math.floor((Date.now() - fetchStartedAt) / 1000)} detik`, 'Memproses data 106 Store');
 
         if (masterJson.status === 'ok' && Array.isArray(masterJson.data)) {
@@ -2918,6 +3035,7 @@
         setPowerGauge(100, 'ok', 'Refresh', `${allReports.length} laporan • ${mergedStoreSet.size} store`);
       } catch (err) {
         console.error(err);
+        setConnectionState('offline', navigator.onLine ? 'Internet ada, server OPS tidak merespons' : 'Internet perangkat terputus');
         const cachedRaw = localStorage.getItem(OPS_CACHE_KEY);
         if (cachedRaw) {
           const cached = JSON.parse(cachedRaw);
@@ -3801,7 +3919,8 @@
         : ` (rincian per baris merupakan hasil pembulatan satu desimal; mis. 99.9% jika dijumlahkan)`;
 
       document.getElementById('topicConversionFootnotes').innerHTML = `
-        <div><strong>• Definisi Closing Rate vs Unit Terjual:</strong> <strong>Closing Rate</strong> (${grandClosedSessions}/${grandActiveSessions} pada total) dihitung berbasis jumlah sesi berpeserta yang closing (&ge;1 unit), sedangkan <strong>Unit Terjual</strong> (${grandUnits}) menghitung total unit produk terjual karena satu sesi/closing dapat menghasilkan lebih dari satu unit.</div>
+        <div><strong>• Cara membaca Closing Rate:</strong> <strong>${grandClosingPct}% = ${grandClosedSessions} sesi closing ÷ ${grandActiveSessions} sesi berpeserta.</strong> Sesi closing adalah sesi yang menghasilkan minimal 1 unit. Contoh angka pembilang dan penyebut dapat dilihat langsung pada kolom Closing Rate di baris TOTAL KESELURUHAN.</div>
+        <div><strong>• Bedakan dengan Unit Terjual:</strong> <strong>${grandUnits} unit</strong> adalah jumlah seluruh unit produk yang terjual. Satu sesi closing dapat menghasilkan lebih dari satu unit, sehingga jumlah unit tidak sama dengan jumlah sesi closing.</div>
         <div>${smallSampleNoteHtml}</div>
         <div><strong>• Konsistensi Pembulatan Kontribusi Unit:</strong> Total baris dipertahankan tetap <strong>${grandContribPct}%</strong>${roundingDiffText}.</div>
       `;
@@ -3892,8 +4011,8 @@
           <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#991b1b;">${fair.participantConvPct}% <span style="font-size:0.74rem;font-weight:600;color:#475569;">(${fair.totalUnits}/${fair.totalParticipants} pax)</span></td>
         </tr>
         <tr>
-          <td style="font-weight:800;color:#0f172a;">4. Units per Active Session <span style="display:block;font-size:0.7rem;font-weight:600;color:#64748b;">Rata-rata unit terjual per sesi berpeserta</span></td>
-          <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#0284c7;">${fair.unitsPerActiveSession} unit/sesi</td>
+          <td style="font-weight:800;color:#0f172a;">4. Produktivitas per 100 Sesi <span style="display:block;font-size:0.7rem;font-weight:600;color:#64748b;">Rata-rata unit terjual untuk setiap 100 sesi berpeserta</span></td>
+          <td style="text-align:right;font-weight:800;font-size:0.95rem;color:#0284c7;">${fair.unitsPer100ActiveSessions.toLocaleString('id-ID')} unit / 100 sesi</td>
         </tr>
       `;
 
@@ -4107,7 +4226,7 @@
         `• *Total Peserta:* ${fair.totalParticipants} pax (Avg ${(fair.totalSessions ? (fair.totalParticipants / fair.totalSessions).toFixed(1) : '0.0')} pax/sesi)\n` +
         `• *Unit Terjual:* ${fair.totalUnits} unit (${fair.directUnits} Direct • ${fair.crossSellUnits} Ecosystem${fair.practiceUnits ? ` • ${fair.practiceUnits} Just Practice` : ''})\n` +
         `• *Session Closing Rate:* ${fair.sessionClosingPct}% (${fair.closedSessionsCount}/${fair.activeSessionsCount} sesi berpeserta)\n` +
-        `• *Participant Conversion:* ${fair.participantConvPct}% | *Units/Sesi Berpeserta:* ${fair.unitsPerActiveSession}`;
+        `• *Participant Conversion:* ${fair.participantConvPct}% | *Produktivitas:* sekitar ${fair.unitsPer100ActiveSessions} unit per 100 sesi berpeserta`;
       const copied = await copyTextWithFallback(text);
       showToast(copied ? 'Ringkasan laporan WA OPS disalin!' : 'Clipboard tidak tersedia. Silakan salin teks secara manual.');
     }
@@ -4348,7 +4467,7 @@
         ['1. Session Closing Rate (Utama)', `${fair.sessionClosingPct}%`, `${fair.closedSessionsCount} sesi closing dari ${fair.activeSessionsCount} sesi berpeserta`],
         ['2. Audience Capture Rate', `${fair.audienceCapturePct}%`, `${fair.activeSessionsCount} sesi berpeserta dari ${fair.totalSessions} total sesi`],
         ['3. Participant Conversion Rate', `${fair.participantConvPct}%`, `${fair.totalUnits} unit terjual dari ${fair.totalParticipants} total peserta`],
-        ['4. Units per Active Session', `${fair.unitsPerActiveSession} unit/sesi`, 'Rata-rata unit terjual pada sesi yang memiliki peserta']
+        ['4. Produktivitas per 100 Sesi Berpeserta', `${fair.unitsPer100ActiveSessions} unit / 100 sesi`, `${fair.totalUnits} unit terjual dibanding ${fair.activeSessionsCount} sesi berpeserta`]
       ];
 
       const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
@@ -4744,7 +4863,7 @@
       adminSlideDeck = [
         `<div class="slideshow-kicker">OPS Hub • Open Studio Experience &amp; Training</div><h2>Executive Performance Review</h2><p class="lead">Ringkasan pelaksanaan Open Studio untuk <b>${escapeHtml(period)}</b>.</p><div class="slideshow-list"><div class="slideshow-list-item"><b>Filter aktif:</b> ${escapeHtml(filter)}</div><div class="slideshow-list-item">Materi evaluasi mencakup aktivitas sesi, partisipasi audiens, konversi unit, dan cakupan store.</div></div>`,
         `<div class="slideshow-kicker">01 • Executive Summary</div><h2>Ringkasan Kinerja OPS</h2><p class="lead">Snapshot hasil pelaksanaan berdasarkan filter yang sedang aktif.</p><div class="slideshow-kpis">${kpi(m.totalSessions.toLocaleString('id-ID'),'Total sesi')}${kpi(m.totalParticipants.toLocaleString('id-ID'),'Total peserta')}${kpi(m.totalUnits.toLocaleString('id-ID'),'Unit terjual')}${kpi(`${active.size}/${stores.length}`,'Store aktif')}${kpi(`${pct}%`,'Cakupan store aktif')}${kpi(`${m.sessionClosingPct}%`,'Session closing rate')}</div>`,
-        `<div class="slideshow-kicker">02 • Audience &amp; Conversion</div><h2>Efektivitas Sesi</h2><p class="lead">Gunakan indikator secara berdampingan: sesi berpeserta menunjukkan daya tarik audiens, sedangkan closing rate menunjukkan efektivitas konversi.</p><div class="slideshow-kpis">${kpi(m.activeSessionsCount.toLocaleString('id-ID'),'Sesi berpeserta')}${kpi(m.zeroAudienceCount.toLocaleString('id-ID'),'Sesi tanpa peserta')}${kpi(`${m.participantConvPct}%`,'Unit terhadap peserta')}${kpi(m.directUnits.toLocaleString('id-ID'),'Direct units')}${kpi(m.crossSellUnits.toLocaleString('id-ID'),'Ecosystem / Cross-sell')}${kpi(m.unitsPerActiveSession,'Unit per sesi aktif')}</div>`,
+        `<div class="slideshow-kicker">02 • Audience &amp; Conversion</div><h2>Efektivitas Sesi</h2><p class="lead">Gunakan indikator secara berdampingan: sesi berpeserta menunjukkan daya tarik audiens, sedangkan closing rate menunjukkan efektivitas konversi.</p><div class="slideshow-kpis">${kpi(m.activeSessionsCount.toLocaleString('id-ID'),'Sesi berpeserta')}${kpi(m.zeroAudienceCount.toLocaleString('id-ID'),'Sesi tanpa peserta')}${kpi(`${m.participantConvPct}%`,'Unit terhadap peserta')}${kpi(m.directUnits.toLocaleString('id-ID'),'Direct units')}${kpi(m.crossSellUnits.toLocaleString('id-ID'),'Ecosystem / Cross-sell')}${kpi(`${m.unitsPer100ActiveSessions} unit`,'Per 100 sesi berpeserta')}</div>`,
         `<div class="slideshow-kicker">03 • Store Coverage</div><h2>Cakupan Jaringan Store</h2><p class="lead">Store aktif adalah store dengan minimal satu sesi tercatat pada periode dan filter aktif.</p>${list([`Store aktif: ${active.size} dari ${stores.length} (${pct}%).`,`Store belum memiliki sesi: ${Math.max(0,stores.length-active.size)}.`,`Total sesi tercatat: ${m.totalSessions}.`])}`,
         `<div class="slideshow-kicker">04 • Store Highlights</div><h2>Kontribusi Peserta per Store</h2><p class="lead">Lima store dengan jumlah peserta tertinggi pada filter aktif.</p>${list(topStores.map((x,i)=>`${i+1}. ${x[0]} — ${x[1].toLocaleString('id-ID')} peserta`))}`,
         `<div class="slideshow-kicker">05 • Closing &amp; Follow Up</div><h2>Fokus Tindak Lanjut</h2><p class="lead">Prioritaskan kualitas pelaksanaan, bukan hanya jumlah sesi.</p>${list([`Perkuat sesi yang belum berhasil menarik peserta (${m.zeroAudienceCount} sesi).`,`Tingkatkan kualitas demonstrasi dan ajakan mencoba untuk mendorong closing.`,`Pastikan bukti foto, data peserta, dan unit terjual tercatat lengkap.`,`Lakukan pendampingan pada store yang belum menjalankan sesi.`])}`
@@ -4876,6 +4995,7 @@
       validateFormCompleteness();
       renderSubmitProofCalendar();
       renderDisciplineView();
+      startOpsConnectionMonitor();
       fetchAllData(true);
     });
   </script>
@@ -5183,7 +5303,7 @@
       });
       const insightText =
         `• Efektivitas Konversi Sesi: Dari ${fair.activeSessionsCount} sesi yang berhasil menarik audiens (Audience Capture ${fair.audienceCapturePct}%), sebanyak ${fair.closedSessionsCount} sesi menghasilkan closing penjualan (Session Closing Rate ${fair.sessionClosingPct}%).\n` +
-        `• Produktivitas Penjualan: Setiap sesi berpeserta menghasilkan rata-rata ${fair.unitsPerActiveSession} unit terjual, dengan rasio konversi peserta sebesar ${fair.participantConvPct}% (${fair.totalUnits} unit dari ${fair.totalParticipants} peserta).`;
+        `• Produktivitas Penjualan: Setiap 100 sesi berpeserta menghasilkan rata-rata sekitar ${fair.unitsPer100ActiveSessions} unit terjual (${fair.totalUnits} unit dari ${fair.activeSessionsCount} sesi berpeserta). Rasio unit terhadap peserta: ${fair.participantConvPct}% (${fair.totalUnits} unit dari ${fair.totalParticipants} peserta).`;
       s2.addText(insightText, {
         x: 0.78, y: 6.03, w: 11.8, h: 0.75,
         fontFace: 'Arial', fontSize: 9.4, color: PAL.navy, lineSpacingMultiple: 1.15, fit: 'shrink', valign: 'mid'
@@ -5222,7 +5342,7 @@
           { text: 'Total Peserta', options: { bold: true, color: PAL.white, fill: { color: PAL.navy }, align: 'right' } },
           { text: 'Unit Terjual', options: { bold: true, color: PAL.white, fill: { color: PAL.navy }, align: 'right' } },
           { text: 'Conv. Rate', options: { bold: true, color: PAL.white, fill: { color: PAL.navy }, align: 'right' } },
-          { text: 'Closing Rate', options: { bold: true, color: PAL.white, fill: { color: PAL.navy }, align: 'right' } },
+          { text: 'Closing Rate\n(Sesi Closing / Sesi Berpeserta)', options: { bold: true, color: PAL.white, fill: { color: PAL.navy }, align: 'right' } },
           { text: 'Kontribusi Unit', options: { bold: true, color: PAL.white, fill: { color: PAL.navy }, align: 'right' } }
         ]
       ];
@@ -5271,12 +5391,13 @@
         fontFace: 'Arial', fontSize: 9.5, bold: true, color: PAL.gold
       });
       const methodNotes =
-        `1. Definisi Closing Rate vs Unit Terjual: Closing Rate (${fair.closedSessionsCount}/${fair.activeSessionsCount} pada total) dihitung berbasis jumlah sesi berpeserta yang menghasilkan minimal 1 unit closing, sedangkan Unit Terjual (${fair.totalUnits} unit) menghitung total unit terjual (1 sesi dapat closing >1 unit).\n` +
-        `2. Penanda Sample Kecil (*): Topik dengan volume peserta kecil (<30 pax) diberi tanda (*) agar pembacaan rasio Conv. Rate tetap proporsional terhadap volume peserta.\n` +
-        `3. Konsistensi Pembulatan: Total baris Kontribusi Unit dipertahankan tetap 100.0%, sementara rincian per baris merupakan pembulatan satu desimal.`;
+        `1. Cara membaca Closing Rate: ${fair.sessionClosingPct}% = ${fair.closedSessionsCount} sesi closing ÷ ${fair.activeSessionsCount} sesi berpeserta. Sesi closing berarti sesi yang menghasilkan minimal 1 unit. Angka pembilang/penyebut juga tercantum pada kolom Closing Rate, termasuk baris TOTAL KESELURUHAN.\n` +
+        `2. Bedakan dengan Unit Terjual: ${fair.totalUnits} adalah jumlah unit produk terjual. Satu sesi closing dapat menghasilkan lebih dari satu unit, sehingga jumlah unit tidak sama dengan jumlah sesi closing.\n` +
+        `3. Penanda Sample Kecil (*): Topik dengan volume peserta kecil (<30 pax) diberi tanda (*) agar rasio Conv. Rate dibaca secara proporsional.\n` +
+        `4. Pembulatan: Total Kontribusi Unit dipertahankan 100.0%; rincian per baris dibulatkan satu desimal.`;
       s3.addText(methodNotes, {
         x: 0.78, y: 5.56, w: 11.8, h: 1.20,
-        fontFace: 'Arial', fontSize: 9.2, color: PAL.slateDark, lineSpacingMultiple: 1.22
+        fontFace: 'Arial', fontSize: 8.3, color: PAL.slateDark, lineSpacingMultiple: 1.08, fit: 'shrink', valign: 'mid'
       });
 
       // SLIDE 4: METRIK KONVERSI OBJEKTIF & POLA HARI (WEEKDAYS VS WEEKEND)
@@ -5316,10 +5437,10 @@
         },
         {
           no: 'METRIK 4 • PRODUKTIVITAS',
-          name: 'Units / Active Session',
-          val: `${fair.unitsPerActiveSession}`,
-          detail: `Rata-rata unit terjual per sesi berpeserta`,
-          desc: 'Mengukur produktivitas penjualan rata-rata setiap kali sesi OPS memiliki penonton.',
+          name: 'Produktivitas per 100 Sesi',
+          val: `${fair.unitsPer100ActiveSessions} unit`,
+          detail: `${fair.totalUnits} unit dari ${fair.activeSessionsCount} sesi berpeserta`,
+          desc: 'Menunjukkan perkiraan jumlah unit yang dihasilkan dari setiap 100 sesi OPS yang memiliki peserta.',
           color: PAL.emerald
         }
       ];
