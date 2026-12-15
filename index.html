@@ -957,6 +957,29 @@
     /* IPHONE / MOBILE FLOATING BOTTOM DOCK */
     .iphone-bottom-dock { display: none; }
 
+    /* ADMIN PRESENTATION SLIDESHOW */
+    .admin-slideshow-launch { display:none; }
+    .admin-slideshow-launch.visible { display:inline-flex; }
+    .slideshow-overlay { position:fixed; inset:0; z-index:5000; display:none; background:#07111f; color:#fff; }
+    .slideshow-overlay.open { display:flex; flex-direction:column; }
+    .slideshow-topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; background:#0f172a; border-bottom:1px solid #334155; }
+    .slideshow-stage { flex:1; display:flex; align-items:center; justify-content:center; padding:clamp(18px,4vw,56px); overflow:auto; }
+    .slideshow-slide { width:min(1100px,100%); min-height:min(620px,78vh); padding:clamp(24px,5vw,64px); border-radius:24px; background:linear-gradient(145deg,#fff 0%,#f0f9ff 100%); color:#0f172a; border:2px solid #38bdf8; box-shadow:0 24px 70px rgba(0,0,0,.35); display:flex; flex-direction:column; justify-content:center; }
+    .slideshow-kicker { color:#0284c7; font-size:.78rem; font-weight:900; letter-spacing:.12em; text-transform:uppercase; margin-bottom:14px; }
+    .slideshow-slide h2 { font-size:clamp(1.8rem,4vw,3.25rem); line-height:1.12; margin-bottom:16px; color:#0f172a; }
+    .slideshow-slide .lead { font-size:clamp(1rem,2vw,1.3rem); color:#475569; line-height:1.55; }
+    .slideshow-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:28px; }
+    .slideshow-kpi { background:#fff; border:1px solid #bae6fd; border-radius:16px; padding:18px; min-width:0; }
+    .slideshow-kpi strong { display:block; font-size:clamp(1.6rem,3vw,2.5rem); color:#0284c7; line-height:1.15; }
+    .slideshow-kpi span { display:block; margin-top:7px; font-size:.82rem; color:#475569; font-weight:800; }
+    .slideshow-list { display:grid; gap:12px; margin-top:22px; }
+    .slideshow-list-item { background:#fff; border:1px solid #bae6fd; border-left:5px solid #0ea5e9; border-radius:12px; padding:13px 16px; font-size:clamp(.95rem,1.6vw,1.12rem); line-height:1.45; }
+    .slideshow-controls { display:flex; align-items:center; justify-content:center; gap:12px; padding:14px; background:#0f172a; }
+    .slideshow-controls button,.slideshow-close { border:1px solid #38bdf8; border-radius:999px; padding:10px 18px; background:#0369a1; color:#fff; font-family:inherit; font-size:.85rem; font-weight:800; cursor:pointer; }
+    .slideshow-progress { width:min(240px,25vw); height:6px; background:#334155; border-radius:99px; overflow:hidden; }
+    .slideshow-progress span { display:block; height:100%; width:0; background:#38bdf8; transition:width .2s; }
+    @media(max-width:650px){ .slideshow-kpis{grid-template-columns:1fr 1fr}.slideshow-slide{min-height:70vh}.slideshow-topbar{padding:10px 14px} }
+
     .toast {
       position: fixed; bottom: 22px; right: 22px; padding: 13px 18px; border-radius: 14px;
       background: #0f172a; border: 2px solid var(--border-light-blue); color: #ffffff;
@@ -1805,6 +1828,7 @@
           <div style="display:flex; flex-wrap:wrap; gap:8px;">
             <button type="button" class="btn-refresh-pill" onclick="copyDashboardSummaryWA()">Salin Laporan WA</button>
             <button type="button" id="btnExportPptDashboard" class="btn-pptx-pill" style="display:none;" onclick="exportDashboardPPTX()">Export PPT (.pptx)</button>
+            <button type="button" id="btnAdminSlideshow" class="btn-pptx-pill admin-slideshow-launch" onclick="openAdminSlideshow()">▶ Slideshow</button>
             <button type="button" class="btn-xlsx-pill" onclick="exportDashboardXLSX()">Export Dashboard (.xlsx)</button>
           </div>
         </div>
@@ -2174,6 +2198,11 @@
     </div>
   </div>
 
+  <section id="adminSlideshow" class="slideshow-overlay" aria-hidden="true" aria-label="Slideshow presentasi OPS">
+    <div class="slideshow-topbar"><strong>OPS HUB • PRESENTATION MODE</strong><button class="slideshow-close" type="button" onclick="closeAdminSlideshow()">✕ Tutup</button></div>
+    <div class="slideshow-stage"><article id="slideshowSlide" class="slideshow-slide"></article></div>
+    <div class="slideshow-controls"><button type="button" onclick="changeAdminSlide(-1)">← Sebelumnya</button><span id="slideshowCounter" style="font-weight:800;min-width:62px;text-align:center;">1 / 6</span><div class="slideshow-progress"><span id="slideshowProgressFill"></span></div><button type="button" onclick="changeAdminSlide(1)">Berikutnya →</button><button type="button" id="slideshowAutoBtn" onclick="toggleAdminSlideshowAuto()">▶ Otomatis</button></div>
+  </section>
   <div id="toast" class="toast"></div>
 
   <script>
@@ -4676,7 +4705,7 @@
         const nextState = sessionStorage.getItem('ops_admin_unlocked') !== '1';
         sessionStorage.setItem('ops_admin_unlocked', nextState ? '1' : '0');
         updateAdminExportVisibility();
-        showToast(nextState ? 'Akses Export PPT diaktifkan.' : 'Akses Export PPT disembunyikan.');
+        showToast(nextState ? 'Mode Admin aktif. Menu presentasi tersedia.' : 'Mode Admin disembunyikan.');
       }
     }
 
@@ -4684,11 +4713,65 @@
       const params = new URLSearchParams(window.location.search);
       const unlocked = params.get('admin') === '1' || sessionStorage.getItem('ops_admin_unlocked') === '1';
       if (params.get('admin') === '1') sessionStorage.setItem('ops_admin_unlocked', '1');
-      ['btnExportPptHeader', 'btnExportPptDashboard'].forEach(id => {
+      ['btnExportPptHeader', 'btnExportPptDashboard', 'btnAdminSlideshow'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.style.display = unlocked ? 'inline-flex' : 'none';
       });
     }
+
+    let adminSlideIndex = 0;
+    let adminSlideDeck = [];
+    let adminSlideTimer = null;
+
+    function openAdminSlideshow() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('admin') !== '1' && sessionStorage.getItem('ops_admin_unlocked') !== '1') {
+        showToast('Menu presentasi hanya tersedia pada Mode Admin.'); return;
+      }
+      const rows = getDashboardScopedReports();
+      const m = computeFairMetrics(rows);
+      const stores = getScopedMasterStores();
+      const active = new Set(rows.map(r => r.store).filter(Boolean));
+      const topTopics = (typeof getTopicAnalyticsRows === 'function' ? getTopicAnalyticsRows(rows) : []) || [];
+      const storeMap = {};
+      rows.forEach(r => { const k=r.store||'Tidak diketahui'; storeMap[k]=(storeMap[k]||0)+(Number(r.totalParticipants)||0); });
+      const topStores = Object.entries(storeMap).sort((a,b)=>b[1]-a[1]).slice(0,5);
+      const period = (document.getElementById('filterMonth')?.selectedOptions?.[0]?.textContent || 'Periode aktif');
+      const filter = getActiveFilterSummaryText(true);
+      const pct = stores.length ? Math.round(active.size/stores.length*100) : 0;
+      const kpi = (value,label) => `<div class="slideshow-kpi"><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`;
+      const list = items => `<div class="slideshow-list">${items.length ? items.map(x=>`<div class="slideshow-list-item">${escapeHtml(x)}</div>`).join('') : '<div class="slideshow-list-item">Belum ada data pada filter aktif.</div>'}</div>`;
+      adminSlideDeck = [
+        `<div class="slideshow-kicker">OPS Hub • Open Studio Experience &amp; Training</div><h2>Executive Performance Review</h2><p class="lead">Ringkasan pelaksanaan Open Studio untuk <b>${escapeHtml(period)}</b>.</p><div class="slideshow-list"><div class="slideshow-list-item"><b>Filter aktif:</b> ${escapeHtml(filter)}</div><div class="slideshow-list-item">Materi evaluasi mencakup aktivitas sesi, partisipasi audiens, konversi unit, dan cakupan store.</div></div>`,
+        `<div class="slideshow-kicker">01 • Executive Summary</div><h2>Ringkasan Kinerja OPS</h2><p class="lead">Snapshot hasil pelaksanaan berdasarkan filter yang sedang aktif.</p><div class="slideshow-kpis">${kpi(m.totalSessions.toLocaleString('id-ID'),'Total sesi')}${kpi(m.totalParticipants.toLocaleString('id-ID'),'Total peserta')}${kpi(m.totalUnits.toLocaleString('id-ID'),'Unit terjual')}${kpi(`${active.size}/${stores.length}`,'Store aktif')}${kpi(`${pct}%`,'Cakupan store aktif')}${kpi(`${m.sessionClosingPct}%`,'Session closing rate')}</div>`,
+        `<div class="slideshow-kicker">02 • Audience &amp; Conversion</div><h2>Efektivitas Sesi</h2><p class="lead">Gunakan indikator secara berdampingan: sesi berpeserta menunjukkan daya tarik audiens, sedangkan closing rate menunjukkan efektivitas konversi.</p><div class="slideshow-kpis">${kpi(m.activeSessionsCount.toLocaleString('id-ID'),'Sesi berpeserta')}${kpi(m.zeroAudienceCount.toLocaleString('id-ID'),'Sesi tanpa peserta')}${kpi(`${m.participantConvPct}%`,'Unit terhadap peserta')}${kpi(m.directUnits.toLocaleString('id-ID'),'Direct units')}${kpi(m.crossSellUnits.toLocaleString('id-ID'),'Ecosystem / Cross-sell')}${kpi(m.unitsPerActiveSession,'Unit per sesi aktif')}</div>`,
+        `<div class="slideshow-kicker">03 • Store Coverage</div><h2>Cakupan Jaringan Store</h2><p class="lead">Store aktif adalah store dengan minimal satu sesi tercatat pada periode dan filter aktif.</p>${list([`Store aktif: ${active.size} dari ${stores.length} (${pct}%).`,`Store belum memiliki sesi: ${Math.max(0,stores.length-active.size)}.`,`Total sesi tercatat: ${m.totalSessions}.`])}`,
+        `<div class="slideshow-kicker">04 • Store Highlights</div><h2>Kontribusi Peserta per Store</h2><p class="lead">Lima store dengan jumlah peserta tertinggi pada filter aktif.</p>${list(topStores.map((x,i)=>`${i+1}. ${x[0]} — ${x[1].toLocaleString('id-ID')} peserta`))}`,
+        `<div class="slideshow-kicker">05 • Closing &amp; Follow Up</div><h2>Fokus Tindak Lanjut</h2><p class="lead">Prioritaskan kualitas pelaksanaan, bukan hanya jumlah sesi.</p>${list([`Perkuat sesi yang belum berhasil menarik peserta (${m.zeroAudienceCount} sesi).`,`Tingkatkan kualitas demonstrasi dan ajakan mencoba untuk mendorong closing.`,`Pastikan bukti foto, data peserta, dan unit terjual tercatat lengkap.`,`Lakukan pendampingan pada store yang belum menjalankan sesi.`])}`
+      ];
+      adminSlideIndex=0; renderAdminSlide();
+      const overlay=document.getElementById('adminSlideshow'); overlay.classList.add('open'); overlay.setAttribute('aria-hidden','false');
+      document.addEventListener('keydown', handleAdminSlideKeys);
+    }
+    function renderAdminSlide(){
+      const el=document.getElementById('slideshowSlide'); if(!el||!adminSlideDeck.length)return;
+      el.innerHTML=adminSlideDeck[adminSlideIndex];
+      document.getElementById('slideshowCounter').textContent=`${adminSlideIndex+1} / ${adminSlideDeck.length}`;
+      document.getElementById('slideshowProgressFill').style.width=`${(adminSlideIndex+1)/adminSlideDeck.length*100}%`;
+    }
+    function changeAdminSlide(delta){ adminSlideIndex=(adminSlideIndex+delta+adminSlideDeck.length)%adminSlideDeck.length; renderAdminSlide(); }
+    function toggleAdminSlideshowAuto(){
+      const btn=document.getElementById('slideshowAutoBtn');
+      if(adminSlideTimer){clearInterval(adminSlideTimer);adminSlideTimer=null;btn.textContent='▶ Otomatis';}
+      else{adminSlideTimer=setInterval(()=>changeAdminSlide(1),12000);btn.textContent='Ⅱ Jeda';}
+    }
+    function closeAdminSlideshow(){
+      const overlay=document.getElementById('adminSlideshow'); if(overlay){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');}
+      if(adminSlideTimer){clearInterval(adminSlideTimer);adminSlideTimer=null;}
+      const btn=document.getElementById('slideshowAutoBtn');if(btn)btn.textContent='▶ Otomatis';
+      document.removeEventListener('keydown',handleAdminSlideKeys);
+    }
+    function handleAdminSlideKeys(e){if(e.key==='Escape')closeAdminSlideshow();else if(e.key==='ArrowRight'||e.key==='PageDown')changeAdminSlide(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')changeAdminSlide(-1);}
 
     function syncWindowOpsState() {
       const monthSel = document.getElementById('filterMonth');
@@ -4902,13 +4985,13 @@
         slide.addText(titleText, {
           x: 0.55, y: 0.55, w: 12.23, h: 0.42,
           fontFace: 'Arial', fontSize: 21, bold: true, color: PAL.navy,
-          margin: 0
+          margin: 0, fit: 'shrink', valign: 'mid'
         });
 
         slide.addText(subtitleText, {
           x: 0.55, y: 0.97, w: 12.23, h: 0.26,
           fontFace: 'Arial', fontSize: 10.5, color: PAL.slateMid,
-          margin: 0
+          margin: 0, fit: 'shrink', valign: 'mid'
         });
 
         slide.addShape(pres.ShapeType.line, {
@@ -4975,13 +5058,13 @@
       s1.addText('OPS Hub — Executive\nPerformance Report', {
         x: 1.0, y: 1.65, w: 11.2, h: 1.75,
         fontFace: 'Arial', fontSize: 40, bold: true, color: PAL.white,
-        margin: 0
+        margin: 0, fit: 'shrink', valign: 'mid'
       });
 
       s1.addText(`Evaluasi Pelaksanaan Open Studio, Daya Tarik Materi, Konversi Penjualan & Kepatuhan ${allMasterStores} Store`, {
         x: 1.0, y: 3.55, w: 10.8, h: 0.45,
         fontFace: 'Arial', fontSize: 15, color: 'BAE6FD',
-        margin: 0
+        margin: 0, fit: 'shrink', valign: 'mid'
       });
 
       const coverBoxes = [
@@ -5001,17 +5084,17 @@
         });
         s1.addText(cb.val, {
           x: bx + 0.18, y: 4.86, w: 3.24, h: 0.4,
-          fontFace: 'Arial', fontSize: 16.5, bold: true, color: PAL.white
+          fontFace: 'Arial', fontSize: 16.5, bold: true, color: PAL.white, fit: 'shrink', valign: 'mid'
         });
         s1.addText(cb.sub, {
           x: bx + 0.18, y: 5.32, w: 3.24, h: 0.32,
-          fontFace: 'Arial', fontSize: 9, color: 'CBD5E1'
+          fontFace: 'Arial', fontSize: 9, color: 'CBD5E1', fit: 'shrink', valign: 'mid'
         });
       });
 
       s1.addText(`Filter Aktif: ${filterSummary}`, {
         x: 1.0, y: 6.18, w: 11.3, h: 0.34,
-        fontFace: 'Arial', fontSize: 9.5, color: PAL.slateLight
+        fontFace: 'Arial', fontSize: 9.5, color: PAL.slateLight, fit: 'shrink', valign: 'mid'
       });
       s1.addText(`Disusun otomatis oleh OPS Hub • Dicetak pada ${generatedAt}`, {
         x: 1.0, y: 6.56, w: 11.3, h: 0.3,
@@ -5080,11 +5163,11 @@
         });
         s2.addText(k.val, {
           x: kx + 0.2, y: ky + 0.50, w: 3.54, h: 0.58,
-          fontFace: 'Arial', fontSize: 26, bold: true, color: PAL.navy
+          fontFace: 'Arial', fontSize: 26, bold: true, color: PAL.navy, fit: 'shrink', valign: 'mid'
         });
         s2.addText(k.sub, {
           x: kx + 0.2, y: ky + 1.18, w: 3.54, h: 0.48,
-          fontFace: 'Arial', fontSize: 9.5, bold: true, color: PAL.skyBlue
+          fontFace: 'Arial', fontSize: 9, bold: true, color: PAL.skyBlue, fit: 'shrink', valign: 'mid'
         });
       });
 
@@ -5098,7 +5181,7 @@
         `• Produktivitas Penjualan: Setiap sesi berpeserta menghasilkan rata-rata ${fair.unitsPerActiveSession} unit terjual, dengan rasio konversi peserta sebesar ${fair.participantConvPct}% (${fair.totalUnits} unit dari ${fair.totalParticipants} peserta).`;
       s2.addText(insightText, {
         x: 0.78, y: 6.03, w: 11.8, h: 0.75,
-        fontFace: 'Arial', fontSize: 10, color: PAL.navy, lineSpacingMultiple: 1.22
+        fontFace: 'Arial', fontSize: 9.4, color: PAL.navy, lineSpacingMultiple: 1.15, fit: 'shrink', valign: 'mid'
       });
 
       // SLIDE 3: KONVERSI & UNIT TERJUAL PER TOPIK OPS
@@ -5168,10 +5251,10 @@
       s3.addTable(topicTableRows, {
         x: 0.55, y: 1.50, w: 12.23,
         colW: [3.23, 1.05, 1.35, 1.25, 1.20, 1.20, 1.65, 1.30],
-        rowH: 0.52,
-        fontFace: 'Arial', fontSize: 10,
-        border: { pt: 0.75, color: PAL.borderBlue },
-        valign: 'middle'
+        rowH: topicTableRows.length > 9 ? 0.38 : 0.46,
+        fontFace: 'Arial', fontSize: topicTableRows.length > 9 ? 8 : 9,
+        border: { pt: 0.65, color: PAL.borderBlue },
+        valign: 'middle', margin: 0.04, autoFit: true
       });
 
       addCardPanel(s3, 0.55, 5.20, 12.23, 1.65, PAL.goldLight, PAL.white);
@@ -5566,9 +5649,9 @@
         x: 0.55, y: 1.50, w: 12.23,
         colW: [2.45, 3.28, 1.30, 1.25, 1.65, 1.15, 1.15],
         rowH: 0.48,
-        fontFace: 'Arial', fontSize: 9.5,
-        border: { pt: 0.75, color: PAL.borderBlue },
-        valign: 'middle'
+        fontFace: 'Arial', fontSize: 8.8,
+        border: { pt: 0.65, color: PAL.borderBlue },
+        valign: 'middle', margin: 0.04, autoFit: true
       });
 
       // SLIDE 8: KEDISIPLINAN & ACTION PLAN TINDAK LANJUT
