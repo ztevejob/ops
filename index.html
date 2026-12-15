@@ -4895,8 +4895,13 @@
 
     try {
       const pres = new PptxGenJS();
-      pres.layout = 'LAYOUT_16x9';
+      // KANVAS POWERPOINT 16:9 YANG EKSPLISIT (13.333 × 7.5 inci)
+      // Menghindari perbedaan preset antarversi PptxGenJS yang dapat membuat
+      // elemen melebar/terpotong saat dibuka di PowerPoint atau Google Slides.
+      pres.defineLayout({ name: 'OPS_WIDE_16_9', width: 13.333, height: 7.5 });
+      pres.layout = 'OPS_WIDE_16_9';
       pres.author = 'OPS Hub — Open Studio Experience & Training';
+      pres.subject = 'Executive Performance Report • 16:9 Widescreen';
       pres.company = 'Digimap Indonesia';
       pres.title = 'OPS Hub — Executive Summary Report';
 
@@ -5248,13 +5253,16 @@
         { text: fair.totalUnits ? '100.0%' : '0.0%', options: { bold: true, color: PAL.skyBlue, fill: { color: PAL.skySoft }, align: 'right' } }
       ]);
 
+      const topicTableAvailableH = 3.48; // area 1.50–4.98, sebelum panel metodologi
+      const topicRowH = Math.min(0.44, topicTableAvailableH / topicTableRows.length);
+      const topicFontSize = topicTableRows.length > 10 ? 7 : topicTableRows.length > 8 ? 7.6 : 8.5;
       s3.addTable(topicTableRows, {
-        x: 0.55, y: 1.50, w: 12.23,
+        x: 0.55, y: 1.50, w: 12.23, h: topicTableAvailableH,
         colW: [3.23, 1.05, 1.35, 1.25, 1.20, 1.20, 1.65, 1.30],
-        rowH: topicTableRows.length > 9 ? 0.38 : 0.46,
-        fontFace: 'Arial', fontSize: topicTableRows.length > 9 ? 8 : 9,
-        border: { pt: 0.65, color: PAL.borderBlue },
-        valign: 'middle', margin: 0.04, autoFit: true
+        rowH: topicRowH,
+        fontFace: 'Arial', fontSize: topicFontSize,
+        border: { pt: 0.55, color: PAL.borderBlue },
+        valign: 'middle', margin: 0.025, autoFit: true
       });
 
       addCardPanel(s3, 0.55, 5.20, 12.23, 1.65, PAL.goldLight, PAL.white);
@@ -5645,13 +5653,15 @@
         ]);
       });
 
+      const amTableAvailableH = 5.38; // batas aman sebelum footer slide
+      const amRowH = Math.min(0.48, amTableAvailableH / amTableRows.length);
       s7.addTable(amTableRows, {
-        x: 0.55, y: 1.50, w: 12.23,
+        x: 0.55, y: 1.50, w: 12.23, h: amTableAvailableH,
         colW: [2.45, 3.28, 1.30, 1.25, 1.65, 1.15, 1.15],
-        rowH: 0.48,
-        fontFace: 'Arial', fontSize: 8.8,
-        border: { pt: 0.65, color: PAL.borderBlue },
-        valign: 'middle', margin: 0.04, autoFit: true
+        rowH: amRowH,
+        fontFace: 'Arial', fontSize: amTableRows.length > 9 ? 7.8 : 8.8,
+        border: { pt: 0.55, color: PAL.borderBlue },
+        valign: 'middle', margin: 0.025, autoFit: true
       });
 
       // SLIDE 8: KEDISIPLINAN & ACTION PLAN TINDAK LANJUT
@@ -5744,7 +5754,8 @@
         });
         s8.addText(act.body, {
           x: 7.42, y: ay + 0.33, w: 5.0, h: 0.58,
-          fontFace: 'Arial', fontSize: 8.6, color: PAL.navy, lineSpacingMultiple: 1.18
+          fontFace: 'Arial', fontSize: 8.6, color: PAL.navy,
+          lineSpacingMultiple: 1.12, fit: 'shrink', valign: 'mid', margin: 0.02
         });
       });
 
