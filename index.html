@@ -103,13 +103,23 @@
     .brand-group { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
     .brand-badge {
-      width: 38px; height: 38px; border-radius: 11px; background: var(--gradient-brand);
-      border: 1.5px solid var(--border-light-blue-soft);
-      display: grid; place-items: center; box-shadow: 0 6px 16px rgba(220, 38, 38, 0.34), 0 0 12px rgba(56, 189, 248, 0.32);
-      flex-shrink: 0;
+      width: 146px; height: 52px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(255,245,245,0.92) 0%, rgba(255,251,235,0.92) 52%, rgba(224,242,254,0.92) 100%);
+      border: none;
+      display: grid; place-items: center; padding: 2px 6px;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.24);
+      flex-shrink: 0; overflow: hidden;
     }
 
-    .brand-badge svg { width: 19px; height: 19px; color: #ffffff; }
+    .brand-badge img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+      transform: scale(1.24);
+      transform-origin: center;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.14));
+    }
+
+    .brand-badge svg { width: 19px; height: 19px; color: #0284c7; }
 
     .brand-title {
       font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em;
@@ -1070,17 +1080,27 @@
     }
 
     .ops-splash-mascot {
-      width: 68px;
-      height: 68px;
+      width: 196px;
+      height: 86px;
       margin: 0 auto 12px;
       border-radius: 20px;
-      background: linear-gradient(135deg, #dc2626 0%, #ef4444 45%, #0284c7 100%);
-      border: 2px solid #7dd3fc;
+      background: linear-gradient(145deg, rgba(255,245,245,0.95) 0%, rgba(254,249,195,0.72) 52%, rgba(224,242,254,0.95) 100%);
+      border: 2px solid #38bdf8;
       display: grid;
       place-items: center;
-      font-size: 2rem;
-      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.32);
-      animation: splashFloat 2.2s ease-in-out infinite;
+      padding: 8px 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.22), inset 0 0 0 1px rgba(255,255,255,0.85);
+      animation: splashFloat 2.6s ease-in-out infinite;
+    }
+
+    .ops-splash-mascot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
     }
 
     @keyframes splashFloat {
@@ -1273,7 +1293,8 @@
         flex-wrap: nowrap;
       }
       .brand-group { gap: 8px; min-width: 0; flex: 1; }
-      .brand-badge { width: 34px; height: 34px; border-radius: 10px; }
+      .brand-badge { width: 104px; height: 42px; border-radius: 11px; padding: 2px 4px; }
+      .brand-badge img { transform: scale(1.22); }
       .brand-badge svg { width: 17px; height: 17px; }
       .brand-title { font-size: 0.96rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .brand-sub { font-size: 0.64rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1415,7 +1436,9 @@
   <!-- SPLASH SCREEN PEMBUKA OPS HUB -->
   <div id="opsSplashOverlay" class="ops-splash-overlay" role="dialog" aria-modal="true" aria-label="Selamat Datang di OPS Hub">
     <div class="ops-splash-card">
-      <div class="ops-splash-mascot" id="splashMascot">🎬</div>
+      <div class="ops-splash-mascot" id="splashMascot">
+        <img id="splashLogoImg" src="https://raw.githubusercontent.com/ztevejob/ops/main/Logo%20Digimap%20Open%20Studio-01.png" alt="Logo Digimap Open Studio" />
+      </div>
       <span class="ops-splash-pill">Open Studio Experience &amp; Training</span>
       <h2 class="ops-splash-title">Selamat Datang di OPS Hub</h2>
       <p class="ops-splash-sub">
@@ -1455,11 +1478,7 @@
     <div class="sticky-header-inner">
       <div class="brand-group">
         <div class="brand-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-          </svg>
+          <img id="headerLogoImg" src="https://raw.githubusercontent.com/ztevejob/ops/main/Logo%20Digimap%20Open%20Studio-01.png" alt="Banner Logo OPS Hub" />
         </div>
         <div style="min-width:0;">
           <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
@@ -2330,7 +2349,7 @@
 
           const stage = OPS_SPLASH_QUOTES.find(q => displayInt <= q.max) || OPS_SPLASH_QUOTES[OPS_SPLASH_QUOTES.length - 1];
           runner.textContent = stage.icon;
-          mascotEl.textContent = stage.mascot;
+          if (mascotEl && !mascotEl.querySelector('img')) mascotEl.textContent = stage.mascot;
           quoteEl.textContent = stage.text;
         }
 
@@ -5915,8 +5934,53 @@
       });
     }
 
+    function resolveOpsLogoUrl(url) {
+      return String(url || '').replace(
+        /^https?:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/]+)\/(.+)$/i,
+        'https://raw.githubusercontent.com/$1/$2/$3'
+      );
+    }
+
+    function bindOpsLogoFallback(imgEl, primaryUrl, fallbackUrl, label) {
+      if (!imgEl) return;
+      const primary = resolveOpsLogoUrl(primaryUrl);
+      const fallback = resolveOpsLogoUrl(fallbackUrl);
+      imgEl.dataset.fallbackApplied = '0';
+      imgEl.onerror = function () {
+        if (imgEl.dataset.fallbackApplied === '0' && fallback && fallback !== imgEl.src) {
+          imgEl.dataset.fallbackApplied = '1';
+          imgEl.src = fallback;
+        } else {
+          imgEl.onerror = null;
+          imgEl.alt = label || 'Logo OPS Hub';
+          const parent = imgEl.parentElement;
+          if (parent) {
+            parent.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>';
+          }
+        }
+      };
+      imgEl.src = primary;
+    }
+
+    function initOpsLogos() {
+      const ONLY_LOGO_URL = 'https://github.com/ztevejob/ops/blob/main/Logo%20Digimap%20Open%20Studio-01.png';
+      bindOpsLogoFallback(
+        document.getElementById('splashLogoImg'),
+        ONLY_LOGO_URL,
+        ONLY_LOGO_URL,
+        'Logo Digimap Open Studio'
+      );
+      bindOpsLogoFallback(
+        document.getElementById('headerLogoImg'),
+        ONLY_LOGO_URL,
+        ONLY_LOGO_URL,
+        'Banner Logo OPS Hub'
+      );
+    }
+
     function initApp() {
       // Mulai animasi splash screen selamat datang & loading bar natural
+      initOpsLogos();
       startOpsWelcomeSplash();
 
       const today = new Date();
